@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>放射師教學數位平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+--bg:#F5F0E6; --card:#FFFFFF; --line:#E3D9C4; --accent:#C2410C;
+--ink:#1C1917; --muted:#78716C; --peach:#F7E8D8;
+--shadow:0 1px 2px rgba(28,25,23,.05),0 16px 36px -24px rgba(28,25,23,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+line-height:1.6;-webkit-font-smoothing:antialiased;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:32px 24px 64px;
+display:grid;grid-template-columns:232px minmax(0,1fr);gap:40px;align-items:start}
+
+/* ---------- side nav ---------- */
+aside{position:sticky;top:32px;border-right:1px solid var(--line);padding-right:24px;min-height:calc(100vh - 96px)}
+.eyebrow{font-size:.78rem;font-weight:900;letter-spacing:.22em;color:var(--accent);margin:0}
+aside .dept{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.15rem;margin:6px 0 26px}
+.nav-label{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.12em;margin:22px 0 8px}
+.nav-label:first-of-type{margin-top:0}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a,nav button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+min-height:48px;padding:10px 12px;border:none;background:transparent;border-radius:10px;
+text-decoration:none;font-weight:700;font-size:.98rem;color:var(--ink);cursor:pointer;text-align:left}
+nav a:hover,nav button:hover{background:var(--peach)}
+nav a.active,nav button.active{background:var(--peach);color:var(--accent)}
+nav .num{font-size:.8rem;font-weight:900;color:var(--muted);min-width:1.1em}
+nav button.active .num{color:var(--accent)}
+nav .unit-name{flex:1}
+.badge{font-size:.74rem;font-weight:700;color:var(--accent);background:var(--peach);
+border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.badge.grey{color:var(--muted);background:transparent}
+
+/* ---------- main ---------- */
+main{min-width:0}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;
+font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.25;margin:12px 0 0}
+.rule{height:3px;width:64px;background:var(--accent);border-radius:2px;margin:18px 0 20px}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:7px 18px;border-radius:999px;
+border:1px solid var(--accent);color:var(--accent);background:transparent;
+font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;
+transition:background .15s,color .15s}
+.pill:hover{background:var(--accent);color:#fff}
+.pill.solid{background:var(--accent);color:#fff}
+.pill.solid:hover{filter:brightness(1.1)}
+.pill[disabled]{border-color:var(--line);color:var(--muted);cursor:default}
+.pill[disabled]:hover{background:transparent;color:var(--muted)}
+.meta-pill{display:inline-flex;align-items:center;min-height:40px;padding:7px 16px;border-radius:999px;
+border:1px solid var(--line);background:var(--card);font-weight:700;font-size:.95rem}
+.hero-row .spacer{flex:1}
+
+section{margin-top:40px;scroll-margin-top:20px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:1.55rem;font-weight:900;margin:0}
+
+/* ---------- slide viewer ---------- */
+.viewer{background:var(--card);border:1px solid var(--line);border-radius:18px;
+box-shadow:var(--shadow);padding:16px;margin-top:18px}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+background:#fff;aspect-ratio:16/9}
+.stage img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.float-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;
+border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);
+color:var(--accent);font-size:1.5rem;font-weight:900;line-height:1;cursor:pointer;
+display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.float-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.float-btn[disabled]{opacity:.35;cursor:default}
+.float-btn[disabled]:hover{background:rgba(255,255,255,.92);color:var(--accent);border-color:var(--line)}
+.float-btn.prev{left:12px}
+.float-btn.next{right:12px}
+.progress{height:4px;background:var(--peach);border-radius:2px;margin-top:14px;overflow:hidden}
+.progress i{display:block;height:100%;width:2%;background:var(--accent);border-radius:2px;transition:width .2s}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.controls .chapter{font-weight:700;margin-right:auto}
+.pagebox{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--muted)}
+.pagebox input{width:62px;min-height:44px;text-align:center;font:inherit;font-weight:700;color:var(--ink);
+border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:6px 8px}
+.pagebox input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+
+details.toc{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+details.toc summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;
+justify-content:space-between;padding:10px 16px;font-weight:900;background:var(--peach)}
+details.toc summary::-webkit-details-marker{display:none}
+details.toc summary::after{content:"＋";color:var(--accent);font-weight:900}
+details.toc[open] summary::after{content:"－"}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:14px}
+.toc-grid button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;
+min-height:48px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;
+font-weight:700;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.toc-grid button:hover{border-color:var(--accent);color:var(--accent)}
+.toc-grid button.active{background:var(--peach);border-color:var(--accent);color:var(--accent)}
+.toc-grid button .range{color:var(--muted);font-size:.85rem;font-weight:700;white-space:nowrap}
+.toc-grid button.active .range{color:var(--accent)}
+
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;
+margin-top:16px;max-height:190px;overflow-y:auto;padding:4px}
+.thumbs button{position:relative;padding:0;border:2px solid var(--line);border-radius:8px;
+overflow:hidden;background:#fff;cursor:pointer;line-height:0}
+.thumbs button img{width:100%;height:auto;display:block}
+.thumbs button span{position:absolute;left:4px;bottom:4px;background:rgba(28,25,23,.72);color:#fff;
+font-size:.7rem;font-weight:700;line-height:1;border-radius:999px;padding:3px 7px}
+.thumbs button:hover{border-color:var(--accent)}
+.thumbs button.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--peach)}
+
+.viewer:fullscreen{background:var(--bg);border:none;border-radius:0;padding:20px;
+display:flex;flex-direction:column;height:100%}
+.viewer:fullscreen .stage{flex:1;aspect-ratio:auto;min-height:0}
+.viewer:fullscreen .thumbs{display:none}
+.viewer.expanded{position:fixed;inset:0;z-index:60;border-radius:0;overflow-y:auto;margin:0}
+
+/* ---------- unit tabs ---------- */
+.tabs{display:flex;gap:6px;background:var(--peach);border:1px solid var(--line);
+border-radius:999px;padding:6px;margin-top:28px}
+.tabs button{flex:1;min-height:48px;border:none;background:transparent;border-radius:999px;
+font-weight:900;font-size:1rem;color:var(--muted);cursor:pointer;padding:8px 10px;
+transition:background .15s,color .15s}
+.tabs button:hover{color:var(--accent)}
+.tabs button.active{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+.panel{margin-top:0}
+.panel[hidden]{display:none}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:18px;
+box-shadow:var(--shadow);padding:72px 24px;margin-top:18px;text-align:center}
+.empty .big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.6rem;color:var(--muted);margin:0}
+.sim-card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+box-shadow:var(--shadow);padding:36px 28px;margin-top:18px;
+display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.sim-card h3{font-family:"Noto Serif TC",serif;font-size:1.5rem;font-weight:900;margin:0}
+.sim-card .pill{margin-left:auto;min-height:52px;padding:10px 34px;font-size:1.05rem}
+
+/* ---------- function cards ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h3{font-family:"Noto Serif TC",serif;font-size:1.35rem;font-weight:900;margin:0}
+.card .pill{align-self:flex-start;margin-top:auto}
+
+/* ---------- feedback ---------- */
+.fb{background:var(--card);border:1px solid var(--line);border-radius:18px;
+padding:24px;box-shadow:var(--shadow);margin-top:18px}
+.fb .hint{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+.fb label{display:block;font-weight:700;margin:0 0 8px}
+.fb label .opt{color:var(--muted);font-weight:500;font-size:.85rem}
+.fb select,.fb input[type="text"],.fb textarea{width:100%;font:inherit;color:var(--ink);
+background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.fb textarea{min-height:120px;resize:vertical;line-height:1.6}
+.fb select:focus,.fb input[type="text"]:focus,.fb textarea:focus{
+outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.fb .field{margin-bottom:18px}
+.fb .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fb .actions{display:flex;gap:12px;flex-wrap:wrap}
+.fb .actions .pill{flex:1 1 200px;justify-content:center;min-height:50px;font-size:1rem}
+.fb .output{margin-top:20px;display:none}
+.fb .output.show{display:block}
+.fb .output pre{margin:0;background:var(--peach);border:1px solid var(--line);border-radius:12px;
+padding:16px;white-space:pre-wrap;word-break:break-word;font-family:inherit;line-height:1.7}
+.fb .status{margin:10px 0 0;font-weight:700;color:var(--accent);min-height:1.4em}
+
+@media (max-width:880px){
+.wrap{display:block;padding:22px 18px 56px}
+aside{position:static;border-right:none;padding-right:0;min-height:0;margin-bottom:30px}
+aside .dept{margin-bottom:16px}
+nav{flex-direction:row;flex-wrap:wrap}
+nav a,nav button{width:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px}
+nav a.active,nav button.active{background:var(--peach);border-color:var(--accent)}
+.tabs button{font-size:.95rem;padding:8px 4px}
+.sim-card{padding:28px 22px}
+.sim-card .pill{margin-left:0;width:100%;justify-content:center}
+.nav-label{margin:16px 0 8px}
+.cards{grid-template-columns:1fr}
+.fb .row2{grid-template-columns:1fr}
+.viewer{padding:12px}
+.float-btn{width:44px;height:44px}
+.float-btn.prev{left:8px}.float-btn.next{right:8px}
+.controls .chapter{width:100%;margin-right:0}
+.thumbs{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));max-height:170px}
+.toc-grid{grid-template-columns:1fr}
+}
+
+/* ---------- exam quiz ---------- */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;
+box-shadow:var(--shadow);padding:28px;margin-top:18px}
+.quiz h3{font-family:"Noto Serif TC",serif;font-size:1.5rem;font-weight:900;margin:0}
+.quiz .q-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.mode-row{display:flex;gap:6px;background:var(--peach);border:1px solid var(--line);
+border-radius:999px;padding:6px;margin-top:22px;max-width:460px}
+.mode-row button{flex:1;min-height:48px;border:none;background:transparent;border-radius:999px;
+font-weight:900;font-size:1rem;color:var(--muted);cursor:pointer;padding:8px 10px}
+.mode-row button.active{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+.quiz .start-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.quiz .start-row .pill{min-height:52px;padding:10px 36px;font-size:1.05rem}
+.quiz .last-record{color:var(--muted);font-weight:700}
+.q-progress{display:flex;align-items:center;gap:14px}
+.q-progress .count{font-weight:900;color:var(--accent);white-space:nowrap}
+.q-progress .bar{flex:1;height:6px;background:var(--peach);border-radius:3px;overflow:hidden}
+.q-progress .bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .2s}
+.q-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.q-stem{font-size:1.12rem;font-weight:700;line-height:1.75;margin:14px 0 0}
+.q-opts{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.q-opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;
+min-height:56px;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;
+background:#fff;font-size:1.02rem;line-height:1.65;color:var(--ink);cursor:pointer;
+transition:border-color .15s,background .15s}
+.q-opt:hover{border-color:var(--accent)}
+.q-opt .letter{font-weight:900;color:var(--accent);min-width:1.2em}
+.q-opt.selected{border-color:var(--accent);background:var(--peach)}
+.q-opt.correct{border-color:#15803d;background:#e8f5ec}
+.q-opt.correct .letter{color:#15803d}
+.q-opt.wrong{border-color:#b42318;background:#fdecea}
+.q-opt.wrong .letter{color:#b42318}
+.q-opt[disabled]{cursor:default}
+.q-opt[disabled]:hover{border-color:var(--line)}
+.q-opt.correct[disabled]:hover{border-color:#15803d}
+.q-opt.wrong[disabled]:hover{border-color:#b42318}
+.q-feedback{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.q-feedback .verdict{font-weight:900;font-size:1.05rem;margin:0}
+.q-feedback .verdict.ok{color:#15803d}
+.q-feedback .verdict.no{color:#b42318}
+.q-feedback .explain{margin:8px 0 0;line-height:1.75}
+.q-feedback .chapter-link{margin-top:14px}
+.q-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.q-nav .pill{min-height:50px;padding:9px 30px;font-size:1rem}
+.q-nav .spacer{flex:1}
+.score-big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:2.6rem;line-height:1.2;margin:6px 0 0}
+.score-big small{font-size:1.1rem;color:var(--muted)}
+.topic-list{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.topic-row{display:grid;grid-template-columns:130px 1fr 64px;align-items:center;gap:14px}
+.topic-row .t-name{font-weight:700}
+.topic-row .t-bar{height:10px;background:var(--peach);border-radius:5px;overflow:hidden}
+.topic-row .t-bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.topic-row.weak .t-bar i{background:#b42318}
+.topic-row .t-num{font-weight:900;text-align:right;color:var(--muted)}
+.topic-row.weak .t-num{color:#b42318}
+.wrong-list{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.wrong-item{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.wrong-item .w-stem{font-weight:700;line-height:1.7;margin:10px 0 0}
+.wrong-item .w-ans{margin:10px 0 0;line-height:1.7}
+.wrong-item .w-ans .mine{color:#b42318;font-weight:700}
+.wrong-item .w-ans .right{color:#15803d;font-weight:700}
+.wrong-item .w-explain{margin:6px 0 0;color:var(--muted);line-height:1.75}
+.wrong-item .chapter-link{margin-top:12px}
+.explain-wrap{margin-top:14px}
+.explain-btn{min-height:44px;padding:7px 22px;font-size:.95rem}
+.explain-body[hidden]{display:none}
+.explain-body .explain,.explain-body .w-explain{margin-top:12px}
+@media (max-width:880px){
+.quiz{padding:20px 16px}
+.topic-row{grid-template-columns:104px 1fr 56px;gap:10px}
+.q-nav .pill{flex:1;justify-content:center;padding:9px 10px}
+.q-nav .spacer{display:none}
+}
+
+@media print{
+aside,.controls,.thumbs,details.toc,.float-btn,.fb .actions{display:none}
+.wrap{display:block}
+body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<aside>
+<p class="eyebrow">NUCLEAR MEDICINE</p>
+<p class="dept">核子醫學科</p>
+<p class="nav-label">單元</p>
+<nav aria-label="單元" id="unit-nav">
+<button type="button" data-unit="mpi" class="active"><span class="num">1</span><span class="unit-name">心臟專用半導體掃描儀</span></button>
+<button type="button" data-unit="spect"><span class="num">2</span><span class="unit-name">SPECT/CT</span></button>
+<button type="button" data-unit="pet"><span class="num">3</span><span class="unit-name">PET/CT</span></button>
+<button type="button" data-unit="radiation"><span class="num">4</span><span class="unit-name">同位素治療與輻射防護</span></button>
+</nav>
+<p class="nav-label">意見</p>
+<nav aria-label="意見">
+<a href="#feedback">意見回報</a>
+</nav>
+</aside>
+
+<main>
+<header class="hero">
+<p class="eyebrow" id="unit-eyebrow">MPI · MYOCARDIAL PERFUSION IMAGING</p>
+<h1 id="unit-title">心臟專用半導體掃描儀</h1>
+<div class="rule"></div>
+<div class="hero-row" id="unit-meta">
+<span class="meta-pill">Tl-201／MIBI</span>
+<span class="meta-pill">教學簡報 51 頁</span>
+<span class="spacer"></span>
+<a class="pill" href="#" aria-disabled="true" title="下載檔整理中">下載 PDF</a>
+<a class="pill" href="#" aria-disabled="true" title="下載檔整理中">下載 PPTX</a>
+</div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="單元內容">
+<button type="button" role="tab" data-tab="slides" class="active" aria-selected="true">教學簡報</button>
+<button type="button" role="tab" data-tab="simulation" aria-selected="false">情境模擬</button>
+<button type="button" role="tab" data-tab="exam" aria-selected="false">國考測驗</button>
+</div>
+
+<section id="panel-slides" class="panel" aria-label="教學簡報">
+
+<div class="viewer" id="viewer">
+<div class="stage" id="stage">
+<img id="slide-img" src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221280%22 height=%22720%22%3E%3Crect width=%221280%22 height=%22720%22 fill=%22%23F7E8D8%22/%3E%3C/svg%3E" alt="MPI 教學簡報第 1 頁" />
+<button type="button" class="float-btn prev" id="float-prev" aria-label="上一頁">‹</button>
+<button type="button" class="float-btn next" id="float-next" aria-label="下一頁">›</button>
+</div>
+<div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+<div class="controls">
+<span class="chapter" id="chapter-label">封面</span>
+<button type="button" class="pill" id="btn-prev">上一頁</button>
+<span class="pagebox">
+<input type="number" id="page-input" min="1" max="51" value="1" aria-label="頁碼" />
+<span>/ 51</span>
+</span>
+<button type="button" class="pill" id="btn-next">下一頁</button>
+<button type="button" class="pill" id="btn-fullscreen">全螢幕</button>
+</div>
+
+<details class="toc" id="toc">
+<summary>目錄</summary>
+<div class="toc-grid" id="toc-grid"></div>
+</details>
+
+<div class="thumbs" id="thumbs" aria-label="投影片縮圖"></div>
+</div>
+</section>
+
+<section id="panel-simulation" class="panel" aria-label="情境模擬" hidden>
+<div class="empty"><p class="big">建置中</p></div>
+</section>
+
+<section id="panel-exam" class="panel" aria-label="國考測驗" hidden>
+<div class="quiz" id="quiz"></div>
+</section>
+
+<section id="panel-empty" class="panel" aria-label="建置中" hidden>
+<div class="empty"><p class="big">建置中</p></div>
+</section>
+
+<section id="feedback" aria-label="意見回報">
+<div class="sec-head"><h2>意見回報</h2></div>
+<div class="fb">
+<p class="hint">填寫後複製回報文字，傳給臨床教師。</p>
+<div class="row2">
+<div class="field">
+<label for="fb-unit">單元</label>
+<select id="fb-unit">
+<option value="心臟專用半導體掃描儀">心臟專用半導體掃描儀</option>
+<option value="SPECT/CT">SPECT/CT</option>
+<option value="PET/CT">PET/CT</option>
+<option value="同位素治療與輻射防護">同位素治療與輻射防護</option>
+<option value="入口網站">入口網站</option>
+</select>
+</div>
+<div class="field">
+<label for="fb-feature">功能</label>
+<select id="fb-feature">
+<option value="教學簡報">教學簡報</option>
+<option value="情境模擬">情境模擬</option>
+<option value="國考測驗">國考測驗</option>
+<option value="其他">其他</option>
+</select>
+</div>
+</div>
+<div class="field">
+<label for="fb-text">意見</label>
+<textarea id="fb-text"></textarea>
+</div>
+<div class="actions">
+<button type="button" class="pill solid" id="fb-generate">產生回報文字</button>
+<button type="button" class="pill" id="fb-copy" disabled>複製回報文字</button>
+</div>
+<div class="output" id="fb-output">
+<pre id="fb-result"></pre>
+<p class="status" id="fb-status" role="status" aria-live="polite"></p>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+var TOTAL=51;
+var CHAPTERS=[
+{page:1,title:'封面'},
+{page:2,title:'導覽'},
+{page:3,title:'第 1 章　疾病與解剖生理'},
+{page:7,title:'第 2 章　臨床問題與適應症'},
+{page:11,title:'第 3 章　核醫原理'},
+{page:15,title:'第 4 章　示蹤劑與負荷藥物'},
+{page:20,title:'第 5 章　儀器與品管'},
+{page:24,title:'第 6 章　病人準備'},
+{page:29,title:'第 7 章　臨床操作流程'},
+{page:36,title:'第 8 章　後處理與判讀'},
+{page:43,title:'第 9 章　診斷意義與報告'},
+{page:45,title:'第 10 章　國考重點標記'},
+{page:48,title:'第 11 章　EPA 自我檢核'},
+{page:51,title:'結尾'}
+];
+function pad(n){return (n<10?'0':'')+n;}
+function slideSrc(n){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="1280" height="720" fill="#F7E8D8"/><text x="640" y="340" font-size="44" text-anchor="middle" fill="#C2410C" font-family="sans-serif">教學簡報 第 '+n+' 頁</text><text x="640" y="400" font-size="28" text-anchor="middle" fill="#78716C" font-family="sans-serif">投影片圖檔整理中，請先用目錄查看章節</text></svg>');}
+function thumbSrc(n){return slideSrc(n);}
+function chapterOf(page){
+var cur=CHAPTERS[0];
+for(var i=0;i<CHAPTERS.length;i++){ if(page>=CHAPTERS[i].page) cur=CHAPTERS[i];}
+return cur;
+}
+
+var viewer=document.getElementById('viewer');
+var stage=document.getElementById('stage');
+var img=document.getElementById('slide-img');
+var label=document.getElementById('chapter-label');
+var input=document.getElementById('page-input');
+var bar=document.getElementById('progress-bar');
+var prevBtns=[document.getElementById('btn-prev'),document.getElementById('float-prev')];
+var nextBtns=[document.getElementById('btn-next'),document.getElementById('float-next')];
+var current=1;
+
+/* 目錄 */
+var tocGrid=document.getElementById('toc-grid');
+var tocBtns=CHAPTERS.map(function(ch,i){
+var end=(i+1<CHAPTERS.length)?CHAPTERS[i+1].page-1:TOTAL;
+var b=document.createElement('button');
+b.type='button';
+var t=document.createElement('span'); t.textContent=ch.title;
+var r=document.createElement('span'); r.className='range';
+r.textContent=(ch.page===end)?('p.'+ch.page):('p.'+ch.page+'–'+end);
+b.appendChild(t); b.appendChild(r);
+b.addEventListener('click',function(){ goTo(ch.page);});
+tocGrid.appendChild(b);
+return b;
+});
+
+/* 縮圖 */
+var thumbs=document.getElementById('thumbs');
+var thumbBtns=[];
+for(var n=1;n<=TOTAL;n++){
+(function(page){
+var b=document.createElement('button');
+b.type='button';
+b.setAttribute('aria-label','第 '+page+' 頁');
+var im=document.createElement('img');
+im.src=thumbSrc(page); im.alt=''; im.loading='lazy';
+var s=document.createElement('span'); s.textContent=page;
+b.appendChild(im); b.appendChild(s);
+b.addEventListener('click',function(){ goTo(page);});
+thumbs.appendChild(b);
+thumbBtns.push(b);
+})(n);
+}
+
+function preload(page){
+if(page<1||page>TOTAL) return;
+var im=new Image(); im.src=slideSrc(page);
+}
+function goTo(page){
+page=Math.max(1,Math.min(TOTAL,page));
+current=page;
+img.src=slideSrc(page);
+img.alt='MPI 教學簡報第 '+page+' 頁';
+input.value=page;
+label.textContent=chapterOf(page).title;
+bar.style.width=(page/TOTAL*100)+'%';
+prevBtns.forEach(function(b){ b.disabled=(page===1);});
+nextBtns.forEach(function(b){ b.disabled=(page===TOTAL);});
+thumbBtns.forEach(function(b,i){
+var on=(i===page-1);
+b.classList.toggle('active',on);
+if(on){
+var top=b.offsetTop-thumbs.offsetTop;
+if(top<thumbs.scrollTop) thumbs.scrollTop=top-4;
+else if(top+b.offsetHeight>thumbs.scrollTop+thumbs.clientHeight)
+thumbs.scrollTop=top+b.offsetHeight-thumbs.clientHeight+4;
+}
+});
+var cur=chapterOf(page);
+tocBtns.forEach(function(b,i){ b.classList.toggle('active',CHAPTERS[i]===cur);});
+preload(page+1); preload(page-1);
+}
+prevBtns.forEach(function(b){ b.addEventListener('click',function(){ goTo(current-1);});});
+nextBtns.forEach(function(b){ b.addEventListener('click',function(){ goTo(current+1);});});
+input.addEventListener('change',function(){
+var v=parseInt(input.value,10);
+if(isNaN(v)){ input.value=current; return;}
+goTo(v);
+});
+document.addEventListener('keydown',function(e){
+var tag=(e.target&&e.target.tagName)||'';
+if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT') return;
+if(document.getElementById('panel-slides').hidden) return;
+if(e.key==='ArrowLeft') goTo(current-1);
+else if(e.key==='ArrowRight') goTo(current+1);
+else if(e.key==='Escape') viewer.classList.remove('expanded');
+});
+var touchX=null;
+stage.addEventListener('touchstart',function(e){ touchX=e.changedTouches[0].clientX;},{passive:true});
+stage.addEventListener('touchend',function(e){
+if(touchX===null) return;
+var dx=e.changedTouches[0].clientX-touchX;
+if(dx<=-48) goTo(current+1);
+else if(dx>=48) goTo(current-1);
+touchX=null;
+},{passive:true});
+
+/* 全螢幕（不支援時改為整頁放大） */
+var fsBtn=document.getElementById('btn-fullscreen');
+fsBtn.addEventListener('click',function(){
+if(document.fullscreenElement){ document.exitFullscreen(); return;}
+if(viewer.classList.contains('expanded')){ viewer.classList.remove('expanded'); return;}
+if(viewer.requestFullscreen){
+var p=viewer.requestFullscreen();
+if(p&&p.catch) p.catch(function(){ viewer.classList.add('expanded');});
+}else{
+viewer.classList.add('expanded');
+}
+});
+goTo(1);
+
+/* 單元與分頁切換 */
+var UNITS={
+mpi:{title:'心臟專用半導體掃描儀',eyebrow:'MPI · MYOCARDIAL PERFUSION IMAGING',ready:true},
+spect:{title:'SPECT/CT',eyebrow:'SPECT/CT',ready:false},
+pet:{title:'PET/CT',eyebrow:'PET/CT',ready:false},
+radiation:{title:'同位素治療與輻射防護',eyebrow:'ISOTOPE THERAPY · RADIATION PROTECTION',ready:false}
+};
+var currentUnit='mpi';
+var currentTab='slides';
+var unitBtns=Array.prototype.slice.call(document.querySelectorAll('#unit-nav button'));
+var tabBtns=Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+var panels={
+slides:document.getElementById('panel-slides'),
+simulation:document.getElementById('panel-simulation'),
+exam:document.getElementById('panel-exam'),
+empty:document.getElementById('panel-empty')
+};
+function renderUnit(){
+var u=UNITS[currentUnit];
+document.getElementById('unit-title').textContent=u.title;
+document.getElementById('unit-eyebrow').textContent=u.eyebrow;
+document.getElementById('unit-meta').style.display=u.ready?'':'none';
+unitBtns.forEach(function(b){ b.classList.toggle('active',b.getAttribute('data-unit')===currentUnit);});
+tabBtns.forEach(function(b){
+var on=b.getAttribute('data-tab')===currentTab;
+b.classList.toggle('active',on);
+b.setAttribute('aria-selected',on?'true':'false');
+});
+Object.keys(panels).forEach(function(k){ panels[k].hidden=true;});
+panels[(currentTab==='exam'||u.ready)?currentTab:'empty'].hidden=false;
+var fbUnit=document.getElementById('fb-unit');
+if(fbUnit) fbUnit.value=u.title;
+document.body.setAttribute('data-unit',currentUnit);
+document.dispatchEvent(new CustomEvent('unit-change',{detail:currentUnit}));
+}
+unitBtns.forEach(function(b){
+b.addEventListener('click',function(){
+currentUnit=b.getAttribute('data-unit');
+currentTab='slides';
+renderUnit();
+try{ history.replaceState(null,'','#'+currentUnit);}catch(e){}
+window.scrollTo({top:0,behavior:'smooth'});
+});
+});
+tabBtns.forEach(function(b){
+b.addEventListener('click',function(){
+currentTab=b.getAttribute('data-tab');
+renderUnit();
+});
+});
+var initUnit=(location.hash||'').replace('#','');
+if(UNITS[initUnit]) currentUnit=initUnit;
+renderUnit();
+
+/* 意見回報 */
+var fbUnitSel=document.getElementById('fb-unit');
+var feature=document.getElementById('fb-feature');
+var text=document.getElementById('fb-text');
+var genBtn=document.getElementById('fb-generate');
+var copyBtn=document.getElementById('fb-copy');
+var output=document.getElementById('fb-output');
+var result=document.getElementById('fb-result');
+var status=document.getElementById('fb-status');
+
+genBtn.addEventListener('click',function(){
+var body=text.value.trim();
+output.classList.add('show');
+if(!body){
+result.textContent='';
+copyBtn.disabled=true;
+status.textContent='請先填寫意見。';
+text.focus();
+return;
+}
+var lines=['','單元：'+fbUnitSel.value,'功能：'+feature.value];
+lines.push('意見：'+body);
+result.textContent=lines.join('\n');
+copyBtn.disabled=false;
+status.textContent='已產生回報文字。';
+});
+copyBtn.addEventListener('click',function(){
+var report=result.textContent;
+if(!report) return;
+function done(){ status.textContent='已複製，請貼上傳給臨床教師。';}
+function fallback(){
+var range=document.createRange();
+range.selectNodeContents(result);
+var sel=window.getSelection();
+sel.removeAllRanges();
+sel.addRange(range);
+var ok=false;
+try{ ok=document.execCommand('copy');}catch(e){ ok=false;}
+status.textContent=ok?'已複製，請貼上傳給臨床教師。':'已選取文字，請長按或按 Ctrl+C 複製。';
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(report).then(done,fallback);
+}else{ fallback();}
+});
+[fbUnitSel,feature,text].forEach(function(el){
+el.addEventListener('input',function(){
+if(output.classList.contains('show')&&result.textContent){
+copyBtn.disabled=true;
+status.textContent='內容已修改，請重新產生回報文字。';
+}
+});
+});
+})();
+</script>
+
+<script>
+(function(){
+var QUESTION_BANK = {"mpi":[{"id":"nm-exam-111-1-q01","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"111年第一次","question_no":1,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列何者與 82Rb-rubidium chloride 進入心肌細胞的機轉相同？","options":{"A":"13N-ammonia","B":"99mTc-sestamibi","C":"201Tl-thallous chloride","D":"18F-FDG"},"answer":"C","explanation":"82Rb 與 201Tl 均為鉀離子類似物，經 Na+/K+-ATPase 主動運輸進入心肌細胞；82Rb 屬正子心肌灌注製劑。"},{"id":"nm-exam-111-1-q17","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"111年第一次","question_no":17,"topic":"儀器與品管","slide_chapter":"5 儀器與品管","stem":"有關 SPECT-CT 進行心肌灌注造影檢查，CT 所扮演的角色與作用，下列敘述何者正確？①CT 影像可用於衰減校正之用 ②配合 CT 顯影劑的注射後可呈現血管分布與血流區域的關係 ③CT 影像可作為診斷心室中隔缺損之用 ④CT 影像可用於觀察冠狀動脈的鈣化","options":{"A":"①②③","B":"②③④","C":"①③④","D":"①②④"},"answer":"D","explanation":"CT 可提供衰減校正、顯影後血管分布資訊，並可觀察冠狀動脈鈣化，故選①②④。"},{"id":"nm-exam-111-1-q27","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"111年第一次","question_no":27,"topic":"檢查流程","slide_chapter":"7 臨床操作流程","stem":"有關負荷（stress）－休息（rest）201Tl-TlCl 心肌灌注檢查，下列敘述何者正確？①負荷可選擇運動或藥物的方式來進行 ②注射的活度為 8～10 mCi ③負荷後經 1 小時減少背景活性，才開始進行負荷造影 ④負荷造影後休息 3 小時左右，再進行休息造影","options":{"A":"①②","B":"②③","C":"③④","D":"①④"},"answer":"D","explanation":"201Tl 負荷可採運動或藥物方式，負荷造影後約休息 3 小時再進行休息（再分布）造影，故選①④。"},{"id":"nm-exam-111-2-q03","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"111年第二次","question_no":3,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"有關 99mTc-sestamibi 的敘述，下列何者最適當？","options":{"A":"可用於心肌灌注造影，但不能用於腫瘤檢查","B":"為 Tc(+1)結合 6 個配位子形成的正一價錯化合物","C":"不可單獨用於副甲狀腺病變的影像檢查","D":"製備時不需要加熱"},"answer":"B","explanation":"99mTc-sestamibi 為 Tc(+1) 與 6 個配位子形成的正一價錯化合物，是其結構特徵。"},{"id":"nm-exam-111-2-q20","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"111年第二次","question_no":20,"topic":"負荷藥物與禁忌","slide_chapter":"4 示蹤劑與負荷藥物","stem":"以藥物壓力相做心臟灌流造影，病人有下列那一個情況時為 dipyridamole 禁忌症？","options":{"A":"裝心律調節器者","B":"腎功能不好者","C":"有氣喘者","D":"肝功能不好者"},"answer":"C","explanation":"Dipyridamole 使內生性 adenosine 增加，具支氣管收縮風險，氣喘病人為禁忌症。"},{"id":"nm-exam-111-2-q21","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"111年第二次","question_no":21,"topic":"負荷藥物與禁忌","slide_chapter":"4 示蹤劑與負荷藥物","stem":"以 dipyridamole 做壓力相心臟灌流造影時，當有副作用時下列何種藥物可作為緩解之用？","options":{"A":"atropine","B":"aminophylline","C":"adenosine","D":"insulin"},"answer":"B","explanation":"Aminophylline 可拮抗 adenosine 作用，用於緩解 dipyridamole 負荷引起的副作用。"},{"id":"nm-exam-111-2-q25","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"111年第二次","question_no":25,"topic":"儀器與品管","slide_chapter":"5 儀器與品管","stem":"201Tl-TlCl 心肌灌注斷層檢查最常用的準直儀為：","options":{"A":"低能量一般用途","B":"低能量高解析度","C":"中能量高敏感度","D":"中能量一般用途"},"answer":"A","explanation":"201Tl 主要光子能量屬低能量範圍，心肌灌注斷層最常用低能量一般用途準直儀。"},{"id":"nm-exam-111-2-q27","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"111年第二次","question_no":27,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"關於心肌灌注藥物 201Tl-TlCl 和 99mTc-MIBI 的敘述，下列何者正確？①201Tl-TlCl 對病人的輻射劑量較高 ②99mTc-MIBI 對工作人員的輻射劑量較高 ③201Tl-TlCl 受到軟組織衰減的影響較大 ④在高血流狀態下，99mTc-MIBI 的攝取分率較 201Tl-TlCl 為佳","options":{"A":"①②③","B":"②③④","C":"①③④","D":"①②④"},"answer":"A","explanation":"201Tl 半衰期長、光子能量低，病人劑量與軟組織衰減影響較大；99mTc-MIBI 使用活度較高，工作人員劑量較高，故選①②③。"},{"id":"nm-exam-112-1-q17","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"112年第一次","question_no":17,"topic":"心功能與gating","slide_chapter":"8 後處理與判讀","stem":"在進行門控單光子斷層心肌灌注掃描（gated SPECT MPI）時，以心電圖 R 波來同步影像訊號的收取，一般將每一心跳週期的影像資料區分為幾個時區（period）的圖像？","options":{"A":"6","B":"10","C":"12","D":"16"},"answer":"D","explanation":"Gated SPECT MPI 一般以 R 波同步，將每一心跳週期分為 16 個時區圖像。"},{"id":"nm-exam-112-1-q18","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"112年第一次","question_no":18,"topic":"假影辨識","slide_chapter":"8 後處理與判讀","stem":"女性病患進行心肌灌注單光子電腦斷層造影，若懷疑橫膈膜衰減造成假影，可以下列那些方式印證？①以適當的俯位相造影 ②可用 CT 影像做衰減校正 ③將投影影像以電影播放（cinematic display）的方式仔細審視 ④將胸罩拿掉，重做一次","options":{"A":"①②③","B":"①②④","C":"①③④","D":"②③④"},"answer":"A","explanation":"俯位相造影、CT 衰減校正與電影播放審視投影影像皆可協助印證橫膈膜衰減假影；移除胸罩針對的是乳房衰減，故選①②③。"},{"id":"nm-exam-112-1-q23","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"112年第一次","question_no":23,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列核醫製劑何者不適合用於心肌灌流造影？","options":{"A":"82Rb-RbCl","B":"13N-ammonia","C":"201Tl-TlCl","D":"99mTc-RBC"},"answer":"D","explanation":"99mTc-RBC 為血池造影製劑，不適合用於心肌灌流造影；82Rb-RbCl 與 13N-ammonia 為正子心肌灌注製劑。"},{"id":"nm-exam-112-1-q27","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"112年第一次","question_no":27,"topic":"假影辨識","slide_chapter":"8 後處理與判讀","stem":"用運動方式進行負荷（stress）試驗的心肌灌注造影時，若病人有下列何種情形，會在中膈壁（septum）出現可逆性灌注缺損而產生偽陽性結果？","options":{"A":"右束支傳導阻滯（right bundle branch block）","B":"左束支傳導阻滯（left bundle branch block）","C":"一級房室傳導阻滯（1st degree AV block）","D":"二級房室傳導阻滯（2nd degree AV block）"},"answer":"B","explanation":"左束支傳導阻滯在運動負荷時可造成中膈壁可逆性灌注缺損，形成偽陽性。"},{"id":"nm-exam-112-2-q17","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"112年第二次","question_no":17,"topic":"負荷藥物與禁忌","slide_chapter":"4 示蹤劑與負荷藥物","stem":"有關 201Tl 心肌灌注造影檢查藥物壓力（pharmacologic stress）測試的藥劑，下列何者錯誤？","options":{"A":"dipyridamole","B":"dobutamine","C":"aminophylline","D":"adenosine"},"answer":"C","explanation":"Aminophylline 是拮抗血管擴張型負荷副作用的藥物，不是藥物壓力測試藥劑。"},{"id":"nm-exam-112-2-q21","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"112年第二次","question_no":21,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"201Tl-TlCl 是心臟灌流造影常用的藥物之一，其衰變模式為何？","options":{"A":"正子衰變（β+ decay）","B":"電子捕獲（electron capture）","C":"異構過渡（isomeric transition）","D":"貝他衰變（β- decay）"},"answer":"B","explanation":"201Tl 以電子捕獲方式衰變。"},{"id":"nm-exam-112-2-q23","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"112年第二次","question_no":23,"topic":"負荷藥物與禁忌","slide_chapter":"4 示蹤劑與負荷藥物","stem":"做心臟灌流造影檢查可以藥物壓力相取代運動壓力相，藥物的機轉主要為冠狀動脈血管擴張，下列何者錯誤？","options":{"A":"dipyridamole","B":"adenosine","C":"dobutamine","D":"regadenoson"},"answer":"C","explanation":"Dobutamine 主要經 β 受體增加心率與心肌收縮力產生負荷，並非以冠狀動脈血管擴張為主要機轉。"},{"id":"nm-exam-112-2-q25","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"112年第二次","question_no":25,"topic":"負荷藥物與禁忌","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列何種患者不適合使用 adenosine 作為心肌灌注掃描的負壓藥物？","options":{"A":"高血壓","B":"糖尿病","C":"氣喘","D":"癌症"},"answer":"C","explanation":"Adenosine 具支氣管收縮風險，氣喘患者不適合使用其作為負荷藥物。"},{"id":"nm-exam-112-2-q26","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"112年第二次","question_no":26,"topic":"假影辨識","slide_chapter":"8 後處理與判讀","stem":"進行 99mTc-MIBI 心肌灌注造影檢查時，下列何種措施對於移動假影（motion artifact）的預防或事後補救沒有幫助？","options":{"A":"進行運動負荷後，儘量在 5 分鐘之內開始掃描工作","B":"使用手架或腳墊，幫病人調整至舒服的姿勢後再開始掃描工作","C":"使用移動校正（motion correction）軟體","D":"向病患詳細說明原因後，重新掃描並請病人注意避免移動"},"answer":"A","explanation":"運動後儘速開始掃描不能預防或補救移動假影；舒適固定姿勢、移動校正軟體與重新掃描才有幫助。"},{"id":"nm-exam-113-1-q11","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第一次","question_no":11,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列何者可用於臨床 SPECT 心肌灌注造影，且萃取分率（extraction fraction，%）最高？","options":{"A":"201Tl-TlCl","B":"99mTc-sestamibi","C":"99mTc-tetrofosmin","D":"82Rb-RbCl"},"answer":"A","explanation":"SPECT 心肌灌注製劑中，201Tl-TlCl 的萃取分率最高；82Rb-RbCl 為正子灌注製劑。"},{"id":"nm-exam-113-1-q18","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第一次","question_no":18,"topic":"影像判讀","slide_chapter":"8 後處理與判讀","stem":"下列何者 201Tl-TlCl 影像評估為心肌缺血（myocardial ischemia）的可能性最高？","options":{"A":"壓力相影像出現灌注缺損，延遲相影像為正常","B":"壓力相和延遲相影像皆出現一致性的灌注缺損","C":"壓力相和延遲相影像皆出現灌注缺損，而延遲相時的缺損範圍較大","D":"壓力相影像為正常，延遲相影像出現灌注缺損"},"answer":"A","explanation":"壓力相缺損而延遲相恢復正常為可逆性缺損，符合負荷誘發心肌缺血的典型表現。"},{"id":"nm-exam-113-1-q19","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第一次","question_no":19,"topic":"負荷藥物與禁忌","slide_chapter":"4 示蹤劑與負荷藥物","stem":"病患進行壓力相心肌灌注檢查而給與 dipyridamole（persantine），出現頭痛、低血壓症狀時，為了改善此狀況，下列何者為可考慮的方法？①休息 ②注射 dobutamine ③給與氧氣 ④注射 aminophylline","options":{"A":"①②③","B":"①②④","C":"①③④","D":"②③④"},"answer":"C","explanation":"Dipyridamole 副作用可採休息、給與氧氣，並以 aminophylline 拮抗 adenosine 作用緩解；dobutamine 非其解救藥物，故選①③④。"},{"id":"nm-exam-113-1-q25","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第一次","question_no":25,"topic":"負荷測試","slide_chapter":"7 臨床操作流程","stem":"關於心肌灌流造影的敘述，下列何者錯誤？","options":{"A":"心肌缺血通常需要做壓力相和休息相","B":"壓力相可以用運動或施予藥物進行測試","C":"運動壓力相心跳至少要到達年齡預測最大心率的 70％才足夠","D":"壓力相可用血管擴張劑或貝他促效劑（beta agonist）"},"answer":"C","explanation":"C 錯誤：運動負荷心跳只達年齡預測最大心率的 70％並不足夠。"},{"id":"nm-exam-113-2-q01","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第二次","question_no":1,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列有關 201Tl-thallous chloride 的敘述，何者正確？","options":{"A":"201Tl 為加速器製造核種，半衰期 68 小時","B":"在體內行為類似鈉離子","C":"可用於心肌灌注、甲狀腺腫瘤、腦瘤造影檢查","D":"在心肌中不會再分布"},"answer":"C","explanation":"201Tl-thallous chloride 可用於心肌灌注、甲狀腺腫瘤與腦瘤造影檢查。"},{"id":"nm-exam-113-2-q08","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第二次","question_no":8,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列何者非核醫臨床使用於心肌造影之藥物？","options":{"A":"18F-FDG","B":"99mTc-sestamibi","C":"13N-NH3","D":"99mTc-phytate"},"answer":"D","explanation":"99mTc-phytate 主要用於肝脾等網狀內皮系統造影，非心肌造影藥物。"},{"id":"nm-exam-113-2-q12","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第二次","question_no":12,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列心肌造影核醫藥物，何者作用機制相同？①201Tl-TlCl ②82Rb-RbCl ③123I-MIBG ④99mTc-sestamibi","options":{"A":"①②","B":"②③","C":"③④","D":"①④"},"answer":"A","explanation":"201Tl-TlCl 與 82Rb-RbCl 均為鉀離子類似物，作用機制相同，故選①②。"},{"id":"nm-exam-113-2-q18","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第二次","question_no":18,"topic":"影像判讀","slide_chapter":"8 後處理與判讀","stem":"心肌灌注造影出現左心室前壁及中膈大片可逆性缺損時，下列何種狀況最為可能？","options":{"A":"左前降支冠狀動脈有嚴重狹窄，造成嚴重心肌缺血","B":"右冠狀動脈有輕微狹窄，造成輕微心肌缺血","C":"左迴旋支冠狀動脈有嚴重狹窄，造成嚴重心肌缺血","D":"女性乳房造成之衰減假影，可不予理會"},"answer":"A","explanation":"左心室前壁與中膈主要由左前降支供應，大片可逆性缺損提示該血管嚴重狹窄造成心肌缺血。"},{"id":"nm-exam-113-2-q26","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第二次","question_no":26,"topic":"影像判讀","slide_chapter":"8 後處理與判讀","stem":"完成心肌灌注造影的影像重建工作後，後續應將斷層影像重新旋轉（re-orientation）成下列那三種標準的心臟方位？①transaxial axis ②vertical long axis ③short axis ④horizontal long axis ⑤coronal axis","options":{"A":"①②④","B":"②③④","C":"①③⑤","D":"③④⑤"},"answer":"B","explanation":"心肌灌注斷層影像標準方位為 vertical long axis、short axis 與 horizontal long axis，故選②③④。"},{"id":"nm-exam-113-2-q27","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"113年第二次","question_no":27,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"常規心肌灌注造影的放射藥物中，下列何者對病人造成的輻射劑量最大？","options":{"A":"99mTc-sestamibi","B":"201Tl-TlCl","C":"13N-ammonia","D":"82Rb-RbCl"},"answer":"B","explanation":"201Tl-TlCl 半衰期較長，對病人造成的輻射劑量在常規心肌灌注藥物中最大。"},{"id":"nm-exam-114-1-q09","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第一次","question_no":9,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列何者可作為心肌灌流正子造影之藥物？","options":{"A":"123I-MIBG","B":"201Tl-TlCl","C":"18F-FDG","D":"82Rb-RbCl"},"answer":"D","explanation":"82Rb-RbCl 為心肌灌流正子造影藥物。"},{"id":"nm-exam-114-1-q11","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第一次","question_no":11,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"有關 201Tl-TlCl 的敘述，下列何者錯誤？","options":{"A":"為 +3 價離子化合物","B":"為迴旋加速器產製的放射核種","C":"心肌攝取有再分布（redistribution）現象","D":"可作為腫瘤造影藥物"},"answer":"A","explanation":"A 錯誤：201Tl-TlCl 為 +1 價離子化合物，並非 +3 價。"},{"id":"nm-exam-114-1-q17","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第一次","question_no":17,"topic":"假影辨識","slide_chapter":"8 後處理與判讀","stem":"進行 201Tl 心肌灌注 SPECT 掃描時，左心室下壁常受到下列何者的放射活性干擾，而難以判讀是否有缺損？","options":{"A":"肺臟","B":"橫膈膜","C":"腎臟","D":"胰臟"},"answer":"B","explanation":"左心室下壁鄰近橫膈膜，常受其放射活性干擾而難以判讀缺損。"},{"id":"nm-exam-114-1-q23","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第一次","question_no":23,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"有關 99mTc-sestamibi 心臟造影藥物的敘述，下列何者錯誤？","options":{"A":"主動運輸進入心肌細胞","B":"留在細胞內粒線體區域","C":"吸收後只有微量的再分布","D":"由腎臟和膽道系統排泄"},"answer":"A","explanation":"A 錯誤：99mTc-sestamibi 以被動擴散進入心肌細胞並滯留於粒線體，並非主動運輸。"},{"id":"nm-exam-114-1-q24","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第一次","question_no":24,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"有關 201Tl-TlCl 做心肌造影的特性及原理，下列敘述何者錯誤？","options":{"A":"類似鉀離子","B":"被鈉鉀幫浦主動運輸","C":"吸收後只有微量的再分布","D":"首次穿流心肌萃取率達 85％"},"answer":"C","explanation":"C 錯誤：201Tl-TlCl 吸收後有明顯再分布現象，並非只有微量再分布。"},{"id":"nm-exam-114-1-q25","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第一次","question_no":25,"topic":"影像判讀","slide_chapter":"8 後處理與判讀","stem":"有關核醫心臟灌注造影的敘述，下列何者為典型缺氧變化？","options":{"A":"壓力相正常，休息相正常","B":"壓力相缺損，休息相正常","C":"壓力相正常，休息相缺損","D":"壓力相缺損，休息相缺損"},"answer":"B","explanation":"壓力相出現缺損、休息相恢復正常為可逆性缺損，是典型心肌缺氧（缺血）變化。"},{"id":"nm-exam-114-2-q01","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第二次","question_no":1,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"82Rb-RbCl 可評估心肌灌注的原因，最可能為下列何者？","options":{"A":"82Rb 的化學性質類似於鈣離子","B":"82Rb 的化學性質類似於鉀離子","C":"82Rb 的物理性質類似於白血球","D":"82Rb 的物理性質類似於紅血球"},"answer":"B","explanation":"82Rb 化學性質類似鉀離子，可被心肌細胞攝取而評估心肌灌注。"},{"id":"nm-exam-114-2-q14","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第二次","question_no":14,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列心肌灌注造影製劑，何者是透過血液擴散進入心肌細胞粒線體並產生滯留效應，缺血心肌細胞對其攝取會減少？","options":{"A":"18F-FDG","B":"201Tl-TlCl","C":"99mTc-sestamibi","D":"99mTc-PYP"},"answer":"C","explanation":"99mTc-sestamibi 為脂溶性陽離子，經血流擴散進入心肌細胞並滯留於粒線體，攝取量反映灌注與細胞存活狀態，缺血心肌攝取減少。"},{"id":"nm-exam-114-2-q15","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第二次","question_no":15,"topic":"影像判讀","slide_chapter":"8 後處理與判讀","stem":"單光子電腦斷層掃描（SPECT）的心肌灌注造影所使用的影像分析軟體通常將左心室心肌分為 17 個節段，下列各節段何者對應到右冠狀動脈？①mid inferior ②apical anterior ③basal anterolateral ④basal anteroseptal ⑤basal inferoseptal","options":{"A":"①⑤","B":"②③","C":"②④","D":"③④"},"answer":"A","explanation":"17 節段模型中，mid inferior 與 basal inferoseptal 屬右冠狀動脈供應範圍，故選①⑤。"},{"id":"nm-exam-114-2-q16","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第二次","question_no":16,"topic":"心功能與gating","slide_chapter":"8 後處理與判讀","stem":"ECG-gated 心肌灌注造影無法獲得下列資訊？","options":{"A":"左心室代謝情形","B":"左心室之射出分率（LVEF）","C":"左心室之體積（volume）","D":"左心室壁運動情形（wall motion）"},"answer":"A","explanation":"ECG-gated 心肌灌注造影可得 LVEF、左心室體積與壁運動等功能資訊，無法評估左心室代謝情形。"},{"id":"nm-exam-114-2-q17","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第二次","question_no":17,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"有關心肌灌注造影所用的 201Tl-TlCl 和 99mTc-sestamibi 比較，下列何者錯誤？","options":{"A":"201Tl-TlCl 能峰分布約在 60～80 keV；99mTc-sestamibi 能峰為 140 keV","B":"201Tl-TlCl 物理半衰期約 73 小時；99mTc-sestamibi 物理半衰期約 6 小時","C":"201Tl-TlCl 由孳生器（generator）產生；99mTc 由迴旋加速器（cyclotron）產生","D":"201Tl-TlCl 對受檢者的輻射吸收劑量較 99mTc-sestamibi 高"},"answer":"C","explanation":"C 錯誤：201Tl 由迴旋加速器產生，99mTc 由孳生器產生，兩者來源寫反；其餘能峰、半衰期與輻射劑量敘述正確。"},{"id":"nm-exam-114-2-q19","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第二次","question_no":19,"topic":"假影辨識","slide_chapter":"8 後處理與判讀","stem":"有關心肌灌注造影的各種假影（artifact），下列敘述何者錯誤？","options":{"A":"左分支束阻斷（LBBB）在運動壓力心肌灌注造影所造成的假影是在隔壁（septal wall）或是前隔壁（anteroseptal wall）的可逆性缺損","B":"腸胃道的活性有可能會和左心下壁重疊，而遮蓋下壁（inferior wall）的灌注缺損","C":"男性的左心側壁（lateral wall）的固定性缺損（fixed defect），可排除心肌缺血","D":"若在心臟附近有腸胃道的局部亮點，使用濾波反投影（filtered back projection）方法重組時，通常會在心臟下壁造成缺損假影"},"answer":"C","explanation":"C 錯誤：固定性缺損可能為心肌梗塞或疤痕等病變，不能逕行排除心肌缺血相關病變，須結合壁運動等資訊判讀。"},{"id":"nm-exam-114-2-q24","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"114年第二次","question_no":24,"topic":"假影辨識","slide_chapter":"8 後處理與判讀","stem":"進行心肌灌注造影，若懷疑左心室下壁的灌注缺損是下列何種假影造成時，可採俯臥（prone）姿勢再次掃描加以辨認？","options":{"A":"橫膈衰減假影","B":"乳房衰減假影","C":"散射假影","D":"低計數假影"},"answer":"A","explanation":"俯臥姿勢可改變橫膈與左心室下壁的相對位置，用於辨認橫膈衰減假影。"},{"id":"nm-exam-115-1-q23","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"115年第一次","question_no":23,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"關於核醫心肌造影的敘述，下列何者錯誤？","options":{"A":"同位素心肌攝取量與血流量及心肌是否存活有關","B":"201Tl-TlCl 半衰期 12 小時，為主動運輸進入心肌，在不同狀況的心肌細胞的清除率不同，在心肌受傷或缺氧時，清除率較快，因此會有逆再分布（reverse redistribution）的現象","C":"99mTc-sestamibi 半衰期為 6 小時，是利用被動運輸進入心肌","D":"201Tl-TlCl 擁有與鉀離子類似的生物分布特性"},"answer":"B","explanation":"B 錯誤：201Tl-TlCl 半衰期約 73 小時，並非 12 小時。"},{"id":"nm-exam-115-1-q24","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"115年第一次","question_no":24,"topic":"病人準備","slide_chapter":"6 病人準備","stem":"接受心肌血流灌注造影（myocardial perfusion scintigraphy）病人，建議至少停用含咖啡因食物多少小時？","options":{"A":"6","B":"12～24","C":"36～48","D":"60～72"},"answer":"B","explanation":"咖啡因拮抗 adenosine 受體，會削弱血管擴張型藥物負荷效果，檢查前至少停用含咖啡因食物 12～24 小時。"},{"id":"nm-exam-115-1-q25","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"115年第一次","question_no":25,"topic":"儀器與品管","slide_chapter":"5 儀器與品管","stem":"有關新一代半導體心臟專用單光子造影儀的敘述，下列何者錯誤？","options":{"A":"在偵檢器（detector）、準直儀（collimator）的設計與傳統造影儀不同","B":"利用偵檢器（detector）圍繞病患旋轉，達到連續收影，故能提高收影效率","C":"目前國內較常見的半導體造影儀，其材質是碲鋅鎘（cadmium zinc telluride, CZT）","D":"相較傳統造影儀可提高偵測效率及影像品質"},"answer":"B","explanation":"B 錯誤：半導體心臟專用造影儀以多組偵檢器圍繞並聚焦心臟收影，提高收影效率，並非偵檢器繞病人旋轉連續收影。"},{"id":"nm-exam-115-2-q08","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"115年第二次","question_no":8,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"有關 99mTc-sestamibi 之敘述，下列何者錯誤？","options":{"A":"其結構為鎝一價六配位之親水性金屬錯合物","B":"可取代 201TlCl 作為心肌灌注造影","C":"其製程是利用亞錫還原後形成 99mTc-citrate，再與 MIBI 交換配位獲得","D":"可用於乳癌及副甲狀腺機能亢進之檢查"},"answer":"A","explanation":"A 錯誤：99mTc-sestamibi 為鎝一價六配位之親脂性金屬錯合物，並非親水性。"},{"id":"nm-exam-115-2-q18","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"115年第二次","question_no":18,"topic":"示蹤劑與藥物","slide_chapter":"4 示蹤劑與負荷藥物","stem":"下列何種心肌灌注製劑，因半衰期限制，於檢查前才由迴旋加速器產生，以提供正子同位素合成檢查藥物？","options":{"A":"13N-ammonia","B":"82Rb-RbCl","C":"201Tl-TlCl","D":"18F-FDG"},"answer":"A","explanation":"13N 半衰期短，13N-ammonia 須於檢查前由迴旋加速器產生正子同位素合成。"},{"id":"nm-exam-115-2-q25","unit_id":1,"unit":"心臟專用半導體掃描儀","session":"115年第二次","question_no":25,"topic":"假影辨識","slide_chapter":"8 後處理與判讀","stem":"關於核醫 201Tl-TlCl 心肌灌注檢查的 upward creep，下列敘述何者正確？","options":{"A":"upward creep 的心肌缺損主要發生在上壁","B":"upward creep 的現象出現在藥物壓力測試","C":"upward creep 為受檢者呼吸速率改變造成","D":"運動後立即造影可避免 upward creep 的產生"},"answer":"C","explanation":"Upward creep 為運動後受檢者呼吸速率改變、橫膈位置逐漸變化所造成的心臟位置上移假影。"}],"spect":[{"id":"nm-exam-111-2-q31","unit_id":2,"unit":"SPECT/CT","session":"111年第二次","question_no":31,"topic":"適應症與判讀","slide_chapter":null,"stem":"在 99mTc-MDP 骨骼造影時，下列何部位之積聚最少?","options":{"A":"腎臟","B":"腦部","C":"乳房","D":"膀胱"},"answer":"B","explanation":"99mTc-MDP 經腎臟排泄，腎臟與膀胱可見放射活性，乳房亦可有軟組織積聚；腦部正常積聚最少，故選 B。"},{"id":"nm-exam-111-2-q33","unit_id":2,"unit":"SPECT/CT","session":"111年第二次","question_no":33,"topic":"適應症與判讀","slide_chapter":null,"stem":"下列何者不是 99mTc-methylene diphosphonate（MDP）造影的臨床適應症？","options":{"A":"偵測骨骼轉移病灶","B":"骨質疏鬆症","C":"蜂窩性組織炎","D":"缺血性股骨頭壞死"},"answer":"B","explanation":"99mTc-MDP 骨骼造影用於偵測骨轉移、區分蜂窩性組織炎與骨髓炎及評估缺血性股骨頭壞死等骨代謝異常；骨質疏鬆症不是其臨床適應症，故選 B。"},{"id":"nm-exam-112-1-q01","unit_id":2,"unit":"SPECT/CT","session":"112年第一次","question_no":1,"topic":"示蹤劑與機轉","slide_chapter":null,"stem":"有關 99mTc-MDP 的敘述，下列何者最適當？","options":{"A":"核心 Tc 氧化態（oxidation state）為+5 價","B":"目前臨床用途與 99mTc-PYP（pyrophosphate）相同","C":"體內穩定性優於 99mTc-PYP（pyrophosphate）","D":"血中活度清除快速，注射後 30 分鐘即可進行骨骼造影"},"answer":"C","explanation":"99mTc-MDP 在體內較 99mTc-PYP 穩定、不易水解，故選 C；其骨骼造影須待軟組織背景清除後進行，並非注射後 30 分鐘。"},{"id":"nm-exam-112-1-q29","unit_id":2,"unit":"SPECT/CT","session":"112年第一次","question_no":29,"topic":"假影與污染","slide_chapter":null,"stem":"99mTc-MDP 骨骼掃描時，在下列那些器官出現放射活性增加，可能代表 99mTc-MDP 解離產生 99mTc-pertechnetate？","options":{"A":"唾液腺、甲狀腺、胃","B":"唾液腺、胃、肝臟","C":"唾液腺、肝臟、脾臟","D":"甲狀腺、肝臟、脾臟"},"answer":"A","explanation":"游離 99mTc-pertechnetate 會被唾液腺、甲狀腺與胃黏膜攝取；骨骼掃描見此三處活性增加，提示 99mTc-MDP 解離或標幟不佳，故選 A。"},{"id":"nm-exam-112-1-q30","unit_id":2,"unit":"SPECT/CT","session":"112年第一次","question_no":30,"topic":"造影時機與三相","slide_chapter":null,"stem":"三相骨頭掃描（3-phase bone scan）流程，下列敘述何者最適當？","options":{"A":"注射後立即動態顯像 1 分鐘、隨後一張 5 分鐘靜態顯像、注射後約 2～4 小時一張靜態顯像","B":"注射後立即動態顯像 3 分鐘、隨後一張 5 分鐘靜態顯像、注射後約 24 小時一張靜態顯像","C":"注射 1 分鐘後一張 5 分鐘靜態顯像、注射後約 2～4 小時一張靜態顯像、注射後約 24 小時一張靜態顯像","D":"注射 3 分鐘後一張 5 分鐘靜態顯像、注射後約 2～4 小時一張靜態顯像、注射後約 24 小時一張靜態顯像"},"answer":"A","explanation":"三相骨頭掃描依序為注射後立即的血流相動態顯像、隨後的血池相靜態顯像，以及注射後約 2～4 小時的延遲骨骼相，故選 A。"},{"id":"nm-exam-112-2-q29","unit_id":2,"unit":"SPECT/CT","session":"112年第二次","question_no":29,"topic":"適應症與判讀","slide_chapter":null,"stem":"有關核醫骨骼掃描的優點，下列敘述何者錯誤？","options":{"A":"對偵測骨骼病變的靈敏度（sensitivity）高","B":"全身骨骼掃描搭配單光子電腦斷層掃描（SPECT）可提高檢查靈敏度","C":"辨別骨骼病變原因的專一性（specificity）高","D":"全身骨骼掃描搭配單光子電腦斷層掃描（SPECT）可提高檢查專一性"},"answer":"C","explanation":"核醫骨骼掃描靈敏度高，但活性增加可由轉移、感染、骨折或退化等多種原因造成，辨別病變原因的專一性並不高，故 C 錯誤。"},{"id":"nm-exam-112-2-q30","unit_id":2,"unit":"SPECT/CT","session":"112年第二次","question_no":30,"topic":"造影時機與三相","slide_chapter":null,"stem":"有關99mTc-MDP骨骼造影，下列敘述何者錯誤？","options":{"A":"大約有50%注射劑量被骨頭攝取，其餘由腎臟排除","B":"大約在注射後1小時骨頭攝取達最高峰","C":"大約在注射後6～24小時骨頭－背景攝取比例（target-to-background）達最高峰","D":"考量背景活性的影響及99mTc半衰期，通常建議於注射後 6小時實施掃描"},"answer":"D","explanation":"99mTc-MDP 約半數劑量被骨頭攝取、其餘經腎臟排除，常規延遲造影在注射後約 2～4 小時進行，而非通常建議 6 小時，故 D 錯誤。"},{"id":"nm-exam-113-1-q28","unit_id":2,"unit":"SPECT/CT","session":"113年第一次","question_no":28,"topic":"假影與污染","slide_chapter":null,"stem":"99mTc-MDP 骨骼造影時發現胃部有放射活性增加，下列敘述何者錯誤？","options":{"A":"製劑製備後放置超過 4 小時才使用，製劑可能已發生解離","B":"空氣注入 MDP 小瓶，導致瓶內錫離子（Sn4+）水解，造成標幟效率下降","C":"不慎注射核醫梅克爾氏憩室（Meckel diverticulum）檢查之製劑","D":"不慎注射核醫唾液腺檢查之製劑"},"answer":"B","explanation":"製劑解離產生游離 99mTc-pertechnetate，或誤注射梅克爾氏憩室、唾液腺檢查所用的 pertechnetate 製劑，皆可使胃部活性增加；B 的敘述為國考認定之錯誤項。"},{"id":"nm-exam-113-1-q29","unit_id":2,"unit":"SPECT/CT","session":"113年第一次","question_no":29,"topic":"示蹤劑與機轉","slide_chapter":null,"stem":"有關單光子及正子製劑進行核醫全身骨骼掃描敘述，下列何者錯誤？","options":{"A":"常用製劑：單光子製劑為 99mTc-methylene diphosphonate，正子製劑為 18F-sodium fluoride","B":"成人劑量：單光子製劑約 20～30 mCi 注射，正子製劑約 15～20 mCi","C":"全身掃描時間：單光子製劑約注射後 2～4 小時，正子製劑約注射後 1～2 小時","D":"主要排泄途徑：單光子製劑為腎臟，正子製劑為腎臟"},"answer":"B","explanation":"全身骨骼掃描單光子製劑為 99mTc-MDP、正子製劑為 18F-sodium fluoride，兩者皆經腎臟排泄；正子製劑成人劑量並非 15～20 mCi，故 B 錯誤。"},{"id":"nm-exam-113-2-q30","unit_id":2,"unit":"SPECT/CT","session":"113年第二次","question_no":30,"topic":"適應症與判讀","slide_chapter":null,"stem":"乳癌病人在注射99mTc-MDP後約8小時進行骨頭掃描發現超級影像（superscan），下列何者是最不可能的診斷？","options":{"A":"瀰漫性骨轉移","B":"腎性骨失養症（renal osteodystrophy）","C":"副甲狀腺機能低下症（hypoparathyroidism）","D":"延遲造影的正常變異"},"answer":"C","explanation":"超級影像可見於瀰漫性骨轉移與腎性骨失養症等骨代謝旺盛狀態，延遲造影背景清除亦可呈類似表現；副甲狀腺機能低下症骨代謝降低，最不可能造成超級影像，故選 C。"},{"id":"nm-exam-113-2-q47","unit_id":2,"unit":"SPECT/CT","session":"113年第二次","question_no":47,"topic":"假影與污染","slide_chapter":null,"stem":"99mTc-MDP造影中，甲狀腺、胃、唾液腺出現放射性活性聚集，其可能的原因為何？","options":{"A":"腎功能不佳","B":"藥物標幟不佳","C":"時間等候不足","D":"打錯藥物"},"answer":"B","explanation":"甲狀腺、胃與唾液腺同時出現活性聚集，是游離 99mTc-pertechnetate 的分布型態，代表藥物標幟不佳，故選 B。"},{"id":"nm-exam-113-2-q54","unit_id":2,"unit":"SPECT/CT","session":"113年第二次","question_no":54,"topic":"造影時機與三相","slide_chapter":null,"stem":"典型骨髓炎在三相式骨骼掃描（three-phase bone scan）上，其放射活性積聚呈現下列何種情形？","options":{"A":"血流相上升，血池相上升，骨骼相正常","B":"血流相、血池相、骨骼相皆上升","C":"血流相下降，血池相上升，骨骼相上升","D":"血流相、血池相、骨骼相皆下降"},"answer":"B","explanation":"典型骨髓炎因局部血流增加、充血及骨代謝反應，三相骨骼掃描的血流相、血池相與骨骼相皆上升，故選 B。"},{"id":"nm-exam-114-1-q06","unit_id":2,"unit":"SPECT/CT","session":"114年第一次","question_no":6,"topic":"適應症與判讀","slide_chapter":null,"stem":"如病患有使用化療藥物，在進行 99mTc-MDP骨骼造影時，下列何現象最顯著？","options":{"A":"增加骨骼放射性累積","B":"增加腎臟之放射活性積聚","C":"增加腦組織活性積聚","D":"增加注射部位之活性積聚"},"answer":"B","explanation":"使用化療藥物的病患進行 99mTc-MDP 骨骼造影時，最顯著的現象為腎臟放射活性積聚增加，故選 B。"},{"id":"nm-exam-114-1-q29","unit_id":2,"unit":"SPECT/CT","session":"114年第一次","question_no":29,"topic":"造影時機與三相","slide_chapter":null,"stem":"某病人疑似右肱骨骨髓炎，欲進行核醫三相式骨骼掃描時，比較適合自何處靜脈注射藥物？","options":{"A":"右手背部","B":"左手肘部","C":"任何一側足背部","D":"中央靜脈途徑（如CVP line）"},"answer":"C","explanation":"疑似右肱骨骨髓炎做三相式骨骼掃描時，自足背部注射可避免上肢注射部位活性與血流干擾兩側上肢的比較，故選 C。"},{"id":"nm-exam-114-1-q70","unit_id":2,"unit":"SPECT/CT","session":"114年第一次","question_no":70,"topic":"SPECT/CT定位與衰減","slide_chapter":null,"stem":"進行 99mTc SPECT/CT影像衰減校正時，其衰減校正矩陣的運算基礎包括下列那些？①140 keV光子於鉛中的衰減係數 ②單光子發射核種的穿透率 ③140 keV光子於組織中的衰減係數 ④PET發射射源的穿透率 ⑤電腦斷層X光射束的穿透率","options":{"A":"①②③","B":"②③⑤","C":"①②④","D":"③④⑤"},"answer":"B","explanation":"99mTc SPECT/CT 衰減校正以 CT 的 X 光穿透率換算組織對 140 keV 光子的衰減，並結合單光子發射核種的穿透率建立校正矩陣，即②③⑤，故選 B。"},{"id":"nm-exam-114-2-q25","unit_id":2,"unit":"SPECT/CT","session":"114年第二次","question_no":25,"topic":"示蹤劑與機轉","slide_chapter":null,"stem":"有關 99mTc-MDP 及 18F-NaF 之比較，下列何者最不適當？","options":{"A":"二者皆能定位在羥基磷灰石（hydroxyapatite）結合骨基質","B":"99mTc-MDP 與血漿蛋白鍵結率較 18F-NaF 低，從腎臟排除速率較 18F-NaF 快","C":"成人常用劑量：99mTc-MDP 20 mCi；18F-NaF 10 mCi","D":"注射後造影等候時間：99mTc-MDP 3 小時；18F-NaF 1 小時"},"answer":"B","explanation":"99mTc-MDP 與血漿蛋白鍵結率較 18F-NaF 高、腎臟排除較慢，造影等候時間亦較長；B 的敘述相反，為最不適當者。"},{"id":"nm-exam-114-2-q29","unit_id":2,"unit":"SPECT/CT","session":"114年第二次","question_no":29,"topic":"假影與污染","slide_chapter":null,"stem":"使用 99mTc-MDP 進行全身造影後，發現下列器官出現放射活性聚集，應考慮游離態 99mTc（free Tc）過多，下列何者例外？","options":{"A":"唾液腺","B":"甲狀腺","C":"肝臟","D":"胃"},"answer":"C","explanation":"游離態 99mTc-pertechnetate 過多時會聚集於唾液腺、甲狀腺與胃；肝臟聚集並非其典型分布，故選 C。"},{"id":"nm-exam-114-2-q33","unit_id":2,"unit":"SPECT/CT","session":"114年第二次","question_no":33,"topic":"示蹤劑與機轉","slide_chapter":null,"stem":"99mTc-MDP 被骨頭攝取的機轉為下列何者？","options":{"A":"主動運輸","B":"化學吸附","C":"細胞巨噬作用","D":"微血管阻塞"},"answer":"B","explanation":"99mTc-MDP 藉化學吸附作用結合於骨骼羥基磷灰石表面而被骨頭攝取，故選 B。"},{"id":"nm-exam-114-2-q76","unit_id":2,"unit":"SPECT/CT","session":"114年第二次","question_no":76,"topic":"儀器與品管","slide_chapter":null,"stem":"以瞬間薄層色析法（ITLC）偵測核醫製劑標幟產率，已知 99mTc-MDP 是用 ITLC-SG 試紙和丙酮來做測試。測試紙條從中間分為兩個部分：(1)溶劑之外的活性為 3,500 cpm，(2)溶劑中活性為 38,000 cpm。試算該樣品的標幟率（％）？","options":{"A":"8.4","B":"91.6","C":"9.2","D":"90.8"},"answer":"B","explanation":"標幟率為標幟活性占總活性之比例：38,000／（38,000＋3,500）×100% 約為 91.6%，故選 B。"},{"id":"nm-exam-115-1-q40","unit_id":2,"unit":"SPECT/CT","session":"115年第一次","question_no":40,"topic":"示蹤劑與機轉","slide_chapter":null,"stem":"有關 99mTc-MDP 在人體內的攝取分布機轉，下列敘述何者錯誤？","options":{"A":"主要以化學吸附作用攝取於骨頭羥基磷灰石（hydroxyapatite）表面","B":"非晶態磷酸鈣（amorphous calcium phosphate）通常不會吸收","C":"攝取程度最主要與成骨活性（osteogenic activity）有關","D":"在骨骼出現局部血流供應差或放射治療後，可能會出現攝取降低現象"},"answer":"B","explanation":"99mTc-MDP 以化學吸附攝取於羥基磷灰石表面，攝取程度主要與成骨活性有關，血流差或放射治療後攝取可降低；非晶態磷酸鈣亦可吸附，故 B 錯誤。"},{"id":"nm-exam-115-2-q34","unit_id":2,"unit":"SPECT/CT","session":"115年第二次","question_no":34,"topic":"示蹤劑與機轉","slide_chapter":null,"stem":"下列何者可做為核醫骨頭掃描的造影製劑？① 99mTc-MDP ② 99mTc-HDP ③ 99mTc-DTPA ④ 99mTc-PYP","options":{"A":"僅①③","B":"僅①②④","C":"僅②③④","D":"①②③④"},"answer":"B","explanation":"核醫骨頭掃描造影製劑包括 99mTc-MDP、99mTc-HDP 與 99mTc-PYP 等磷酸鹽類製劑，99mTc-DTPA 不是骨頭掃描製劑，故選 B。"},{"id":"nm-exam-115-2-q35","unit_id":2,"unit":"SPECT/CT","session":"115年第二次","question_no":35,"topic":"適應症與判讀","slide_chapter":null,"stem":"有關核醫骨骼造影評估骨轉移，下列何者錯誤？","options":{"A":"骨轉移病灶放射活性可能增加或減少","B":"骨骼造影之靈敏度較 X 光檢查高","C":"病灶放射活性增加係因為蝕骨作用","D":"骨放射活性增加不一定是骨轉移"},"answer":"C","explanation":"骨骼造影靈敏度較 X 光高，骨轉移病灶活性可增加或減少且活性增加不一定是轉移；病灶活性增加主要源於成骨反應而非蝕骨作用，故 C 錯誤。"},{"id":"nm-exam-115-2-q36","unit_id":2,"unit":"SPECT/CT","session":"115年第二次","question_no":36,"topic":"適應症與判讀","slide_chapter":null,"stem":"有關 99mTc-MDP 骨骼造影，下列何者不是超級影像（superscan）的特點？","options":{"A":"全身骨骼攝取全面均勻增加","B":"常見於攝護腺癌骨轉移的患者","C":"腎臟和膀胱活性特別強","D":"要小心和代謝性骨骼病變（metabolic bone disease）做鑑別診斷"},"answer":"C","explanation":"超級影像為全身骨骼攝取全面均勻增加，常見於攝護腺癌骨轉移並須與代謝性骨骼病變鑑別；此時腎臟和膀胱活性反而減弱甚至不顯影，故 C 不是其特點。"}],"pet":[{"id":"nm-exam-111-1-q12","unit_id":3,"unit":"PET/CT","session":"111年第一次","question_no":12,"topic":"PET示蹤劑","slide_chapter":null,"stem":"有關 18F-florbetaben 的敘述，下列何者錯誤？","options":{"A":"放射藥物是經由親電子性的取代反應（electrophilic substitution）製程獲得","B":"可作為觀察腦部類澱粉蛋白沉積之正子造影製劑","C":"其為二苯乙烯（stilbene）結構類似物","D":"可快速通過血腦障壁，注射 10 分鐘後在腦中最大攝取量接近 6%注射劑量"},"answer":"A","explanation":"18F-florbetaben 是以親核性取代反應（nucleophilic substitution）製備，並非親電子性取代，故 A 錯誤；其餘為腦部類澱粉蛋白正子造影劑的正確敘述。"},{"id":"nm-exam-111-1-q30","unit_id":3,"unit":"PET/CT","session":"111年第一次","question_no":30,"topic":"腫瘤判讀","slide_chapter":null,"stem":"有關腫瘤病人治療後的 18F-FDG 正子造影的排程，下列何者最不適當？","options":{"A":"接受化學治療的病人安排於下一個療程開始前","B":"接受化學治療的病人安排於治療後第 4 週","C":"接受手術的病人安排於治療後第 4 週","D":"接受放射治療的病人安排於治療後第 4 週"},"answer":"D","explanation":"放射治療後發炎反應會造成 FDG 偽陽性攝取，造影應延後至治療後約 8～12 週，安排於第 4 週最不適當。"},{"id":"nm-exam-111-1-q31","unit_id":3,"unit":"PET/CT","session":"111年第一次","question_no":31,"topic":"腫瘤判讀","slide_chapter":null,"stem":"分化良好的甲狀腺癌病人最適合在下列何種情況下進行 18F-FDG 正子造影檢查輔助診斷？","options":{"A":"131I 全身掃描結果為陰性，甲狀腺球蛋白抗體（Tg）檢查呈陰性","B":"131I 全身掃描結果為陰性，甲狀腺球蛋白抗體（Tg）檢查呈陽性","C":"131I 全身掃描結果為陽性，甲狀腺球蛋白抗體（Tg）檢查呈陰性","D":"131I 全身掃描結果為陽性，甲狀腺球蛋白抗體（Tg）檢查呈陽性"},"answer":"B","explanation":"131I 全身掃描陰性但甲狀腺球蛋白（Tg）陽性時，提示可能有不攝碘的復發或轉移病灶，最適合以 18F-FDG PET 輔助定位。"},{"id":"nm-exam-111-1-q35","unit_id":3,"unit":"PET/CT","session":"111年第一次","question_no":35,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"18F-FDG 在腫瘤細胞內主要經由何種酵素產生醣解作用？","options":{"A":"葡萄糖轉運體（glucose transporter）","B":"六碳糖激酶（hexokinase）","C":"葡萄糖激酶（glucokinase）","D":"葡萄糖-6-磷酸脫氫酶（glucose-6-phosphate dehydrogenase）"},"answer":"B","explanation":"18F-FDG 經葡萄糖轉運體進入腫瘤細胞後，由六碳糖激酶（hexokinase）磷酸化為 FDG-6-磷酸而滯留於細胞內。"},{"id":"nm-exam-111-1-q36","unit_id":3,"unit":"PET/CT","session":"111年第一次","question_no":36,"topic":"腫瘤判讀","slide_chapter":null,"stem":"下列何種腫瘤較不適合使用 18F-FDG 正子造影偵測？","options":{"A":"淋巴瘤","B":"鼻咽癌","C":"攝護腺癌","D":"食道癌"},"answer":"C","explanation":"攝護腺癌 FDG 攝取通常偏低且鄰近膀胱尿液活性干擾，較不適合以 18F-FDG PET 偵測。"},{"id":"nm-exam-111-2-q01","unit_id":3,"unit":"PET/CT","session":"111年第二次","question_no":1,"topic":"PET示蹤劑","slide_chapter":null,"stem":"下列何者是 18F-florbetapir 的核醫臨床用途？","options":{"A":"用於檢查巴金森氏病（Parkinson’s disease）患者腦部的多巴胺轉運體（dopamine transporter）分布","B":"用於檢查腦瘤病灶","C":"用於檢查復發前列腺癌","D":"用於檢查失憶症病患腦部的乙型類澱粉蛋白斑塊（beta-amyloid plaques）分布"},"answer":"D","explanation":"18F-florbetapir 為乙型類澱粉蛋白斑塊造影劑，用於評估失智症患者腦部 beta-amyloid 沉積分布。"},{"id":"nm-exam-111-2-q13","unit_id":3,"unit":"PET/CT","session":"111年第二次","question_no":13,"topic":"PET示蹤劑","slide_chapter":null,"stem":"下列何者為 18F-fluorodopa 之化學名？","options":{"A":"6-18F-fluoro-3, 4-dihydroxyphenylaspartate","B":"6-18F-fluoro-3, 4-dihydroxyphenylasparagine","C":"6-18F-fluoro-3, 4-dihydroxyphenylarginine","D":"6-18F-fluoro-3, 4-dihydroxyphenylalanine"},"answer":"D","explanation":"18F-fluorodopa 的化學名為 6-18F-fluoro-3,4-dihydroxyphenylalanine，屬左旋多巴類似物。"},{"id":"nm-exam-111-2-q29","unit_id":3,"unit":"PET/CT","session":"111年第二次","question_no":29,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"有關 18F-FDG 正子斷層造影的排程，下列敘述何者錯誤？","options":{"A":"檢查前應停止劇烈運動數天","B":"檢查前必須禁食至少 4～6 小時，但可飲用白開水","C":"血糖過高者，檢查當日施予短效胰島素需等候至少半小時","D":"檢查當日血糖值 200 mg/dL 以上應建議改期"},"answer":"C","explanation":"檢查當日施予短效胰島素降血糖後，肌肉 FDG 攝取會增加，須等候數小時而非僅半小時，故 C 錯誤。"},{"id":"nm-exam-111-2-q32","unit_id":3,"unit":"PET/CT","session":"111年第二次","question_no":32,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"以 PET 進行腫瘤常規造影，在注射 18F-FDG 後多久進行最適當？","options":{"A":"15 分鐘","B":"1 小時","C":"3 小時","D":"5 小時"},"answer":"B","explanation":"腫瘤常規 FDG PET 於注射後約 1 小時造影，腫瘤與背景對比最佳。"},{"id":"nm-exam-111-2-q37","unit_id":3,"unit":"PET/CT","session":"111年第二次","question_no":37,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"下列狀況何者不適合立刻進行 18F-FDG 注射及正子斷層造影？","options":{"A":"空腹 6 小時血糖 140 mg/dL","B":"空腹 4 小時血糖 120 mg/dL","C":"飯後 1 小時血糖 180 mg/dL","D":"飯後 4 小時血糖 140 mg/dL"},"answer":"C","explanation":"飯後 1 小時血糖 180 mg/dL 表示未達禁食要求且血糖偏高，不適合立刻注射 FDG 造影。"},{"id":"nm-exam-111-2-q52","unit_id":3,"unit":"PET/CT","session":"111年第二次","question_no":52,"topic":"PET示蹤劑","slide_chapter":null,"stem":"18F-fluorothymidine 積聚在腫瘤之原因，與下列何者最相關？","options":{"A":"腫瘤之脂肪含量","B":"腫瘤之葡萄糖代謝","C":"腫瘤之血流供應","D":"腫瘤之增生速率"},"answer":"D","explanation":"18F-fluorothymidine（FLT）反映胸苷激酶活性，其腫瘤積聚與細胞增生速率最相關。"},{"id":"nm-exam-111-2-q80","unit_id":3,"unit":"PET/CT","session":"111年第二次","question_no":80,"topic":"儀器與品管","slide_chapter":null,"stem":"有關 PET/CT 儀器之校正品管敘述，下列何者正確？","options":{"A":"PET 每日需要進行 normalization scan","B":"PET 每日需要品管，CT 不需要每日品管","C":"PET/CT 每日需要做影像對位（imaging registration）測試","D":"PET 和 CT 在照野大小不同時，會有截斷效應（truncation effect）發生"},"answer":"D","explanation":"PET 與 CT 照野大小不同時，超出 CT 照野的組織無法正確衰減校正，會產生截斷效應（truncation effect）。"},{"id":"nm-exam-112-1-q21","unit_id":3,"unit":"PET/CT","session":"112年第一次","question_no":21,"topic":"腫瘤判讀","slide_chapter":null,"stem":"阿茲海默氏病患者的 18F-FDG PET 造影可能會在那些腦區出現葡萄糖代謝低下？①枕葉（occipital lobe）②紋狀體（striatum）③顳葉（temporal lobe）④頂葉（parietal lobe）","options":{"A":"①②③","B":"①③④","C":"②③④","D":"①②④"},"answer":"B","explanation":"依國考答案，阿茲海默氏病 FDG PET 代謝低下腦區為枕葉、顳葉與頂葉（①③④）。"},{"id":"nm-exam-112-1-q26","unit_id":3,"unit":"PET/CT","session":"112年第一次","question_no":26,"topic":"腫瘤判讀","slide_chapter":null,"stem":"有關顳葉癲癇（temporal lobe seizure）病灶的偵測，依照檢查敏感度由高至低排列，下列順序何者正確？①interictal FDG PET ②ictal 99mTc-ECD SPECT ③interictal 99mTc-ECD SPECT","options":{"A":"①②③","B":"②①③","C":"②③①","D":"③②①"},"answer":"B","explanation":"顳葉癲癇病灶偵測敏感度依序為 ictal 99mTc-ECD SPECT 最高，其次 interictal FDG PET，interictal 99mTc-ECD SPECT 最低。"},{"id":"nm-exam-112-1-q31","unit_id":3,"unit":"PET/CT","session":"112年第一次","question_no":31,"topic":"SUV與量化","slide_chapter":null,"stem":"標準攝取值（SUV）是 18F-FDG 正子斷層造影最常用的定量單位，下列何者最可能造成標準攝取值下降？","options":{"A":"病人注射藥物時血糖濃度偏高","B":"病人體重輸入值超過實際值","C":"圈選感興趣區域（ROI）尺寸縮小","D":"掃描設定像素（pixel）尺寸縮小"},"answer":"A","explanation":"注射時血糖偏高會與 FDG 競爭並使 FDG 分布至肌肉等組織，造成腫瘤 SUV 下降。"},{"id":"nm-exam-112-1-q33","unit_id":3,"unit":"PET/CT","session":"112年第一次","question_no":33,"topic":"腫瘤判讀","slide_chapter":null,"stem":"18F-FDG 不建議常規使用在下列何種癌症檢測？","options":{"A":"肺癌（lung cancer）","B":"大腸直腸癌（colorectal cancer）","C":"攝護腺癌（prostate cancer）","D":"淋巴癌（lymphoma）"},"answer":"C","explanation":"攝護腺癌 FDG 攝取低且受膀胱尿液活性干擾，18F-FDG 不建議常規用於攝護腺癌檢測。"},{"id":"nm-exam-112-1-q34","unit_id":3,"unit":"PET/CT","session":"112年第一次","question_no":34,"topic":"SUV與量化","slide_chapter":null,"stem":"18F-FDG PET 檢查時，計算腫瘤處的 SUV（standard uptake value）需要那些參數？","options":{"A":"腫瘤處和全身的總計數（total counts）、受檢者體重","B":"腫瘤處的平均放射活性（mean radioactivity）、注射藥物至造影的時間長度、全身的總計數（total counts）","C":"腫瘤處的平均放射活性（mean radioactivity）、注射藥物劑量、受檢者體重","D":"腫瘤處和全身的平均放射活性（mean radioactivity）、注射藥物劑量、受檢者體重"},"answer":"C","explanation":"SUV 計算需要腫瘤處平均放射活性、注射藥物劑量與受檢者體重。"},{"id":"nm-exam-112-1-q50","unit_id":3,"unit":"PET/CT","session":"112年第一次","question_no":50,"topic":"儀器與品管","slide_chapter":null,"stem":"有關正子斷層掃描儀（PET）與單光子電腦斷層掃描儀（SPECT）之敘述，下列何者錯誤？","options":{"A":"PET 偵測正子為訊號的來源，SPECT 偵測單光子為訊號的來源","B":"PET 所需之示蹤劑核種大多來自迴旋加速器","C":"兩者均可由各角度的投影資料重建成三維影像","D":"兩者均可結合 CT 以提供高品質的解剖資訊"},"answer":"A","explanation":"PET 偵測的是正電子互毀產生的一對 511 keV 光子，而非直接偵測正子，故 A 錯誤。"},{"id":"nm-exam-112-1-q51","unit_id":3,"unit":"PET/CT","session":"112年第一次","question_no":51,"topic":"衰減校正與假影","slide_chapter":null,"stem":"有關整合型造影儀器 PET/MRI 之敘述，下列何者錯誤？","options":{"A":"MRI 無輻射曝露，病人整體所接受的輻射劑量較低","B":"MRI 有較佳的軟組織分辨率，可提供生理及分子影像資訊","C":"MRI 無法提供 511 keV 光子之衰減校正","D":"為使 PET 偵測器能在高磁場下運作，可選用雪崩式光電二極體"},"answer":"C","explanation":"PET/MRI 可利用 MRI 影像進行 511 keV 光子的衰減校正（MR-based attenuation correction），故 C 錯誤。"},{"id":"nm-exam-112-1-q56","unit_id":3,"unit":"PET/CT","session":"112年第一次","question_no":56,"topic":"衰減校正與假影","slide_chapter":null,"stem":"有關 PET/CT 假影的敘述，下列何者正確？","options":{"A":"截斷效應是因為 PET 照野（FOV）和 CT 照野（FOV）相同","B":"病患大腸含有鋇劑，會使大腸 SUV 值上升，造成偽陽性","C":"病患體內有金屬植入物，會使該區域 SUV 值下降，造成偽陰性","D":"香蕉假影（banana artifact），是因為正子影像未做衰減校正造成"},"answer":"B","explanation":"大腸內鋇劑為高密度物質，CT 衰減校正會過度校正，使該處 SUV 上升而造成偽陽性。"},{"id":"nm-exam-112-2-q27","unit_id":3,"unit":"PET/CT","session":"112年第二次","question_no":27,"topic":"PET示蹤劑","slide_chapter":null,"stem":"Amyloid PET可偵測腦內β類澱粉蛋白（β-amyloid proteins）的沉積，以早期評估阿茲海默氏病，近年來有許 多這類的放射藥物被開發出來，下列何者不屬這類藥物？","options":{"A":"11C-PIB","B":"18F-AV-1（florbetaben）","C":"18F-AV-45（florbetapir）","D":"18F-dopa（fluorodopa）"},"answer":"D","explanation":"11C-PIB、18F-florbetaben 與 18F-florbetapir 均為 amyloid PET 藥物；18F-dopa（fluorodopa）屬多巴胺系統造影，不屬此類。"},{"id":"nm-exam-112-2-q31","unit_id":3,"unit":"PET/CT","session":"112年第二次","question_no":31,"topic":"腫瘤判讀","slide_chapter":null,"stem":"18F-FDG正子斷層造影，對偵測下列何種癌症的敏感度最高？","options":{"A":"攝護腺癌","B":"腎細胞癌","C":"原發性肝癌","D":"非小細胞肺癌"},"answer":"D","explanation":"非小細胞肺癌 FDG 攝取高，18F-FDG PET 對其偵測敏感度最高；攝護腺癌、腎細胞癌與原發性肝癌攝取相對較低。"},{"id":"nm-exam-112-2-q33","unit_id":3,"unit":"PET/CT","session":"112年第二次","question_no":33,"topic":"PET示蹤劑","slide_chapter":null,"stem":"18F-fluoro-L-thymidine（FLT）進行正子腫瘤造影之主要機制為何？","options":{"A":"腫瘤缺氧（tumor hypoxia）","B":"細胞增生（cell proliferation）","C":"血管新生（angiogenesis）","D":"葡萄糖代謝（glucose metabolism）"},"answer":"B","explanation":"18F-FLT 經胸苷激酶磷酸化而滯留於增生細胞，其造影機制為反映細胞增生（cell proliferation）。"},{"id":"nm-exam-112-2-q37","unit_id":3,"unit":"PET/CT","session":"112年第二次","question_no":37,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"下列何種情況比較不會造成18F-FDG肌肉攝取增加？","options":{"A":"劇烈運動後","B":"檢查前有吃了高血壓藥","C":"檢查前剛吃了一塊蛋糕","D":"糖尿病患者在正子造影前兩小時內有施打胰島素"},"answer":"B","explanation":"劇烈運動、進食與胰島素均會增加肌肉 FDG 攝取；服用高血壓藥比較不會造成肌肉攝取增加。"},{"id":"nm-exam-112-2-q55","unit_id":3,"unit":"PET/CT","session":"112年第二次","question_no":55,"topic":"儀器與品管","slide_chapter":null,"stem":"正子電腦斷層影像（PET）可被重建成一系列橫切面、冠狀面及矢狀面的影像，其重建方法為何？","options":{"A":"MPR（multi-planner reformation）","B":"MIP（maximum intensity projection）","C":"SSD（shaded surface display）","D":"VR（volume rendering）"},"answer":"A","explanation":"PET 影像重建成橫切面、冠狀面與矢狀面系列影像的方法為 MPR（multi-planar reformation）。"},{"id":"nm-exam-113-1-q02","unit_id":3,"unit":"PET/CT","session":"113年第一次","question_no":2,"topic":"PET示蹤劑","slide_chapter":null,"stem":"有關腫瘤 PET 檢查的藥物敘述，下列何者最適當？","options":{"A":"18F-fluciclovine 與 11C-choline 都適用於復發前列腺癌的檢查","B":"18F-fluoride 與 18F-fluorothymidine 都適用於腫瘤細胞增生（proliferation）的檢查","C":"18F-FDG 在正常人腦部的攝取不高，所以特別適用於腦瘤檢查","D":"68Ga-DOTATOC 可用於乳癌檢查"},"answer":"A","explanation":"18F-fluciclovine 與 11C-choline 均適用於復發前列腺癌的 PET 檢查。"},{"id":"nm-exam-113-1-q07","unit_id":3,"unit":"PET/CT","session":"113年第一次","question_no":7,"topic":"PET示蹤劑","slide_chapter":null,"stem":"放射性同位素 18F 於臨床上之應用除了 18F-FDG 外，18F-NaF 可作為下列何者之醫學影像？","options":{"A":"腦影像造影劑","B":"骨骼影像造影劑","C":"前哨淋巴造影劑","D":"肺灌注造影劑"},"answer":"B","explanation":"18F-NaF 會吸附於骨骼羥基磷灰石，為骨骼影像造影劑。"},{"id":"nm-exam-113-1-q17","unit_id":3,"unit":"PET/CT","session":"113年第一次","question_no":17,"topic":"腫瘤判讀","slide_chapter":null,"stem":"以 13N-ammonia 及 18F-FDG 正子造影檢查，下列影像結果何者適合進行心血管重建手術？","options":{"A":"18F-FDG 有缺損，13N-ammonia 為正常攝取","B":"18F-FDG 為正常攝取，13N-ammonia 有缺損","C":"18F-FDG 及 13N-ammonia 均有缺損","D":"18F-FDG 及 13N-ammonia 均為正常攝取"},"answer":"B","explanation":"13N-ammonia 灌注缺損但 18F-FDG 攝取正常表示心肌仍存活（灌注—代謝不匹配），適合進行心血管重建手術。"},{"id":"nm-exam-113-1-q31","unit_id":3,"unit":"PET/CT","session":"113年第一次","question_no":31,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"有關褐色脂肪組織（brown adipose tissue）的生理性 18F-FDG 攝取，下列敘述何者錯誤？","options":{"A":"生理性攝取常見於鎖骨上區及脊椎旁區","B":"較常發生於寒冷天氣及肥胖老人","C":"提醒檢查前及檢查中維持保暖常有助於降低攝取","D":"使用鎮靜劑及腎上腺素β受體阻斷劑可能有助於降低攝取"},"answer":"B","explanation":"褐色脂肪 FDG 生理性攝取較常發生於寒冷天氣及年輕、瘦弱者，而非肥胖老人，故 B 錯誤。"},{"id":"nm-exam-113-1-q37","unit_id":3,"unit":"PET/CT","session":"113年第一次","question_no":37,"topic":"腫瘤判讀","slide_chapter":null,"stem":"下列何者攝取 18F-FDG 最少？","options":{"A":"活化的巨噬細胞","B":"噬中性球","C":"發炎組織","D":"壞死的病灶"},"answer":"D","explanation":"壞死病灶無活細胞代謝，18F-FDG 攝取最少；活化巨噬細胞、噬中性球與發炎組織均會攝取 FDG。"},{"id":"nm-exam-113-1-q48","unit_id":3,"unit":"PET/CT","session":"113年第一次","question_no":48,"topic":"SUV與量化","slide_chapter":null,"stem":"下列何者為 PET 檢查標準攝取值 SUV 之計算公式？（A=組織活度測量值 mCi/mL， B=注射之劑量活度 mCi， C=體重 grams）","options":{"A":"A/(B+C)","B":"A/(B-C)","C":"A/(B/C)","D":"A/(B×C)"},"answer":"C","explanation":"SUV＝組織活度測量值 A 除以（注射劑量 B／體重 C），即 A/(B/C)。"},{"id":"nm-exam-113-1-q56","unit_id":3,"unit":"PET/CT","session":"113年第一次","question_no":56,"topic":"儀器與品管","slide_chapter":null,"stem":"有關臨床正子斷層掃描（PET）之成像原理敘述，下列何者錯誤？","options":{"A":"PET 是藉由相對應之晶體偵測一對互毀光子，產生一個真實事件作為影像資訊的來源","B":"PET 的空間解析度主要由晶體尺寸決定，約為晶體尺寸之半高全寬值","C":"PET 空間解析度優於 SPECT，但其系統靈敏度略遜於 SPECT","D":"一對加馬射線產生之偶合偵測，必須在同一反應線（LOR）上"},"answer":"C","explanation":"PET 空間解析度與系統靈敏度均優於 SPECT，故「系統靈敏度略遜於 SPECT」的敘述錯誤。"},{"id":"nm-exam-113-1-q67","unit_id":3,"unit":"PET/CT","session":"113年第一次","question_no":67,"topic":"腫瘤判讀","slide_chapter":null,"stem":"對於晚期分化型甲狀腺癌有去分化（dedifferentiation）現象而失去放射碘吸收能力時，下列敘述何者正確？","options":{"A":"18F-FDG 正子攝影可用於偵測遠端轉移而具有較高的診斷價值","B":"可利用大劑量 131I 治療甲狀腺遠端轉移","C":"可藉由人工合成甲促素（recombinant human TSH）刺激以治療甲狀腺轉移病灶","D":"可改用 99mTc-pertechnetate 偵測甲狀腺遠端轉移"},"answer":"A","explanation":"分化型甲狀腺癌去分化而失去放射碘吸收能力時，FDG 正子攝影可用於偵測遠端轉移，具有較高診斷價值。"},{"id":"nm-exam-113-2-q34","unit_id":3,"unit":"PET/CT","session":"113年第二次","question_no":34,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"有關18F-FDG正子腫瘤造影前的準備，下列何者錯誤？","options":{"A":"避免劇烈運動","B":"禁食4～6小時","C":"糖尿病患者當天可正常服用糖尿病用藥","D":"糖尿病患者在正子造影前2小時內可施打胰島素"},"answer":"D","explanation":"糖尿病患者在正子造影前 2 小時內施打胰島素會增加肌肉 FDG 攝取而干擾判讀，故 D 錯誤。"},{"id":"nm-exam-113-2-q35","unit_id":3,"unit":"PET/CT","session":"113年第二次","question_no":35,"topic":"衰減校正與假影","slide_chapter":null,"stem":"PET/CT的無顯影劑CT不適用於下列何者？","options":{"A":"正子病灶的解剖定位","B":"正子影像衰減校正","C":"輔助偵測無或低正子藥物代謝之病灶","D":"觀察病灶血流"},"answer":"D","explanation":"PET/CT 的無顯影劑 CT 主要供解剖定位與衰減校正，無法觀察病灶血流灌注。"},{"id":"nm-exam-113-2-q37","unit_id":3,"unit":"PET/CT","session":"113年第二次","question_no":37,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"有關18F-FDG的敘述，下列何者錯誤？","options":{"A":"腦部攝取明顯","B":"18F-FDG是葡萄糖的類似物，不會經由腎臟、輸尿管及膀胱排出","C":"18F-FDG在大多數惡性腫瘤細胞的代謝是正常細胞的數倍","D":"18F-FDG在發炎細胞的代謝有時與腫瘤細胞難以區分"},"answer":"B","explanation":"18F-FDG 會經由腎臟、輸尿管及膀胱排出，故「不會經由泌尿系統排出」的敘述錯誤。"},{"id":"nm-exam-113-2-q71","unit_id":3,"unit":"PET/CT","session":"113年第二次","question_no":71,"topic":"衰減校正與假影","slide_chapter":null,"stem":"人工髖關節（hip prosthetics）、牙科填充物（dental fillings）、化療人工血管（chemotherapy port）等植入物會在 PET/CT 影像中造成何種假影（artifacts）？","options":{"A":"truncation artifacts","B":"motion artifacts","C":"metal artifacts","D":"contrast artifacts"},"answer":"C","explanation":"人工髖關節、牙科填充物與化療人工血管等金屬植入物在 PET/CT 影像中會造成金屬假影（metal artifacts）。"},{"id":"nm-exam-113-2-q73","unit_id":3,"unit":"PET/CT","session":"113年第二次","question_no":73,"topic":"衰減校正與假影","slide_chapter":null,"stem":"PET/CT檢查前6小時內有做過鋇劑腸胃道攝影檢查，對腸胃道造影的SUV（standard uptake value）影響為 何？","options":{"A":"不受影響","B":"等於1","C":"會被低估","D":"會被高估"},"answer":"D","explanation":"鋇劑為高密度物質，CT 衰減校正過度校正會使腸胃道 SUV 被高估。"},{"id":"nm-exam-114-1-q13","unit_id":3,"unit":"PET/CT","session":"114年第一次","question_no":13,"topic":"儀器與品管","slide_chapter":null,"stem":"使用迴旋加速器生產正子放射核種 18F及 11C，該加速器的質子能量宜為多少keV？","options":{"A":"12","B":"120","C":"1,200","D":"12,000"},"answer":"D","explanation":"生產 18F、11C 等正子核種的迴旋加速器質子能量宜為 12,000 keV（即 12 MeV）。"},{"id":"nm-exam-114-1-q20","unit_id":3,"unit":"PET/CT","session":"114年第一次","question_no":20,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"有關進行 18F-FDG PET腦部檢查的敘述，下列何者正確？","options":{"A":"注射後受檢者須於10分鐘內開始造影","B":"注射前受檢者須於安靜及幽暗房間等待","C":"注射前2小時須對受檢者注射胰島素（insulin）","D":"注射前須確認受檢者血糖應不低於200 mg/dL"},"answer":"B","explanation":"FDG PET 腦部檢查注射前，受檢者須於安靜及幽暗房間等待，以避免感覺刺激影響腦部 FDG 分布。"},{"id":"nm-exam-114-1-q30","unit_id":3,"unit":"PET/CT","session":"114年第一次","question_no":30,"topic":"腫瘤判讀","slide_chapter":null,"stem":"有關惡性腫瘤對 18F-FDG 攝取增加的原因，下列敘述何者錯誤？","options":{"A":"癌細胞的葡萄糖代謝（glucose metabolism）增加","B":"癌細胞的葡萄糖轉運體（glucose transporter）增加","C":"癌細胞的己醣激酶（hexokinase）增加","D":"癌細胞的葡萄糖-6-磷酸酶（glucose-6-phosphatase）增加"},"answer":"D","explanation":"惡性腫瘤葡萄糖-6-磷酸酶活性降低，使 FDG-6-磷酸不易去磷酸化而滯留；「葡萄糖-6-磷酸酶增加」的敘述錯誤。"},{"id":"nm-exam-114-1-q36","unit_id":3,"unit":"PET/CT","session":"114年第一次","question_no":36,"topic":"腫瘤判讀","slide_chapter":null,"stem":"18F-FDG PET已被公認在某些惡性腫瘤評估特別有效，但下列何者除外？","options":{"A":"評估癌症是否存在","B":"偵測小於0.5公分的腫瘤","C":"評估癌症對治療有無反應","D":"評估癌症是否擴散轉移"},"answer":"B","explanation":"受 PET 空間解析度限制，18F-FDG PET 偵測小於 0.5 公分的腫瘤效果有限。"},{"id":"nm-exam-114-1-q73","unit_id":3,"unit":"PET/CT","session":"114年第一次","question_no":73,"topic":"儀器與品管","slide_chapter":null,"stem":"PET/CT儀器品管中，下列何者可與穿透掃描（transmission）資料共同計算出衰減校正因子？","options":{"A":"calibration scan","B":"normalization scan","C":"blank scan","D":"CT scan"},"answer":"C","explanation":"blank scan 資料與穿透掃描（transmission）資料共同計算，可得出衰減校正因子。"},{"id":"nm-exam-114-2-q09","unit_id":3,"unit":"PET/CT","session":"114年第二次","question_no":9,"topic":"PET示蹤劑","slide_chapter":null,"stem":"下列何種放射性碘可用於製備 PET 放射藥物？","options":{"A":"123I","B":"124I","C":"125I","D":"131I"},"answer":"B","explanation":"124I 為正子發射核種，可用於製備 PET 放射藥物。"},{"id":"nm-exam-114-2-q22","unit_id":3,"unit":"PET/CT","session":"114年第二次","question_no":22,"topic":"腫瘤判讀","slide_chapter":null,"stem":"有關腦瘤 PET 造影檢查，下列敘述何者錯誤？","options":{"A":"惡性度高的腦瘤 18F-FDG 攝取較高","B":"18F-FDG 在高惡性腦瘤攝取，與細胞增生率（proliferative rate）最相關","C":"放射治療後，CT 顯影劑增強，但 18F-FDG 攝取低，可能是腫瘤壞死","D":"大部份腦膜瘤（meningioma）18F-FDG 攝取低於腦灰質"},"answer":"B","explanation":"高惡性腦瘤 18F-FDG 攝取與腫瘤惡性度及葡萄糖代謝相關，與細胞增生率最相關的敘述錯誤。"},{"id":"nm-exam-114-2-q31","unit_id":3,"unit":"PET/CT","session":"114年第二次","question_no":31,"topic":"SUV與量化","slide_chapter":null,"stem":"進行 18F-FDG PET 時，下列何種因素較不會影響病灶處的標準攝取值（SUV）？","options":{"A":"受檢者身體質量（body mass）","B":"受檢者血清葡萄糖濃度（serum glucose level）","C":"受檢者體溫（body temperature）","D":"注射後等待造影時間（uptake period）"},"answer":"C","explanation":"SUV 受身體質量、血清葡萄糖濃度與注射後等待時間影響；受檢者體溫較不會影響病灶 SUV。"},{"id":"nm-exam-114-2-q34","unit_id":3,"unit":"PET/CT","session":"114年第二次","question_no":34,"topic":"腫瘤判讀","slide_chapter":null,"stem":"淋巴癌患者治療後，下列那一類淋巴癌較可能於 18F-FDG 正子影像追蹤復發出現偽陰性之結果？","options":{"A":"何杰金氏淋巴癌（Hodgkin's lymphoma）","B":"巨大 B 細胞型淋巴癌（large B cell lymphoma）","C":"結外邊緣區淋巴癌（extranodal marginal zone lymphoma）","D":"T 細胞淋巴癌（T cell lymphoma）"},"answer":"C","explanation":"結外邊緣區淋巴癌 FDG 攝取偏低，治療後以 FDG PET 追蹤復發較可能出現偽陰性。"},{"id":"nm-exam-114-2-q75","unit_id":3,"unit":"PET/CT","session":"114年第二次","question_no":75,"topic":"儀器與品管","slide_chapter":null,"stem":"有關核醫 SPECT 與 PET 的敘述，下列何者錯誤？","options":{"A":"SPECT 偵測晶體大多使用 NaI（Tl）","B":"SPECT 用於偵測γ標幟之核醫製劑","C":"PET 偵測晶體是在偵測正電子","D":"PET 用於偵測 β+ 射源標幟之核醫製劑"},"answer":"C","explanation":"PET 偵測晶體偵測的是正電子互毀光子，而非正電子本身，故 C 錯誤。"},{"id":"nm-exam-114-2-q78","unit_id":3,"unit":"PET/CT","session":"114年第二次","question_no":78,"topic":"PET示蹤劑","slide_chapter":null,"stem":"下列 PET 心臟檢查藥物，成年人在注射相同活度下，何者造成之有效劑量最高？","options":{"A":"18F-FDG","B":"82Rb-RbCl","C":"15O-H2O","D":"13N-NH3"},"answer":"A","explanation":"相同注射活度下，PET 心臟檢查藥物中 18F-FDG 造成之有效劑量最高。"},{"id":"nm-exam-115-1-q30","unit_id":3,"unit":"PET/CT","session":"115年第一次","question_no":30,"topic":"腫瘤判讀","slide_chapter":null,"stem":"18F-FDG PET 對放療後腦腫瘤殘留或復發鑑別，可能有其限制性，下列何種單光子藥物最適合做進一步鑑別評估？","options":{"A":"99mTc-PYP","B":"99mTc-ECD","C":"99mTc-MIBI","D":"99mTc-DTPA"},"answer":"C","explanation":"放療後腦腫瘤殘留或復發鑑別時，99mTc-MIBI 為最適合進一步評估的單光子藥物。"},{"id":"nm-exam-115-1-q38","unit_id":3,"unit":"PET/CT","session":"115年第一次","question_no":38,"topic":"腫瘤判讀","slide_chapter":null,"stem":"18F-FDG PET 對偵測下列何種癌症的敏感度最高？","options":{"A":"何杰金氏病（Hodgkin's disease）","B":"類癌（carcinoid）","C":"支氣管肺泡細胞肺癌（bronchoalveolar cell lung cancer）","D":"黏膜相關淋巴組織淋巴瘤（mucosa-associated lymphoid tissue lymphoma; MALToma）"},"answer":"A","explanation":"何杰金氏病 FDG 攝取高，18F-FDG PET 對其偵測敏感度最高。"},{"id":"nm-exam-115-1-q39","unit_id":3,"unit":"PET/CT","session":"115年第一次","question_no":39,"topic":"腫瘤判讀","slide_chapter":null,"stem":"有關 18F-FDG PET 用於常規檢查之適應症，下列何者錯誤？","options":{"A":"食道癌","B":"頭頸部癌","C":"原發性攝護腺癌","D":"高惡性度淋巴癌及黑色素癌"},"answer":"C","explanation":"原發性攝護腺癌 FDG 攝取低，不屬 18F-FDG PET 常規檢查適應症，故 C 錯誤。"},{"id":"nm-exam-115-2-q01","unit_id":3,"unit":"PET/CT","session":"115年第二次","question_no":1,"topic":"FDG準備與血糖","slide_chapter":null,"stem":"18F-FDG 於心肌及腦部組織攝入機轉為何？","options":{"A":"離子交換（ion exchange）","B":"主動運輸（active transport）","C":"吞噬（phagocytosis）","D":"代謝（metabolism）"},"answer":"D","explanation":"18F-FDG 於心肌及腦部組織的攝入機轉為代謝（metabolism），經磷酸化後滯留於細胞內。"},{"id":"nm-exam-115-2-q17","unit_id":3,"unit":"PET/CT","session":"115年第二次","question_no":17,"topic":"腫瘤判讀","slide_chapter":null,"stem":"正常成人 18F-FDG PET 腦造影，下列何者 18F-FDG 的攝取最低？","options":{"A":"大腦皮質","B":"小腦皮質","C":"基底核","D":"大腦白質"},"answer":"D","explanation":"正常成人 FDG PET 腦造影中，大腦白質的 FDG 攝取最低。"},{"id":"nm-exam-115-2-q19","unit_id":3,"unit":"PET/CT","session":"115年第二次","question_no":19,"topic":"儀器與品管","slide_chapter":null,"stem":"PET-MRI 影像定位，需使用各種技術檢視像素強度直方圖（pixel intensity histogram），下列何者除外？","options":{"A":"cross-correlation","B":"variance minimization","C":"entropy minimization","D":"thin-plate splines"},"answer":"D","explanation":"thin-plate splines 為空間變換方法，不屬檢視像素強度直方圖的影像定位技術。"},{"id":"nm-exam-115-2-q24","unit_id":3,"unit":"PET/CT","session":"115年第二次","question_no":24,"topic":"腫瘤判讀","slide_chapter":null,"stem":"18F-FDG PET 的腦部影像較不適用於下列何種狀況？","options":{"A":"頑固型癲癇症術前評估","B":"腦部低惡性度膠質瘤（low grade glioma）在放療後腫瘤殘存或復發的偵測","C":"阿茲海默氏病與額顳葉失智症的鑑別診斷","D":"評估腦部神經元的活性"},"answer":"B","explanation":"正常腦皮質 FDG 攝取高，FDG PET 腦部影像較不適用於低惡性度膠質瘤放療後腫瘤殘存或復發的偵測。"},{"id":"nm-exam-115-2-q27","unit_id":3,"unit":"PET/CT","session":"115年第二次","question_no":27,"topic":"PET示蹤劑","slide_chapter":null,"stem":"有關正子造影（PET）癌症評估，下列組合何者正確？","options":{"A":"胺基酸代謝（Amino acid metabolism）：11C-methionine","B":"受體表現（receptor expression）：18F-fluoromisonidazole（FMISO）","C":"缺氧（hypoxia）：18F-fluoroethyltyrosine（FET）","D":"生物合成（biosynthesis）：68Ga-DOTA-TATE"},"answer":"A","explanation":"11C-methionine 反映胺基酸代謝，為正確組合；FMISO 為缺氧、FET 為胺基酸、68Ga-DOTA-TATE 為受體表現造影。"},{"id":"nm-exam-115-2-q31","unit_id":3,"unit":"PET/CT","session":"115年第二次","question_no":31,"topic":"腫瘤判讀","slide_chapter":null,"stem":"使用 18F-FDG PET 評估惡性淋巴瘤，下列敘述何者正確？","options":{"A":"在小淋巴細胞淋巴瘤（small lymphocytic lymphoma）顯示高攝取","B":"可以替代組織病理學檢查來確診疾病","C":"評估結外病灶（如骨髓和脾臟）其敏感度低於電腦斷層","D":"執行化療後可利用 18F-FDG PET 監測治療反應，以決定是否須改變治療策略"},"answer":"D","explanation":"化療後可利用 18F-FDG PET 監測惡性淋巴瘤治療反應，以決定是否須改變治療策略。"},{"id":"nm-exam-115-2-q32","unit_id":3,"unit":"PET/CT","session":"115年第二次","question_no":32,"topic":"腫瘤判讀","slide_chapter":null,"stem":"關於 18F-FDG PET 在甲狀腺癌中的應用，下列敘述何者錯誤？","options":{"A":"分化型甲狀腺乳突癌（papillary thyroid cancer）病人，18F-FDG PET 比 131I 造影更易偵測到遠端轉移病灶","B":"分化不良之甲狀腺乳突癌（papillary thyroid cancer）病人，18F-FDG PET 比 131I 造影更易偵測到遠端轉移病灶","C":"分化型甲狀腺濾泡癌（follicular thyroid cancer）病人，131I 比 18F-FDG PET 造影更易偵測到遠端轉移病灶","D":"分化不良之甲狀腺濾泡癌（follicular thyroid cancer）病人，18F-FDG PET 比 131I 造影更易偵測到遠端轉移病灶"},"answer":"A","explanation":"分化良好的甲狀腺乳突癌以 131I 造影較易偵測遠端轉移，FDG PET 適用於分化不良者，故 A 錯誤。"},{"id":"nm-exam-115-2-q33","unit_id":3,"unit":"PET/CT","session":"115年第二次","question_no":33,"topic":"腫瘤判讀","slide_chapter":null,"stem":"有關 18F-FDG PET，下列何者錯誤？","options":{"A":"可評估惡性腫瘤、轉移病灶及發炎反應等","B":"18F-FDG 會經由細胞膜上之葡萄糖轉運蛋白（glucose transporter）進入細胞，進一步磷酸化成葡萄糖-6-磷酸（18F-FDG-6-phosphate）","C":"惡性細胞一般富含葡萄糖-6-磷酸酵素（glucose-6-phosphatase）","D":"18F-FDG-6-phosphate 會大量累積滯留在癌細胞內"},"answer":"C","explanation":"惡性細胞葡萄糖-6-磷酸酵素活性低，使 FDG-6-磷酸大量累積滯留；「富含葡萄糖-6-磷酸酵素」的敘述錯誤。"}],"radiation":[{"id":"nm-exam-111-1-q06","session":"111年第一次","question_no":6,"topic":"其他同位素治療","stem":"223Ra-radium chloride 用於臨床治療前列腺癌骨轉移之劑量為下列何者？","options":{"A":"0.49 μCi/kg","B":"1.49 μCi/kg","C":"3.49 μCi/kg","D":"5.49 μCi/kg"},"answer":"B","explanation":"223Ra-radium chloride 治療前列腺癌骨轉移的劑量為 1.49 μCi/kg（55 kBq/kg）。","unit_id":4,"unit":"同位素治療與輻射防護","slide_chapter":null},{"id":"nm-exam-111-1-q39","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第一次","question_no":39,"topic":"碘-131治療","slide_chapter":null,"stem":"臨床上對於放射碘甲狀腺清除（radioiodine thyroid ablation）定義為何？","options":{"A":"甲狀腺功能亢進患者進行口服 131I-NaI 治療後，以手術切除甲狀腺組織","B":"甲狀腺功能亢進患者以手術切除甲狀腺組織後，進行口服 131I-NaI 治療","C":"甲狀腺癌患者進行口服 131I-NaI 治療後，以手術切除甲狀腺及癌組織","D":"甲狀腺癌患者以手術切除甲狀腺及癌組織後，進行口服 131I-NaI 治療"},"answer":"D","explanation":"放射碘甲狀腺清除（ablation）指甲狀腺癌患者手術切除甲狀腺及癌組織後，再口服 131I-NaI 清除殘餘組織。"},{"id":"nm-exam-111-1-q44","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第一次","question_no":44,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"進行放射碘攝取率檢查時，如果量測探頭放置於近端大腿側，會造成下列何種影響？","options":{"A":"背景值上升，攝取率下降","B":"背景值下降，攝取率上升","C":"背景值下降，攝取率下降","D":"無任何影響"},"answer":"A","explanation":"背景量測探頭應置於大腿等遠離甲狀腺處；放置於近端大腿側會使背景值上升，造成攝取率下降。"},{"id":"nm-exam-111-1-q45","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第一次","question_no":45,"topic":"碘-131治療","slide_chapter":null,"stem":"使用 131I-NaI 進行放射性核種治療的主因為何？","options":{"A":"可被無功能性的甲狀腺細胞攝取","B":"釋放α射線","C":"釋放β射線","D":"短半衰期"},"answer":"C","explanation":"131I 釋放 β 射線，可近距離殺死攝取碘的甲狀腺細胞，為其用於放射性核種治療的主因。"},{"id":"nm-exam-111-1-q63","session":"111年第一次","question_no":63,"topic":"其他同位素治療","stem":"利用放射鐳治療惡性腫瘤骨轉移時，藥物注射後除骨骼吸收及尿液排出外，下列何組織亦可能有正常生理分布與代謝？","options":{"A":"唾液腺","B":"腸道","C":"肝及脾臟","D":"腦脊髓液"},"answer":"B","explanation":"放射鐳主要經腸道排泄，腸道可見正常生理分布與代謝。","unit_id":4,"unit":"同位素治療與輻射防護","slide_chapter":null},{"id":"nm-exam-111-1-q69","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第一次","question_no":69,"topic":"ALARA與屏蔽","slide_chapter":null,"stem":"有關降低輻射曝露的方法及敘述，下列何者錯誤？","options":{"A":"減少接觸射源的時間能有效降低輻射曝露","B":"輻射強度隨著距離一次方成反比，增加距離能有效降低輻射曝露","C":"塑膠屏蔽可用於β粒子與低能量γ射線之屏蔽","D":"高原子序物質不適合用來屏蔽β粒子"},"answer":"B","explanation":"輻射強度與距離平方成反比（平方反比定律），非一次方，故B錯誤。縮短時間、增加距離與適當屏蔽為降低曝露三原則；β粒子宜先以低原子序物質屏蔽以減少制動輻射。"},{"id":"nm-exam-111-1-q75","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第一次","question_no":75,"topic":"ALARA與屏蔽","slide_chapter":null,"stem":"下列何種放射同位素用塑膠注射筒就能有效的屏蔽？","options":{"A":"⁶⁷Ga","B":"¹³³Xe","C":"⁸⁹Sr","D":"¹³¹I"},"answer":"C","explanation":"⁸⁹Sr為純β射源，β粒子射程短，塑膠注射筒即可有效屏蔽，且低原子序材質可減少制動輻射。其餘核種含γ射線，需鉛等高原子序屏蔽。"},{"id":"nm-exam-111-2-q38","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第二次","question_no":38,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"以 131I-NaI 進行臨床常規甲狀腺攝取率檢查，應於服用放射碘後幾小時進行檢查？","options":{"A":"1","B":"4","C":"24","D":"48"},"answer":"C","explanation":"臨床常規甲狀腺攝取率檢查應於服用 131I-NaI 後 24 小時進行。"},{"id":"nm-exam-111-2-q39","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第二次","question_no":39,"topic":"劑量單位與計算","slide_chapter":null,"stem":"核醫腎臟造影的藥物中，何者造成輻射曝露量最高的器官不是膀胱？","options":{"A":"⁹⁹ᵐTc-DTPA","B":"⁹⁹ᵐTc-DMSA","C":"¹³¹I-OIH（ortho-iodohippuric）","D":"⁹⁹ᵐTc-MAG3"},"answer":"B","explanation":"⁹⁹ᵐTc-DMSA主要由腎皮質攝取滯留，輻射曝露量最高的器官為腎臟而非膀胱。其餘藥物經尿液排出，膀胱為主要曝露器官。"},{"id":"nm-exam-111-2-q65","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第二次","question_no":65,"topic":"碘-131治療","slide_chapter":null,"stem":"利用放射碘治療葛瑞夫氏甲亢症（Graves' hyperthyroidism），下列何種情況容易引起治療失敗？","options":{"A":"治療時併用乙型阻斷劑","B":"治療時併用抗甲狀腺藥物（例如：prothiurecil）","C":"治療前進行放射碘掃描及測量放射碘吸收","D":"治療時併用鋰鹽"},"answer":"B","explanation":"治療時併用抗甲狀腺藥物會抑制甲狀腺攝取放射碘，容易引起葛瑞夫氏甲亢症放射碘治療失敗。"},{"id":"nm-exam-111-2-q70","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第二次","question_no":70,"topic":"劑量限度與法規","slide_chapter":null,"stem":"有關輻射工作人員之曝露監測敘述，下列何者錯誤？","options":{"A":"職業工作人員之年度總有效等效劑量限值為 0.05 Sv","B":"膠片佩章、熱發光劑量計（TLD）及光刺激劑量計（OSL）常用於個人監測","C":"含有 TLD 之戒指型佩章應配戴於防護手套外","D":"膠片佩章內含一系列濾片，以協助偵測各種累積輻射曝露量"},"answer":"C","explanation":"戒指型TLD應配戴於防護手套內，以測量手部實際接受劑量並避免污染，故C錯誤。職業曝露年有效劑量限值為0.05 Sv（50 mSv）。"},{"id":"nm-exam-111-2-q75","unit_id":4,"unit":"同位素治療與輻射防護","session":"111年第二次","question_no":75,"topic":"ALARA與屏蔽","slide_chapter":null,"stem":"下列何種材質是 ³²P 的最佳輻防屏蔽？","options":{"A":"鉛","B":"壓克力","C":"鋁","D":"銅"},"answer":"B","explanation":"³²P為高能量純β射源，宜用壓克力等低原子序物質屏蔽，可阻擋β粒子並減少制動輻射產生。鉛等高原子序物質反而增加制動輻射，不宜直接屏蔽β粒子。"},{"id":"nm-exam-112-1-q16","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第一次","question_no":16,"topic":"其他同位素治療","slide_chapter":null,"stem":"下列何者不是 131I-MIBG 的主要用途？","options":{"A":"腎上腺皮質造影","B":"腎上腺髓質造影","C":"治療嗜鉻細胞瘤","D":"治療神經母細胞瘤"},"answer":"A","explanation":"131I-MIBG 用於腎上腺髓質造影及治療嗜鉻細胞瘤、神經母細胞瘤，不用於腎上腺皮質造影。"},{"id":"nm-exam-112-1-q38","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第一次","question_no":38,"topic":"治療劑量與防護","slide_chapter":null,"stem":"某 131I 製劑的物理半衰期是 8.1 天，有效半衰期為 6.67 天，此製劑的生物半衰期大約是幾天？","options":{"A":"5","B":"10","C":"20","D":"40"},"answer":"D","explanation":"由 1/有效半衰期＝1/物理半衰期＋1/生物半衰期，代入 6.67 天與 8.1 天，生物半衰期約 40 天。"},{"id":"nm-exam-112-1-q40","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第一次","question_no":40,"topic":"劑量單位與計算","slide_chapter":null,"stem":"腎臟造影之放射製藥中，下列何者的單位有效劑量（mSv/MBq）最低？","options":{"A":"¹³¹I-OIH","B":"⁹⁹ᵐTc-DTPA","C":"⁹⁹ᵐTc-MAG3","D":"⁹⁹ᵐTc-DMSA"},"answer":"B","explanation":"四者中⁹⁹ᵐTc-DTPA的單位活度有效劑量（mSv/MBq）最低，故選B。¹³¹I-OIH因¹³¹I半衰期長且含β射線，單位有效劑量較高。"},{"id":"nm-exam-112-1-q64","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第一次","question_no":64,"topic":"劑量單位與計算","slide_chapter":null,"stem":"已知 ⁹⁹ᵐTc 曝露率常數（exposure constant）在 1 cm 處是 0.59 R·cm²/mCi·hr，則一個 20 mCi ⁹⁹ᵐTc 在無屏蔽情況下，距離 1 cm 處的曝露率是多少 mR/hr？","options":{"A":"5,470","B":"11,800","C":"31,200","D":"8,570"},"answer":"B","explanation":"曝露率＝曝露率常數×活度÷距離²＝0.59×20÷1²＝11.8 R/hr，換算為11,800 mR/hr，故選B。"},{"id":"nm-exam-112-1-q65","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第一次","question_no":65,"topic":"碘-131治療","slide_chapter":null,"stem":"分化型甲狀腺癌於進行放射碘治療前，下列事前注意或準備事項之敘述何者錯誤？","options":{"A":"採取限碘飲食（<50 μg/天）約 1～2 週以上","B":"不得接受注射對比劑之磁振造影至少 2～3 個月","C":"可接受不注射對比劑之電腦斷層影像檢查","D":"可接受 99mTc 甲狀腺相關核醫掃描檢查"},"answer":"B","explanation":"放射碘治療前應避免含碘對比劑；不得接受者為注射對比劑之電腦斷層（而非磁振造影），故 B 錯誤。"},{"id":"nm-exam-112-1-q69","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第一次","question_no":69,"topic":"碘-131治療","slide_chapter":null,"stem":"下列甲狀腺癌類型，何者最適合以放射碘治療？","options":{"A":"未分化型","B":"淋巴瘤","C":"髓質癌","D":"濾泡癌"},"answer":"D","explanation":"濾泡癌屬分化型甲狀腺癌、保留攝碘能力，最適合以放射碘治療。"},{"id":"nm-exam-112-1-q77","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第一次","question_no":77,"topic":"治療劑量與防護","slide_chapter":null,"stem":"在一核醫檢查中，將 131I 標幟藥物注射到病人體內，在 1 小時後採血，得到計數值為 8,000 Bq/mL；3 小時後再次採血，得到樣品計數值為 4,800 Bq/mL，已知注射前之血液樣品的計數值為 200 Bq/mL，則 131I 標幟藥物的生物半衰期約為多少小時？","options":{"A":"3.9","B":"4.2","C":"7.8","D":"2.7"},"answer":"D","explanation":"扣除背景 200 Bq/mL 後，1 小時與 3 小時淨計數為 7,800 與 4,600 Bq/mL，推算生物半衰期約 2.7 小時。"},{"id":"nm-exam-112-2-q06","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第二次","question_no":6,"topic":"碘-131治療","slide_chapter":null,"stem":"有關131I-sodium iodide治療甲狀腺癌的敘述，下列何者最適當？","options":{"A":"甲狀腺髓質癌可以使用131I-sodium iodide治療","B":"使用131I-sodium iodide治療甲狀腺癌前，讓病人服用碳酸鋰可以抑制甲狀腺癌釋出碘離子","C":"使用131I-sodium iodide治療甲狀腺癌不會發生骨髓抑制副作用","D":"過氯酸鈉會促進甲狀腺癌攝取131I-sodium iodide"},"answer":"B","explanation":"碳酸鋰可抑制甲狀腺癌釋出碘離子、延長 131I 滯留，為最適當敘述。"},{"id":"nm-exam-112-2-q09","session":"112年第二次","question_no":9,"topic":"其他同位素治療","stem":"下列核醫藥物，何者最不適合作為癌症骨轉移診斷或疼痛緩解治療？","options":{"A":"186Re-HEDP","B":"153Sm-EDTMP","C":"89SrCl2","D":"177Lu-DOTATOC"},"answer":"D","explanation":"186Re-HEDP、153Sm-EDTMP 與 89SrCl2 皆為趨骨性骨轉移疼痛緩解藥物；177Lu-DOTATOC 用於神經內分泌腫瘤，不適合骨轉移診斷或疼痛緩解。","unit_id":4,"unit":"同位素治療與輻射防護","slide_chapter":null},{"id":"nm-exam-112-2-q45","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第二次","question_no":45,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"施行診斷性131I-NaI全身掃描時，通常於口服131I-NaI多久後開始掃描？","options":{"A":"3～4小時","B":"24小時","C":"2～3天","D":"7～10天"},"answer":"B/C","explanation":"診斷性 131I-NaI 全身掃描通常於口服後 24 小時至 2～3 天開始掃描，本題答 B 或 C 均給分。","accepted_answers":["B","C"],"corrected_note":"第45題答Ｂ或Ｃ者均給分"},{"id":"nm-exam-112-2-q63","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第二次","question_no":63,"topic":"碘-131治療","slide_chapter":null,"stem":"下列何種情況可刺激甲狀腺組織（含分化型癌）吸收放射碘？","options":{"A":"提高血中之抗甲狀腺球蛋白抗體效價","B":"提高血中甲促素濃度","C":"降低血中甲狀腺球蛋白濃度","D":"降低血中鈉離子濃度"},"answer":"B","explanation":"提高血中甲促素（TSH）濃度可刺激甲狀腺組織（含分化型癌）吸收放射碘。"},{"id":"nm-exam-112-2-q64","session":"112年第二次","question_no":64,"topic":"其他同位素治療","stem":"有關 223Ra-radium dichloride（223Ra-RaCl2）用於骨轉移病灶之敘述，下列何者錯誤？","options":{"A":"此放射鐳治療係直接注射於骨病灶處或鄰近組織逐漸滲透至腫瘤以殺死癌細胞","B":"放射鐳同位素與鈣同屬鹼土族金屬且有類似化學性質，故可標靶至骨骼代謝旺盛處","C":"放射鐳對於標靶病灶外正常組織之放射劑量相對較低","D":"放射鐳對於骨轉移外的臟器或淋巴轉移病灶無明顯療效"},"answer":"A","explanation":"A 錯誤：223Ra 為靜脈注射後依其趨骨性分布至骨代謝旺盛處，並非直接注射於骨病灶或鄰近組織。","unit_id":4,"unit":"同位素治療與輻射防護","slide_chapter":null},{"id":"nm-exam-112-2-q69","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第二次","question_no":69,"topic":"劑量單位與計算","slide_chapter":null,"stem":"有關輻射曝露的名詞與定義，下列何者正確？","options":{"A":"吸收劑量定義為單位質量物質所吸收輻射之平均能量，其單位為西弗","B":"輻射加權因數是依輻射種類與能量而定，亦代表各種輻射之相對生物效應","C":"等價劑量定義為器官劑量與對應輻射加權因數乘積之和，其單位為戈雷","D":"射質因數是以ICRP-60號報告中規定之空氣中非限定線性能量轉移表示之"},"answer":"B","explanation":"輻射加權因數依輻射種類與能量而定，反映相對生物效應，故B正確。吸收劑量單位為戈雷（Gy），等價劑量單位為西弗（Sv）。"},{"id":"nm-exam-112-2-q73","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第二次","question_no":73,"topic":"ALARA與屏蔽","slide_chapter":null,"stem":"已知 ⁹⁹ᵐTc 的鉛半值層是 0.27 mm，一個鉛罐厚度為 1.35 mm，若裝入輻射曝露率為 100 mR/h 的 ⁹⁹ᵐTc 藥品，經過鉛罐屏蔽後的曝露率約為下列何者？","options":{"A":"1.6 mR/h","B":"3.1 mR/h","C":"6.3 mR/h","D":"12.5 mR/h"},"answer":"B","explanation":"鉛罐厚度相當於1.35÷0.27＝5個半值層，曝露率降為100÷2⁵＝100÷32≈3.1 mR/h，故選B。"},{"id":"nm-exam-112-2-q77","unit_id":4,"unit":"同位素治療與輻射防護","session":"112年第二次","question_no":77,"topic":"治療劑量與防護","slide_chapter":null,"stem":"5 mCi 的 131I 約具有多少個原子？（t1/2＝8 天）","options":{"A":"1.85 × 10^11","B":"1.85 × 10^12","C":"1.85 × 10^13","D":"1.85 × 10^14"},"answer":"D","explanation":"5 mCi＝1.85×10^8 Bq，由 A＝λN 且 λ＝ln2/(8 天)，原子數約 1.85×10^14 個。"},{"id":"nm-exam-113-1-q36","unit_id":4,"unit":"同位素治療與輻射防護","session":"113年第一次","question_no":36,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"有關分化型甲狀腺癌病人的臨床追蹤，下列何者不適宜？","options":{"A":"甲狀腺球蛋白、TSH 及超音波","B":"67Ga-citrate scintigraphy","C":"131I-NaI scan、18F-FDG PET","D":"201Tl-TlCl、99mTc-tetrofosmin 或 99mTc-sestamibi scan"},"answer":"B","explanation":"分化型甲狀腺癌追蹤以甲狀腺球蛋白、TSH、超音波、131I-NaI scan 與 FDG PET 為主，67Ga-citrate scintigraphy 不適宜。"},{"id":"nm-exam-113-1-q46","unit_id":4,"unit":"同位素治療與輻射防護","session":"113年第一次","question_no":46,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"施行 131I-NaI 治療後的 131I-NaI 全身掃描，通常於服完藥後多久開始執行？","options":{"A":"3～4 小時","B":"24 小時","C":"2 天","D":"5～7 天"},"answer":"D","explanation":"131I-NaI 治療後的全身掃描通常於服藥後 5～7 天執行，以利背景清除並偵測病灶。"},{"id":"nm-exam-113-1-q66","unit_id":4,"unit":"同位素治療與輻射防護","session":"113年第一次","question_no":66,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"分化型甲狀腺癌病患在切除甲狀腺後接受放射碘治療一週左右，全身碘掃描影像除甲狀腺殘餘組織外，正常狀況下，下列器官何者最不會有放射碘吸收？","options":{"A":"唾液腺","B":"胃","C":"肝臟","D":"脾臟"},"answer":"D","explanation":"放射碘治療後全身掃描可見唾液腺、胃與肝臟等生理性吸收，脾臟最不會有放射碘吸收。"},{"id":"nm-exam-113-1-q68","unit_id":4,"unit":"同位素治療與輻射防護","session":"113年第一次","question_no":68,"topic":"治療劑量與防護","slide_chapter":null,"stem":"甲狀腺功能亢進病患以 10 mCi 131I 治療，其甲狀腺估計為 60 公克，24 小時放射碘攝取值為 75%，則每公克 甲狀腺組織所得之放射活度為多少μCi？","options":{"A":"125","B":"250","C":"500","D":"750"},"answer":"A","explanation":"10 mCi×75%÷60 公克＝125 μCi/公克。"},{"id":"nm-exam-113-2-q64","unit_id":4,"unit":"同位素治療與輻射防護","session":"113年第二次","question_no":64,"topic":"ALARA與屏蔽","slide_chapter":null,"stem":"假設 ⁹⁹ᵐTc 的半值層是 0.3 mm 鉛厚度，一支 20 mCi ⁹⁹ᵐTc-MDP 的輻射量為 11 R/hr，若使用 2.5 mm 鉛套作為屏蔽，其輻射量會降至多少 mR/hr？","options":{"A":"25","B":"18","C":"34","D":"50"},"answer":"C","explanation":"鉛套相當於2.5÷0.3≈8.33個半值層，輻射量＝11,000÷2⁸·³³≈11,000÷323≈34 mR/hr，故選C。"},{"id":"nm-exam-113-2-q65","unit_id":4,"unit":"同位素治療與輻射防護","session":"113年第二次","question_no":65,"topic":"污染除污","slide_chapter":null,"stem":"惡性腫瘤骨轉移病患進行 ²²³Ra 治療時，以偵檢器進行 1 公尺體外曝露率測量得數值 0.1 μSv/hr，針對此病患下列建議何者正確？","options":{"A":"為避免病患影響他人，故須接受鉛屏蔽隔離至少 2～3 天","B":"應避免病患糞便尿液排泄物對他人汙染（例如如廁方式採坐式馬桶）","C":"醫護或醫事人員對此病患之照護應穿著鉛衣保護，避免超過年劑量限度","D":"²²³Ra 注射治療後，廢棄物可歸類為感染廢棄物丟棄"},"answer":"B","explanation":"²²³Ra為α射源，體外曝露率低、不需鉛屏蔽隔離，主要防護重點是避免排泄物造成污染，如採坐式馬桶，故選B。相關廢棄物應依放射性廢棄物處理。"},{"id":"nm-exam-113-2-q66","unit_id":4,"unit":"同位素治療與輻射防護","session":"113年第二次","question_no":66,"topic":"碘-131治療","slide_chapter":null,"stem":"甲狀腺濾泡癌病患在術後欲進行131I治療，下列何者不是131I治療前做小劑量131I全身掃描之目的或意義？","options":{"A":"偵測其甲狀腺殘餘之多寡","B":"有助於腫瘤分期判定","C":"偵測是否有源自甲狀腺之遠端轉移腫瘤","D":"避免放射碘治療時產生之擊昏效應（stunning effect）"},"answer":"D","explanation":"小劑量 131I 全身掃描目的為偵測殘餘甲狀腺、分期與遠端轉移；擊昏效應（stunning effect）是其可能缺點而非目的。"},{"id":"nm-exam-113-2-q67","session":"113年第二次","question_no":67,"topic":"其他同位素治療","stem":"有關核醫 89Sr 骨轉移標靶同位素治療的敘述，下列何者錯誤？","options":{"A":"屬於β射線治療","B":"需標化雙磷酸鹽藥物，故能以骨轉移病灶為標靶","C":"主要可減緩骨轉移之疼痛","D":"對於延長骨轉移病患之存活不甚顯著"},"answer":"B","explanation":"B 錯誤：89Sr 本身為鈣類似物而趨骨，不需標化雙磷酸鹽藥物。","unit_id":4,"unit":"同位素治療與輻射防護","slide_chapter":null},{"id":"nm-exam-114-1-q38","unit_id":4,"unit":"同位素治療與輻射防護","session":"114年第一次","question_no":38,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"許多藥物會抑制甲狀腺攝取碘，進而影響甲狀腺放射碘造影，但下列何者不屬於此類藥物？","options":{"A":"放射性照影用的顯影劑（如：Conray）","B":"甲狀腺萃取物","C":"鋰鹽（lithium salt）","D":"含碘豐富食物如海帶"},"answer":"C","explanation":"鋰鹽不抑制甲狀腺攝取碘，反而可延長碘滯留；含碘顯影劑、甲狀腺萃取物與含碘食物均會抑制攝碘。"},{"id":"nm-exam-114-1-q49","unit_id":4,"unit":"同位素治療與輻射防護","session":"114年第一次","question_no":49,"topic":"偵檢器與監測","slide_chapter":null,"stem":"下列偵檢器中那一些可偵測分辨出 α 粒子、β 粒子以及 γ 光子？①碘化鈉閃爍偵測器 ②液態閃爍偵檢計數器 ③充氣式比例偵檢器 ④曝露率偵測器 ⑤塑膠閃爍偵測器","options":{"A":"①③","B":"②③","C":"②④","D":"①⑤"},"answer":"B","explanation":"液態閃爍偵檢計數器與充氣式比例偵檢器可依脈衝特性分辨α、β粒子及γ光子，故選②③。碘化鈉閃爍偵測器主要用於γ光子偵測。"},{"id":"nm-exam-114-1-q69","unit_id":4,"unit":"同位素治療與輻射防護","session":"114年第一次","question_no":69,"topic":"ALARA與屏蔽","slide_chapter":null,"stem":"操作放射性物質時，下列那些最能有效降低輻射曝露？①降低位於輻射源附近的時間 ②增加與輻射源之間的距離 ③使用適當的屏蔽 ④佩戴防護面具","options":{"A":"①③④","B":"②③④","C":"①②③","D":"①②④"},"answer":"C","explanation":"降低輻射曝露三原則為縮短時間、增加距離與使用適當屏蔽，即①②③，故選C。防護面具非降低外曝露的主要方法。"},{"id":"nm-exam-114-1-q76","unit_id":4,"unit":"同位素治療與輻射防護","session":"114年第一次","question_no":76,"topic":"劑量單位與計算","slide_chapter":null,"stem":"某人體重 70 公斤，經靜脈注射 ⁹⁹ᵐTc 核醫藥物後，假設藥物均勻分布於全身，而此人共接受能量 0.5 焦耳，則其有效劑量約為多少？","options":{"A":"7.1 μSv","B":"7.1 mSv","C":"140 mSv","D":"14 mSv"},"answer":"B","explanation":"吸收劑量＝能量÷質量＝0.5 J÷70 kg≈0.0071 Gy＝7.1 mGy；γ射線輻射加權因數為1，均勻分布時有效劑量約7.1 mSv，故選B。"},{"id":"nm-exam-114-2-q27","unit_id":4,"unit":"同位素治療與輻射防護","session":"114年第二次","question_no":27,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"施行診斷用甲狀腺癌的 131I-NaI 全身造影，下列何者為給藥後最適合造影時間？","options":{"A":"5～7 天","B":"4～24 小時","C":"2～5 小時","D":"72 小時"},"answer":"B","explanation":"診斷用 131I-NaI 甲狀腺癌全身造影，給藥後最適合造影時間為 4～24 小時。"},{"id":"nm-exam-114-2-q39","unit_id":4,"unit":"同位素治療與輻射防護","session":"114年第二次","question_no":39,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"關於放射碘甲狀腺攝取率檢查，下列何者最有可能量測到攝取異常偏低的情形？","options":{"A":"卵巢甲狀腺瘤（struma ovarii ）","B":"葛瑞夫茲症（Graves disease）","C":"毒性結節性甲狀腺腫（toxic nodular goiter）","D":"橋本甲亢（Hashitoxicosis）"},"answer":"A","explanation":"卵巢甲狀腺瘤的甲狀腺組織位於卵巢，頸部甲狀腺攝取率量測最可能異常偏低。"},{"id":"nm-exam-114-2-q63","unit_id":4,"unit":"同位素治療與輻射防護","session":"114年第二次","question_no":63,"topic":"治療劑量與防護","slide_chapter":null,"stem":"單純性甲狀腺亢進病人，接受放射碘治療後，下列器官何者曝露劑量（mSv/MBq）最高？","options":{"A":"胃","B":"小腸","C":"睪丸","D":"膀胱"},"answer":"D","explanation":"放射碘經泌尿系統排出，單純性甲狀腺亢進病人接受放射碘治療後膀胱曝露劑量最高。"},{"id":"nm-exam-114-2-q65","unit_id":4,"unit":"同位素治療與輻射防護","session":"114年第二次","question_no":65,"topic":"治療劑量與防護","slide_chapter":null,"stem":"關於 131I 治療甲狀腺癌使用的病灶劑量學（lesion-based dosimetry），下列敘述何者錯誤？","options":{"A":"需估算病灶內初始吸收的 131I 劑量","B":"需估算病灶本身代謝 131I 的有效半衰期（effective half-life）","C":"使用 131I 全身平面造影（whole-body planar scintigraphy）估算的病灶體積與實際體積誤差非常小","D":"除 131I 造影，也可使用 124I 正子造影進行病灶劑量的估算"},"answer":"C","explanation":"全身平面造影估算病灶體積誤差大，故「誤差非常小」的敘述錯誤；病灶劑量學需估算初始吸收劑量與有效半衰期，也可用 124I 正子造影。"},{"id":"nm-exam-114-2-q66","unit_id":4,"unit":"同位素治療與輻射防護","session":"114年第二次","question_no":66,"topic":"劑量限度與法規","slide_chapter":null,"stem":"根據游離輻射防護法中，指人體受游離輻射照射或接觸、攝入放射性物質之過程為下列何者名詞定義？","options":{"A":"曝露","B":"職業曝露","C":"醫療曝露","D":"緊急曝露"},"answer":"A","explanation":"游離輻射防護法將人體受游離輻射照射或接觸、攝入放射性物質之過程定義為「曝露」，故選A。職業、醫療與緊急曝露為其特定情境分類。"},{"id":"nm-exam-114-2-q67","session":"114年第二次","question_no":67,"topic":"治療劑量與防護","stem":"目前臨床使用β射出的趨骨性核醫藥物（bone seeking radiopharmaceutical, BSR）緩解骨轉移疼痛時，下列何者為劑量限制器官（dose-limiting organ）？","options":{"A":"膀胱","B":"腎臟","C":"骨髓","D":"肺臟"},"answer":"C","explanation":"趨骨性β射出藥物分布於骨骼鄰近骨髓，骨髓抑制為主要毒性，骨髓是劑量限制器官。","unit_id":4,"unit":"同位素治療與輻射防護","slide_chapter":null},{"id":"nm-exam-115-1-q31","unit_id":4,"unit":"同位素治療與輻射防護","session":"115年第一次","question_no":31,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"有關 131I-NaI 甲狀腺癌造影之敘述，下列何者錯誤？","options":{"A":"造影前應停用甲狀腺素，促使內生性甲狀腺刺激荷爾蒙（TSH）上升","B":"可用平行孔準直儀進行造影","C":"若要給予人工合成甲促素（Thyrogen®），要以靜脈注射給藥","D":"人工合成甲促素（Thyrogen®）可刺激外生性甲狀腺素的產生"},"answer":"C/D","explanation":"人工合成甲促素（Thyrogen®）應以肌肉注射給藥，且其作用為刺激甲狀腺組織攝碘與甲狀腺球蛋白釋放，並非刺激外生性甲狀腺素產生；本題答 C 或 D 或 CD 均給分。","accepted_answers":["C","D"],"corrected_note":"第31題答Ｃ或Ｄ或CD者均給分"},{"id":"nm-exam-115-1-q43","unit_id":4,"unit":"同位素治療與輻射防護","session":"115年第一次","question_no":43,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"甲狀腺癌患者轉移病灶評估在下列何種狀況下，不適合接受 131I-NaI 全身掃描？","options":{"A":"分化型甲狀腺癌（differentiated thyroid cancer）","B":"血中 TSH 值高於 30 U/mL","C":"病患未曾接受過甲狀腺切除手術","D":"進行 131I-NaI 全身掃描前施打人工合成甲促素（recombinant TSH, rTSH）"},"answer":"C","explanation":"未接受甲狀腺切除手術者，正常甲狀腺會大量攝取 131I 而掩蓋轉移病灶，不適合接受 131I-NaI 全身掃描評估轉移。"},{"id":"nm-exam-115-1-q64","unit_id":4,"unit":"同位素治療與輻射防護","session":"115年第一次","question_no":64,"topic":"劑量單位與計算","slide_chapter":null,"stem":"關於有效劑量（effective dose）之敘述，下列何者正確？","options":{"A":"人體中受曝露之各組織或器官之等價劑量與各該組織或器官之組織加權因數乘積","B":"單位為戈雷","C":"人體中受曝露之各組織或器官之等價劑量與對應輻射加權因數乘積之和","D":"人體中受曝露之各組織或器官之等價劑量與各該組織或器官之組織加權因數乘積之和"},"answer":"D","explanation":"有效劑量為各組織或器官等價劑量乘以組織加權因數後之總和，單位為西弗（Sv），故選D。輻射加權因數用於由吸收劑量計算等價劑量。"},{"id":"nm-exam-115-1-q66","unit_id":4,"unit":"同位素治療與輻射防護","session":"115年第一次","question_no":66,"topic":"治療劑量與防護","slide_chapter":null,"stem":"131I-NaI 治療甲狀腺癌若採取病灶劑量學（lesion-based dosimetry）估算治療劑量，關於其限制或缺點，下列敘述何者錯誤？","options":{"A":"劑量估算所使用的指數模型（exponential model）其實不盡然正確","B":"估算假設病灶內 131I-NaI 分布是均勻的，事實病灶內 131I-NaI 分布通常是不均勻的","C":"病灶吸收劑量不必然正比於治療效果","D":"對於小病灶的劑量通常低估，因此最終必須加成計算以求劑量足夠"},"answer":"D","explanation":"小病灶劑量估算受部分體積效應影響通常被高估（而非低估），故 D 錯誤。"},{"id":"nm-exam-115-2-q28","unit_id":4,"unit":"同位素治療與輻射防護","session":"115年第二次","question_no":28,"topic":"碘-131治療","slide_chapter":null,"stem":"下列何種同位素最常被用來輔助治療分化型甲狀腺癌？","options":{"A":"123I-NaI","B":"124I-NaI","C":"125I-NaI","D":"131I-NaI"},"answer":"D","explanation":"131I-NaI 釋放 β 射線且被分化型甲狀腺癌攝取，為最常用於輔助治療分化型甲狀腺癌的同位素。"},{"id":"nm-exam-115-2-q46","unit_id":4,"unit":"同位素治療與輻射防護","session":"115年第二次","question_no":46,"topic":"放射碘檢查與掃描","slide_chapter":null,"stem":"口服放射碘測量甲狀腺攝取率時，通常測量何處的放射量作為背景值？","options":{"A":"大腿","B":"足部","C":"手肘","D":"手掌"},"answer":"A","explanation":"口服放射碘測量甲狀腺攝取率時，通常測量大腿處的放射量作為背景值。"},{"id":"nm-exam-115-2-q60","unit_id":4,"unit":"同位素治療與輻射防護","session":"115年第二次","question_no":60,"topic":"碘-131治療","slide_chapter":null,"stem":"有關 131I-NaI 治療甲狀腺全切除的甲狀腺癌病人，下列敘述何者正確？","options":{"A":"細胞經由鈉鉀幫浦（Na+/K+ pump）攝取藥物","B":"不適合治療未分化型甲狀腺癌（anaplastic thyroid carcinoma, ATC）","C":"低度復發風險的病人一定要接受高劑量 131I-NaI 治療","D":"治療後服用甲狀腺荷爾蒙，可提高甲促素（thyroid stimulating hormone, TSH）抑制腫瘤生長"},"answer":"B","explanation":"未分化型甲狀腺癌不攝取碘，131I-NaI 不適合用於治療此類病人。"},{"id":"nm-exam-115-2-q62","unit_id":4,"unit":"同位素治療與輻射防護","session":"115年第二次","question_no":62,"topic":"ALARA與屏蔽","slide_chapter":null,"stem":"有關輻射防護合理抑低之原則，下列何者錯誤？","options":{"A":"須符合原許可之活動","B":"須考慮技術現狀、改善公共衛生及安全之經濟效益以及社會與社會經濟因素","C":"合理抑低的英文為 as low as achievable（ALARA）","D":"須為公共之利益而利用輻射"},"answer":"C","explanation":"ALARA為as low as reasonably achievable（合理抑低），C漏掉reasonably，故錯誤。合理抑低須考量技術、經濟與社會因素，在合理範圍內降低曝露。"},{"id":"nm-exam-115-2-q66","session":"115年第二次","question_no":66,"topic":"其他同位素治療","stem":"下列何種核醫治療製劑，最不適合用於癌細胞骨轉移而導致的骨疼痛？","options":{"A":"32P-orthophosphate","B":"89Sr-SrCl2","C":"153Sm-EDTMP","D":"90Y-micro-spheres"},"answer":"D","explanation":"32P、89Sr 與 153Sm-EDTMP 皆為趨骨性骨痛緩解製劑；90Y 微球體用於肝臟腫瘤栓塞治療，不適合骨轉移骨疼痛。","unit_id":4,"unit":"同位素治療與輻射防護","slide_chapter":null},{"id":"nm-exam-115-2-q78","unit_id":4,"unit":"同位素治療與輻射防護","session":"115年第二次","question_no":78,"topic":"劑量單位與計算","slide_chapter":null,"stem":"某人不慎攝入一放射核種，使肺共接受 1 mGy 的 β-ray 及 0.5 mGy 的 α-particle，已知肺的組織加權因數為 0.12，試求肺的有效劑量為多少 mSv？","options":{"A":"0.18","B":"1.32","C":"6.12","D":"9.17"},"answer":"B","explanation":"肺等價劑量＝1×1＋0.5×20＝11 mSv（β輻射加權因數1、α為20）；有效劑量＝11×0.12＝1.32 mSv，故選B。"}]};
+var currentUnitKey=(document.body.getAttribute('data-unit')||'mpi');
+if(!QUESTION_BANK[currentUnitKey]) currentUnitKey='mpi';
+var QUESTIONS=QUESTION_BANK[currentUnitKey];
+var LETTERS=['A','B','C','D'];
+var CHAPTER_PAGES={'4':15,'5':20,'6':24,'8':36};
+var CHAPTER_TOC_INDEX={'4':5,'5':6,'6':7,'7':8,'8':9};
+var root=document.getElementById('quiz');
+var mode='practice';
+var queue=[];      /* indices into QUESTIONS */
+var pos=0;
+var answers={};    /* qIndex -> letter */
+var locked={};     /* practice: answered */
+var finished=false;
+var recordable=true; /* normal round saves record; retry-wrong does not */
+var PER_ROUND=10;
+
+function el(tag,cls,text){
+var e=document.createElement(tag);
+if(cls) e.className=cls;
+if(text!=null) e.textContent=text;
+return e;
+}
+function chapterNum(q){ return (q.slide_chapter||'').split(' ')[0]; }
+function accepted(q){ return q.accepted_answers&&q.accepted_answers.length?q.accepted_answers:[q.answer]; }
+function isCorrect(q,letter){ return accepted(q).indexOf(letter)>=0; }
+function answerText(q){ return accepted(q).map(function(L){return L+'．'+q.options[L];}).join('；'); }
+function chapterBtn(q){
+var b=el('button','pill chapter-link','回簡報：'+q.slide_chapter);
+b.type='button';
+b.addEventListener('click',function(){
+var tab=document.querySelector('.tabs button[data-tab="slides"]');
+if(tab) tab.click();
+var toc=document.querySelectorAll('#toc-grid button');
+var idx=CHAPTER_TOC_INDEX[chapterNum(q)];
+if(toc[idx]) toc[idx].click();
+var v=document.getElementById('viewer');
+if(v) v.scrollIntoView({behavior:'smooth',block:'start'});
+});
+return b;
+}
+function explainBlock(q,explainCls){
+var wrap=el('div','explain-wrap');
+var btn=el('button','pill explain-btn','展開解析');
+btn.type='button';
+btn.setAttribute('aria-expanded','false');
+var body=el('div','explain-body');
+body.hidden=true;
+body.appendChild(el('p',explainCls,q.explanation));
+if(q.slide_chapter) body.appendChild(chapterBtn(q));
+btn.addEventListener('click',function(){
+var open=body.hidden;
+body.hidden=!open;
+btn.textContent=open?'收折解析':'展開解析';
+btn.setAttribute('aria-expanded',open?'true':'false');
+});
+wrap.appendChild(btn);
+wrap.appendChild(body);
+return wrap;
+}
+function drawQuestions(){
+var idx=QUESTIONS.map(function(_,i){return i;});
+for(var i=idx.length-1;i>0;i--){
+var j=Math.floor(Math.random()*(i+1));
+var t=idx[i]; idx[i]=idx[j]; idx[j]=t;
+}
+return idx.slice(0,Math.min(PER_ROUND,idx.length));
+}
+function loadRecord(){
+try{
+var raw=localStorage.getItem(currentUnitKey+'-exam-last');
+return raw?JSON.parse(raw):null;
+}catch(e){ return null; }
+}
+function saveRecord(score,total){
+try{
+localStorage.setItem(currentUnitKey+'-exam-last',JSON.stringify({
+date:new Date().toISOString(),mode:mode,score:score,total:total}));
+}catch(e){}
+}
+
+function renderStart(){
+root.innerHTML='';
+root.appendChild(el('h3',null,'國考測驗'));
+var meta=el('div','q-meta');
+meta.appendChild(el('span','meta-pill','題庫共 '+QUESTIONS.length+' 題'));
+meta.appendChild(el('span','meta-pill','每次隨機 '+Math.min(PER_ROUND,QUESTIONS.length)+' 題'));
+meta.appendChild(el('span','meta-pill','111–115 年'));
+root.appendChild(meta);
+var modeRow=el('div','mode-row');
+[['practice','練習模式'],['exam','測驗模式']].forEach(function(m){
+var b=el('button',mode===m[0]?'active':null,m[1]);
+b.type='button';
+b.addEventListener('click',function(){ mode=m[0]; renderStart();});
+modeRow.appendChild(b);
+});
+root.appendChild(modeRow);
+var row=el('div','start-row');
+var start=el('button','pill solid','開始作答');
+start.type='button';
+start.addEventListener('click',function(){ startQuiz(drawQuestions(),true);});
+row.appendChild(start);
+var rec=loadRecord();
+if(rec){
+var d=new Date(rec.date);
+var ds=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
+row.appendChild(el('span','last-record',
+'上次成績 '+rec.score+'／'+rec.total+'（'+(rec.mode==='exam'?'測驗':'練習')+'模式，'+ds+'）'));
+}
+root.appendChild(row);
+}
+
+function startQuiz(indices,save){
+queue=indices.slice();
+recordable=!!save;
+pos=0; answers={}; locked={}; finished=false;
+renderQuestion();
+}
+
+function renderQuestion(){
+var qi=queue[pos];
+var q=QUESTIONS[qi];
+root.innerHTML='';
+var prog=el('div','q-progress');
+prog.appendChild(el('span','count','第 '+(pos+1)+'／'+queue.length+' 題'));
+var bar=el('div','bar');
+var fill=el('i'); fill.style.width=((pos+1)/queue.length*100)+'%';
+bar.appendChild(fill); prog.appendChild(bar);
+prog.appendChild(el('span','badge',mode==='exam'?'測驗模式':'練習模式'));
+root.appendChild(prog);
+
+var tags=el('div','q-tags');
+tags.appendChild(el('span','badge',q.session+' 第 '+q.question_no+' 題'));
+tags.appendChild(el('span','badge grey',q.topic));
+root.appendChild(tags);
+
+root.appendChild(el('p','q-stem',q.stem));
+
+var opts=el('div','q-opts');
+var isLocked=!!locked[qi];
+LETTERS.forEach(function(L){
+var b=el('button','q-opt');
+b.type='button';
+b.appendChild(el('span','letter',L));
+b.appendChild(el('span',null,q.options[L]));
+if(answers[qi]===L) b.classList.add('selected');
+if(mode==='practice'&&isLocked){
+b.disabled=true;
+if(isCorrect(q,L)) b.classList.add('correct');
+else if(answers[qi]===L) b.classList.add('wrong');
+}
+b.addEventListener('click',function(){
+if(mode==='practice'&&locked[qi]) return;
+answers[qi]=L;
+if(mode==='practice') locked[qi]=true;
+renderQuestion();
+});
+opts.appendChild(b);
+});
+root.appendChild(opts);
+
+if(mode==='practice'&&isLocked){
+var ok=isCorrect(q,answers[qi]);
+var fb=el('div','q-feedback');
+fb.appendChild(el('p','verdict '+(ok?'ok':'no'),
+ok?'答對了':'答錯了，正確答案是 '+accepted(q).join('／')));
+fb.appendChild(el('p','explain',q.explanation));
+if(q.corrected_note) fb.appendChild(el('p','explain',q.corrected_note));
+if(q.slide_chapter) fb.appendChild(chapterBtn(q));
+root.appendChild(fb);
+}
+
+var nav=el('div','q-nav');
+if(mode==='exam'&&pos>0){
+var prev=el('button','pill','上一題'); prev.type='button';
+prev.addEventListener('click',function(){ pos--; renderQuestion();});
+nav.appendChild(prev);
+}
+nav.appendChild(el('span','spacer'));
+var last=pos===queue.length-1;
+var next=el('button','pill solid',last?(mode==='exam'?'交卷':'看結果'):'下一題');
+next.type='button';
+var canNext=mode==='practice'?isLocked:!!answers[qi];
+next.disabled=!canNext;
+if(!canNext) next.style.opacity='.4';
+next.addEventListener('click',function(){
+if(last) renderResult();
+else{ pos++; renderQuestion(); }
+});
+nav.appendChild(next);
+root.appendChild(nav);
+}
+
+function renderResult(){
+finished=true;
+var score=0;
+var topics={};
+var wrong=[];
+queue.forEach(function(qi){
+var q=QUESTIONS[qi];
+if(!topics[q.topic]) topics[q.topic]={right:0,total:0};
+topics[q.topic].total++;
+if(isCorrect(q,answers[qi])){ score++; topics[q.topic].right++; }
+else wrong.push(qi);
+});
+if(recordable) saveRecord(score,queue.length);
+
+root.innerHTML='';
+root.appendChild(el('h3',null,'成績'));
+var big=el('p','score-big');
+big.textContent=score+'／'+queue.length;
+var pct=el('small',null,'　'+Math.round(score/queue.length*100)+' 分');
+big.appendChild(pct);
+root.appendChild(big);
+
+var list=el('div','topic-list');
+Object.keys(topics).forEach(function(t){
+var s=topics[t];
+var row=el('div','topic-row'+(s.right<s.total?' weak':''));
+row.appendChild(el('span','t-name',t));
+var bar=el('div','t-bar');
+var fill=el('i'); fill.style.width=(s.right/s.total*100)+'%';
+bar.appendChild(fill); row.appendChild(bar);
+row.appendChild(el('span','t-num',s.right+'／'+s.total));
+list.appendChild(row);
+});
+root.appendChild(list);
+
+if(wrong.length){
+var wl=el('div','wrong-list');
+wrong.forEach(function(qi){
+var q=QUESTIONS[qi];
+var item=el('div','wrong-item');
+var tags=el('div','q-tags'); tags.style.marginTop='0';
+tags.appendChild(el('span','badge',q.session+' 第 '+q.question_no+' 題'));
+tags.appendChild(el('span','badge grey',q.topic));
+item.appendChild(tags);
+item.appendChild(el('p','w-stem',q.stem));
+var ans=el('p','w-ans');
+var mine=el('span','mine','你的答案 '+answers[qi]+'．'+q.options[answers[qi]]);
+var right=el('span','right','正確答案 '+answerText(q));
+ans.appendChild(mine);
+ans.appendChild(document.createElement('br'));
+ans.appendChild(right);
+item.appendChild(ans);
+if(q.corrected_note) item.appendChild(el('p','w-explain',q.corrected_note));
+item.appendChild(explainBlock(q,'w-explain'));
+wl.appendChild(item);
+});
+root.appendChild(wl);
+}
+
+var nav=el('div','q-nav');
+if(wrong.length){
+var retry=el('button','pill solid','重練答錯題（'+wrong.length+' 題）');
+retry.type='button';
+retry.addEventListener('click',function(){ startQuiz(wrong,false);});
+nav.appendChild(retry);
+}
+var again=el('button','pill','重新作答');
+again.type='button';
+again.addEventListener('click',renderStart);
+nav.appendChild(again);
+root.appendChild(nav);
+}
+
+document.addEventListener('unit-change',function(e){
+if(!QUESTION_BANK[e.detail]||e.detail===currentUnitKey) return;
+currentUnitKey=e.detail;
+QUESTIONS=QUESTION_BANK[currentUnitKey];
+queue=[]; pos=0; answers={}; locked={}; finished=false;
+renderStart();
+});
+renderStart();
+})();
+</script>
+</body>
+</html>
