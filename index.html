@@ -590,9 +590,12 @@ body{background:#fff}
 
 <script src="slides-mpi.js"></script>
 <script src="slides-spect.js"></script>
+<script src="slides-pet.js"></script>
 <script src="dl-mpi.js"></script>
 <script src="dl-spect-pdf.js"></script>
 <script src="dl-spect-pptx.js"></script>
+<script src="dl-pet-pdf.js"></script>
+<script src="dl-pet-pptx.js"></script>
 <script>
 (function(){
 var DECKS={
@@ -618,10 +621,19 @@ spect:{total:49,dir:'assets/spect-slides',alt:'SPECT/CT 教學簡報',chapters:[
 {page:41,title:'五、品質與偽影'},
 {page:45,title:'六、總結'},
 {page:49,title:'參考資料'}
+]},
+pet:{total:39,dir:'assets/pet-slides',alt:'PET/CT 教學簡報',chapters:[
+{page:1,title:'封面'},
+{page:2,title:'一、開場'},
+{page:4,title:'二、基礎原理'},
+{page:11,title:'三、流程與實務'},
+{page:19,title:'四、臨床應用'},
+{page:31,title:'五、品質與偽影'},
+{page:34,title:'六、總結與參考'}
 ]}
 };
 var deck=DECKS.mpi;
-var deckPage={mpi:1,spect:1};
+var deckPage={mpi:1,spect:1,pet:1};
 function pad(n){return (n<10?'0':'')+n;}
 function slideSrc(n){return (window.SLIDE_DATA&&window.SLIDE_DATA[deck.dir]&&window.SLIDE_DATA[deck.dir][n-1])||(deck.dir+'/slide-'+pad(n)+'.jpg');}
 function thumbSrc(n){return slideSrc(n);}
@@ -763,7 +775,8 @@ mpi:{title:'心臟專用半導體掃描儀',eyebrow:'MPI · MYOCARDIAL PERFUSION
 meta:['Tl-201／MIBI','教學簡報 10 頁'],pdf:window.DL.mpi.pdf,pptx:window.DL.mpi.pptx},
 spect:{title:'SPECT/CT',eyebrow:'SPECT/CT · SINGLE PHOTON EMISSION COMPUTED TOMOGRAPHY',slides:true,simulation:false,
 meta:['十五項常見檢查','教學簡報 49 頁'],pdf:window.DL.spect.pdf,pptx:window.DL.spect.pptx},
-pet:{title:'PET/CT',eyebrow:'PET/CT',slides:false,simulation:false},
+pet:{title:'PET/CT',eyebrow:'PET/CT · POSITRON EMISSION TOMOGRAPHY',slides:true,simulation:false,
+meta:['FDG 與正子藥物','教學簡報 39 頁'],pdf:window.DL.pet.pdf,pptx:window.DL.pet.pptx},
 radiation:{title:'同位素治療與輻射防護',eyebrow:'ISOTOPE THERAPY · RADIATION PROTECTION',slides:false,simulation:false}
 };
 var currentUnit='mpi';
