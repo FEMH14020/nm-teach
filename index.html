@@ -623,8 +623,8 @@ spect:{total:49,dir:'assets/spect-slides',alt:'SPECT/CT 教學簡報',chapters:[
 var deck=DECKS.mpi;
 var deckPage={mpi:1,spect:1};
 function pad(n){return (n<10?'0':'')+n;}
-function slideSrc(n){return deck.dir+'/slide-'+pad(n)+'.jpg';}
-function thumbSrc(n){return deck.dir+'/thumbs/slide-'+pad(n)+'.jpg';}
+function slideSrc(n){return (window.SLIDE_DATA&&window.SLIDE_DATA[deck.dir]&&window.SLIDE_DATA[deck.dir][n-1])||(deck.dir+'/slide-'+pad(n)+'.jpg');}
+function thumbSrc(n){return slideSrc(n);}
 function chapterOf(page){
 var cur=deck.chapters[0];
 for(var i=0;i<deck.chapters.length;i++){ if(page>=deck.chapters[i].page) cur=deck.chapters[i];}
