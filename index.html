@@ -368,6 +368,13 @@ justify-content:center;color:#fff;font-weight:900;font-size:.95rem}
 .teacher-list .t-mail{color:var(--muted);font-weight:700;word-break:break-all}
 a.t-mail{text-decoration:none}
 a.t-mail:hover{color:var(--accent);text-decoration:underline}
+.teacher-list .mail-wrap{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.teacher-list .copy-mail{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:color .15s,background .15s,border-color .15s}
+.teacher-list .copy-mail:hover,.teacher-list .copy-mail:focus-visible{color:var(--accent);border-color:var(--accent);background:var(--peach)}
+.teacher-list .copy-mail .icon-check{display:none}
+.teacher-list .copy-mail.copied{color:#15803d;border-color:#15803d;background:var(--peach)}
+.teacher-list .copy-mail.copied .icon-copy{display:none}
+.teacher-list .copy-mail.copied .icon-check{display:block}
 .teacher-list .pending{color:var(--muted);font-weight:500}
 .teacher-card .warn{margin-top:18px}
 
@@ -989,6 +996,220 @@ font-size:var(--fs-sm);line-height:21px;align-items:center}
 /* 平台說明段移至動態島上方（原頁尾處刪除） */
 .home-intro{margin:0 0 var(--sp-3)}
 
+
+/* ============================================================
+   響應式全面修正（預覽版）：電腦／平板／手機三段
+   斷點：≥1025 電腦（側欄）／641–1024 平板／≤640 手機／≤380 小手機
+   原則：同一元件在同一寬度只有一種排法（教師 email 不再
+   因長短決定換行）；標題不留單字孤行；觸控目標 ≥36px；
+   任何寬度不出現橫向捲動。
+   ============================================================ */
+html,body{overflow-x:clip}
+img,svg,canvas,video{max-width:100%}
+main,.wrap>*{min-width:0}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.home-intro{text-wrap:balance}
+.eyebrow{overflow-wrap:anywhere}
+.breadcrumb{flex-wrap:wrap}
+.breadcrumb .crumb-current{min-width:0;overflow-wrap:anywhere}
+.tabs button,.mode-row button{min-width:0}
+.tab-title,.tab-sub{white-space:nowrap}
+.hero-row .pill{justify-content:center;text-align:center}
+.controls .pill{justify-content:center}
+.q-opt>span:last-child{min-width:0;overflow-wrap:anywhere}
+.topic-row>*{min-width:0}
+.fb select,.fb input[type="text"],.fb textarea{min-width:0}
+.foot-copy{text-wrap:balance}
+
+/* 動態島名牌與對話泡泡：泡泡在上層（文字不被名牌遮住），
+   名牌點擊區不受影響（泡泡 pointer-events:none） */
+.bldg-label{z-index:1}
+.npc-bubble{z-index:2}
+.village-hint{text-align:center;line-height:1.45}
+
+/* 臨床教師：格線固定欄位，五位排法完全一致。
+   電腦／平板一列（圓徽｜姓名｜email＋複製），手機兩列
+   （圓徽＋姓名／email＋複製），不再因 email 長短忽上忽下。 */
+.teacher-list li{display:grid;grid-template-columns:34px 96px minmax(0,1fr);
+grid-template-areas:"dot name mail";align-items:center;
+column-gap:var(--sp-3);row-gap:0;padding:var(--sp-2) var(--sp-2)}
+.teacher-list .dot{grid-area:dot}
+.teacher-list .t-name{grid-area:name;min-width:0;white-space:nowrap}
+.teacher-list .mail-wrap{grid-area:mail;justify-self:start;min-width:0;max-width:100%}
+.teacher-list .t-mail{overflow-wrap:anywhere}
+.teacher-list .copy-mail{width:32px;height:32px}
+
+/* 頁尾學習功能改為可點按鈕：外觀與左欄單元按鈕同規格，
+   黑字不變、hover 淡橘底；意見回饋維持橘色。列高 32px
+   與左右逐列對齊的既有規則不變。 */
+.foot-list button{display:flex;align-items:center;width:calc(100% + 8px);
+height:32px;margin:-4px 0 -4px -8px;padding:0 8px;border:none;
+background:transparent;border-radius:8px;cursor:pointer;text-align:left;
+font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:21px;color:var(--ink-2)}
+.foot-list button:hover{background:var(--accent-soft);color:var(--accent)}
+.foot-list li:last-child a{margin-left:-8px;padding:0 8px;border-radius:8px}
+.foot-list li:last-child a:hover{background:var(--accent-soft)}
+
+/* ---------- 小電腦／平板橫向 881–1024：側欄收窄 ---------- */
+@media (min-width:881px) and (max-width:1024px){
+.wrap{grid-template-columns:216px minmax(0,1fr);gap:28px;padding:28px 22px 56px}
+aside{padding-right:18px}
+aside .dept{font-size:2rem}
+aside nav a,aside nav button{font-size:.94rem;padding:10px}
+.hero h1{font-size:2.6rem}
+.teacher-list li{grid-template-columns:34px 84px minmax(0,1fr);column-gap:var(--sp-2)}
+.foot-grid{gap:var(--sp-4)}
+}
+
+/* ---------- 平板 641–880：頂欄＋漢堡，內容置中限寬，
+   內部排版用平板規格（不再是拉寬的手機版） ---------- */
+@media (min-width:641px) and (max-width:880px){
+.wrap{max-width:820px;padding:0 28px 64px}
+aside{margin:0 -28px 28px;padding:16px 28px 14px}
+aside .dept{font-size:2.5rem}
+.home-intro{font-size:1.06rem}
+.village{aspect-ratio:16/10.5}
+.bldg-label{font-size:var(--fs-caption);max-width:168px;padding:6px 12px}
+.npc-bubble{max-width:200px;font-size:var(--fs-sm)}
+.village-hint{font-size:var(--fs-caption);max-width:none}
+.sec-head h2,.teacher-card h2,.empty .big{font-size:var(--fs-xl)}
+.sim-card h3,.quiz h3,.card h3{font-size:var(--fs-lg)}
+.step-title{font-size:var(--fs-md)}
+.path-steps li{grid-template-columns:34px minmax(0,1fr) auto;
+grid-template-areas:"num title state" "num desc state";
+column-gap:var(--sp-3);row-gap:4px;padding:var(--sp-3) var(--sp-4)}
+.step-state{justify-self:auto;margin:0}
+.path-steps li:not(:last-child)::after{display:block;left:40px}
+.teacher-card{padding:24px 26px}
+.teacher-list li{grid-template-columns:36px 96px minmax(0,1fr);column-gap:var(--sp-3)}
+.teacher-list .dot{width:36px;height:36px}
+.teacher-list .copy-mail{width:36px;height:36px}
+.hero h1{font-size:2.75rem}
+.tabs{margin-top:var(--sp-5)}
+.tab-title{font-size:1.02rem}
+.viewer{padding:16px}
+.controls .chapter{width:auto;margin-right:auto}
+.toc-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.thumbs{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));max-height:190px}
+.sim-card{padding:32px 28px}
+.sim-card .pill{margin-left:auto;width:auto}
+.cards{grid-template-columns:1fr 1fr}
+.quiz{padding:26px}
+.mode-row{max-width:460px}
+.topic-row{grid-template-columns:130px 1fr 64px;gap:14px}
+.q-nav .spacer{display:block}
+.q-nav .pill{flex:none;padding:9px 30px}
+.fb{padding:var(--sp-4)}
+.fb .row2{grid-template-columns:1fr 1fr}
+.foot-grid{gap:var(--sp-5)}
+section{scroll-margin-top:110px}
+}
+
+/* ---------- 手機 ≤640 ---------- */
+@media (max-width:640px){
+.wrap{padding:0 16px 52px}
+aside{margin:0 -16px 24px;padding:14px 16px 12px}
+aside .eyebrow{font-size:.7rem;letter-spacing:.18em}
+aside .dept{font-size:clamp(2rem,9.5vw,2.375rem)}
+.brand-row .rule{margin:10px 0 2px}
+#nav-toggle{width:46px;height:46px;min-height:46px}
+aside nav a,aside nav button{min-height:50px;font-size:1rem}
+.home-intro{font-size:1rem;line-height:1.75}
+.village{aspect-ratio:1/1.04;border-radius:20px}
+.bldg-label{font-size:11px;line-height:1.3;max-width:104px;
+padding:5px 8px;overflow-wrap:anywhere}
+.npc-bubble{max-width:168px;font-size:.8125rem;padding:7px 10px}
+.village-hint{left:50%;right:auto;transform:translateX(-50%);
+width:max-content;max-width:calc(100% - 20px);bottom:10px;
+font-size:11px;padding:5px 12px;border-radius:14px}
+section{margin-top:36px;scroll-margin-top:104px}
+.sec-head{gap:6px 12px}
+.sec-head h2,.teacher-card h2{font-size:1.375rem}
+.path-steps li{padding:16px;column-gap:12px}
+.step-title{font-size:1.05rem}
+.step-desc{font-size:.9rem}
+.step-state{font-size:.78rem;padding:4px 11px}
+.teacher-card{padding:20px 16px}
+.teacher-list li{grid-template-columns:38px minmax(0,1fr);
+grid-template-areas:"dot name" "mail mail";
+column-gap:12px;row-gap:8px;padding:14px 10px}
+.teacher-list .dot{width:38px;height:38px}
+.teacher-list .t-name{font-size:1.02rem}
+.teacher-list .mail-wrap{gap:8px}
+.teacher-list .t-mail{font-size:.9rem;white-space:nowrap}
+.teacher-list .copy-mail{width:36px;height:36px;border-radius:10px}
+.breadcrumb{font-size:.86rem;gap:8px}
+.breadcrumb button{min-height:38px}
+.hero .eyebrow{font-size:.7rem;letter-spacing:.12em;line-height:1.55}
+.hero h1{font-size:clamp(1.8rem,8.4vw,2.3rem);white-space:nowrap}
+.rule{margin:14px 0 16px}
+.hero-row{gap:8px}
+.hero-row .spacer{display:none}
+.meta-pill{padding:5px 12px}
+.hero-row .pill{flex:1 1 132px;min-height:46px}
+.tabs{margin-top:24px;padding:5px;gap:5px}
+.tabs button{min-height:56px;padding:7px 2px}
+.tab-title{font-size:.98rem}
+.tab-sub{font-size:.74rem}
+.viewer{padding:12px}
+.float-btn{width:40px;height:40px;font-size:1.3rem}
+.controls{gap:8px}
+.controls .chapter{flex:1 1 100%;width:auto;margin:0}
+.controls .pill{flex:1 1 0;padding:9px 8px;min-height:46px;white-space:nowrap}
+.pagebox{gap:4px;flex:none}
+.pagebox input{width:54px;min-height:46px}
+.toc-grid{grid-template-columns:1fr;padding:12px}
+.thumbs{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));max-height:158px}
+.sim-card{padding:24px 18px;gap:16px}
+.sim-card h3{font-size:1.25rem}
+.sim-card .pill{width:100%;margin-left:0;justify-content:center;min-height:54px}
+.empty{padding:44px 20px}
+.quiz{padding:20px 16px}
+.quiz h3{font-size:1.25rem}
+.mode-row{max-width:none;margin-top:18px}
+.mode-row button{min-height:50px;font-size:.98rem;padding:8px 4px}
+.quiz .start-row{gap:10px}
+.quiz .start-row .pill{flex:1 1 100%;justify-content:center;min-height:54px}
+.quiz .last-record{flex:1 1 100%}
+.q-stem{font-size:1.06rem;line-height:1.7}
+.q-opts{gap:10px}
+.q-opt{padding:13px 14px;gap:10px;min-height:54px}
+.q-feedback{padding:16px}
+.q-feedback .chapter-link .pill{max-width:100%;white-space:normal;text-align:center;line-height:1.45}
+.q-nav{gap:10px}
+.q-nav .pill{min-height:52px}
+.score-big{font-size:2.25rem}
+.topic-row{grid-template-columns:92px minmax(0,1fr) 54px;gap:10px}
+.topic-row .t-name{font-size:.9rem;line-height:1.45}
+.wrong-item{padding:16px}
+.fb{padding:20px 16px;gap:16px}
+.fb .row2{grid-template-columns:1fr;gap:16px}
+.fb .actions .pill{min-height:54px}
+.foot-grid{gap:20px}
+.foot-bottom{flex-direction:column;align-items:flex-start;gap:6px}
+footer{margin-top:52px}
+}
+
+/* ---------- 小手機 ≤380 ---------- */
+@media (max-width:380px){
+.wrap{padding:0 14px 48px}
+aside{margin:0 -14px 22px;padding:12px 14px 10px}
+aside .dept{font-size:1.95rem}
+.bldg-label{max-width:96px}
+.npc-bubble{max-width:152px}
+.teacher-list .t-mail{font-size:.86rem}
+.hero h1{font-size:1.72rem}
+.tab-title{font-size:.92rem}
+.tab-sub{font-size:.7rem}
+.meta-pill{font-size:.82rem;padding:4px 10px}
+.hero-row .pill{flex-basis:118px;padding:9px 10px}
+.controls .pill{font-size:.92rem}
+.pagebox input{width:48px}
+.topic-row{grid-template-columns:82px minmax(0,1fr) 50px;gap:8px}
+.foot-grid{gap:16px}
+}
+
 </style>
 </head>
 <body>
@@ -1048,11 +1269,11 @@ font-size:var(--fs-sm);line-height:21px;align-items:center}
 <div class="teacher-card">
 <h2>臨床教師</h2>
 <ul class="teacher-list" id="teacher-list">
-<li data-teacher="c"><span class="dot" style="background:#7E1A34" aria-hidden="true">陳</span><span class="t-name">陳雅凰</span><a class="t-mail" href="mailto:yahuang7757@gmail.com">yahuang7757@gmail.com</a></li>
-<li data-teacher="e"><span class="dot" style="background:#3F8A44" aria-hidden="true">賴</span><span class="t-name">賴佳玟</span><a class="t-mail" href="mailto:piggy1119@gmail.com">piggy1119@gmail.com</a></li>
-<li data-teacher="a"><span class="dot" style="background:#0E9594" aria-hidden="true">黃</span><span class="t-name">黃兆駿</span><a class="t-mail" href="mailto:ego0228@gmail.com">ego0228@gmail.com</a></li>
-<li data-teacher="b"><span class="dot" style="background:#17407E" aria-hidden="true">李</span><span class="t-name">李柏葦</span><a class="t-mail" href="mailto:kk21115@gmail.com">kk21115@gmail.com</a></li>
-<li data-teacher="d"><span class="dot" style="background:#7A52C7" aria-hidden="true">張</span><span class="t-name">張哲瑋</span><a class="t-mail" href="mailto:a0911205027@gmail.com">a0911205027@gmail.com</a></li>
+<li data-teacher="c"><span class="dot" style="background:#7E1A34" aria-hidden="true">陳</span><span class="t-name">陳雅凰</span><span class="mail-wrap"><a class="t-mail" href="mailto:yahuang7757@gmail.com">yahuang7757@gmail.com</a><button type="button" class="copy-mail" data-copy="yahuang7757@gmail.com" aria-label="複製陳雅凰的 email" title="複製 email"><svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></span></li>
+<li data-teacher="e"><span class="dot" style="background:#3F8A44" aria-hidden="true">賴</span><span class="t-name">賴佳玟</span><span class="mail-wrap"><a class="t-mail" href="mailto:piggy1119@gmail.com">piggy1119@gmail.com</a><button type="button" class="copy-mail" data-copy="piggy1119@gmail.com" aria-label="複製賴佳玟的 email" title="複製 email"><svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></span></li>
+<li data-teacher="a"><span class="dot" style="background:#0E9594" aria-hidden="true">黃</span><span class="t-name">黃兆駿</span><span class="mail-wrap"><a class="t-mail" href="mailto:ego0228@gmail.com">ego0228@gmail.com</a><button type="button" class="copy-mail" data-copy="ego0228@gmail.com" aria-label="複製黃兆駿的 email" title="複製 email"><svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></span></li>
+<li data-teacher="b"><span class="dot" style="background:#17407E" aria-hidden="true">李</span><span class="t-name">李柏葦</span><span class="mail-wrap"><a class="t-mail" href="mailto:kk21115@gmail.com">kk21115@gmail.com</a><button type="button" class="copy-mail" data-copy="kk21115@gmail.com" aria-label="複製李柏葦的 email" title="複製 email"><svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></span></li>
+<li data-teacher="d"><span class="dot" style="background:#7A52C7" aria-hidden="true">張</span><span class="t-name">張哲瑋</span><span class="mail-wrap"><a class="t-mail" href="mailto:a0911205027@gmail.com">a0911205027@gmail.com</a><button type="button" class="copy-mail" data-copy="a0911205027@gmail.com" aria-label="複製張哲瑋的 email" title="複製 email"><svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></span></li>
 </ul>
 </div>
 </section>
@@ -1174,7 +1395,7 @@ font-size:var(--fs-sm);line-height:21px;align-items:center}
 
 <footer>
 <div class="foot-brand">
-<p class="foot-name">亞東紀念醫院 核子醫學科</p>
+<p class="foot-name">網站快速導覽</p>
 </div>
 <div class="foot-grid">
 <nav class="foot-nav" aria-label="頁尾單元導覽">
@@ -1187,9 +1408,9 @@ font-size:var(--fs-sm);line-height:21px;align-items:center}
 <div class="foot-features">
 <p class="foot-title">學習功能</p>
 <ul class="foot-list">
-<li>教學簡報</li>
-<li>情境模擬</li>
-<li>國考測驗</li>
+<li><button type="button" data-goto-tab="slides">教學簡報</button></li>
+<li><button type="button" data-goto-tab="simulation">情境模擬</button></li>
+<li><button type="button" data-goto-tab="exam">國考測驗</button></li>
 <li><a href="#feedback">意見回饋</a></li>
 </ul>
 </div>
@@ -1453,6 +1674,18 @@ b.addEventListener('click',function(){ openUnit(b.getAttribute('data-unit'));});
 Array.prototype.slice.call(document.querySelectorAll('[data-goto-unit]')).forEach(function(b){
 b.addEventListener('click',function(){ openUnit(b.getAttribute('data-goto-unit'));});
 });
+/* 頁尾學習功能：進目前單元的對應分頁（該單元沒有簡報／情境模擬時改進心臟單元） */
+Array.prototype.slice.call(document.querySelectorAll('[data-goto-tab]')).forEach(function(b){
+b.addEventListener('click',function(){
+var tab=b.getAttribute('data-goto-tab');
+if(tab==='simulation'&&!UNITS[currentUnit].simulation) currentUnit='mpi';
+if(tab==='slides'&&!UNITS[currentUnit].slides) currentUnit='mpi';
+currentTab=tab;
+showView('unit');
+try{ history.replaceState(null,'','#'+currentUnit);}catch(e){}
+window.scrollTo({top:0,behavior:'smooth'});
+});
+});
 document.getElementById('nav-home').addEventListener('click',function(){
 showView('home');
 try{ history.replaceState(null,'','#home');}catch(e){}
@@ -1508,6 +1741,34 @@ navigator.clipboard.writeText(report).then(done,fallback);
 });
 [fbUnitSel,feature,fbName,text].forEach(function(el){
 el.addEventListener('input',function(){ status.textContent='';});
+});
+
+/* 複製教師 email */
+document.querySelectorAll('.copy-mail').forEach(function(btn){
+btn.addEventListener('click',function(){
+var mail=btn.getAttribute('data-copy');
+function done(){
+btn.classList.add('copied');
+btn.title='已複製';
+setTimeout(function(){ btn.classList.remove('copied'); btn.title='複製 email';},1600);
+}
+function fallback(){
+var ta=document.createElement('textarea');
+ta.value=mail;
+ta.setAttribute('readonly','');
+ta.style.position='fixed';
+ta.style.opacity='0';
+document.body.appendChild(ta);
+ta.select();
+var ok=false;
+try{ ok=document.execCommand('copy');}catch(e){ ok=false;}
+document.body.removeChild(ta);
+if(ok) done();
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(mail).then(done,fallback);
+}else{ fallback();}
+});
 });
 })();
 </script>
@@ -2717,8 +2978,13 @@ var projV=new THREE.Vector3();
 function project(x,y,z,el,dy){
 projV.set(x,y,z).project(camera);
 var behind=projV.z>1;
-el.style.left=((projV.x*0.5+0.5)*viewW)+'px';
-el.style.top=((-projV.y*0.5+0.5)*viewH+(dy||0))+'px';
+var px=(projV.x*0.5+0.5)*viewW;
+var py=(-projV.y*0.5+0.5)*viewH+(dy||0);
+var hw=el.offsetWidth/2+4;
+px=Math.max(hw,Math.min(viewW-hw,px));
+py=Math.max(el.offsetHeight+4,Math.min(viewH-4,py));
+el.style.left=px+'px';
+el.style.top=py+'px';
 el.style.visibility=behind?'hidden':'visible';
 return behind;
 }
