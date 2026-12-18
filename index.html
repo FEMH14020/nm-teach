@@ -1387,34 +1387,9 @@ display:flex;align-items:center;justify-content:center;padding:0}
 .lc-avatar-btn.selected{border-color:var(--accent);box-shadow:0 0 0 3px rgba(194,65,12,.2)}
 .lc-note{margin:var(--sp-2) 0 0;color:var(--muted);font-size:var(--fs-sm);line-height:var(--lh-ui)}
 .lc-status{margin:var(--sp-2) 0 0;font-weight:var(--fw-bold);color:var(--ok);min-height:1.5em}
-.lc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-4)}
-.lc-stat{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3);min-width:0;background:#FFFDF8}
-.lc-stat h3{margin:0;font-size:var(--fs-sm);color:var(--muted);letter-spacing:var(--ls-label)}
-.lc-stat-num{margin:4px 0 0;font-family:var(--font-serif);font-size:var(--fs-2xl);font-weight:var(--fw-black);
-color:var(--accent);line-height:var(--lh-tight);font-variant-numeric:tabular-nums}
-.lc-stat-num small{font-size:var(--fs-sm);font-family:var(--font-sans);color:var(--muted);font-weight:var(--fw-bold)}
-.lc-stat-sub{margin:6px 0 0;color:var(--ink-2);font-size:var(--fs-sm);line-height:var(--lh-ui);overflow-wrap:anywhere}
-.lc-tasks-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);margin-top:var(--sp-5)}
-.lc-tasks-head h3{margin:0;font-size:var(--fs-lg)}
-.lc-tasks-head p{margin:0;color:var(--muted);font-size:var(--fs-sm)}
-.lc-tasks{list-style:none;margin:var(--sp-3) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
-.lc-task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px var(--sp-3);align-items:center;
-border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3);background:#fff}
-.lc-task.done{border-color:#B9D8C2;background:#F4FAF5}
-.lc-task.redeemed{opacity:.75}
-.lc-task-title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);font-weight:var(--fw-black);font-size:var(--fs-md)}
-.lc-chip{font-size:var(--fs-caption);font-weight:var(--fw-black);border-radius:var(--r-pill);padding:3px 10px;
-background:var(--accent-soft);color:var(--accent-dark);white-space:nowrap}
-.lc-chip.ok{background:var(--ok-bg);color:var(--ok)}
-.lc-chip.grey{background:#EDE9E3;color:var(--muted)}
-.lc-task-desc{margin:2px 0 0;color:var(--muted);font-size:var(--fs-sm);line-height:var(--lh-ui)}
-.lc-task-bar{display:flex;align-items:center;gap:var(--sp-2);margin-top:8px}
 .lc-bar{flex:1;height:10px;background:var(--accent-soft);border-radius:var(--r-pill);overflow:hidden}
 .lc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#E8843C);
 border-radius:var(--r-pill);transition:width .45s var(--ease)}
-.lc-task.done .lc-bar i{background:var(--ok)}
-.lc-task-count{flex:none;font-weight:var(--fw-black);font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.lc-task-btn{grid-row:1 / span 3;grid-column:2;align-self:center;white-space:nowrap}
 .lc-history{margin-top:var(--sp-5)}
 .lc-history h3{margin:0;font-size:var(--fs-lg)}
 .lc-history ul{list-style:none;margin:var(--sp-2) 0 0;padding:0}
@@ -1443,9 +1418,6 @@ overflow-wrap:anywhere}
 .lc-modal-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:center;margin-top:var(--sp-4)}
 .lc-modal-actions .pill{flex:1 1 150px;justify-content:center;min-height:52px}
 @media (max-width:760px){
-.lc-stats{grid-template-columns:minmax(0,1fr)}
-.lc-task{grid-template-columns:minmax(0,1fr)}
-.lc-task-btn{grid-row:auto;grid-column:1;width:100%;justify-content:center;min-height:50px;margin-top:6px}
 .lc-card{padding:var(--sp-3)}
 .lc-avatar-big{width:72px;height:72px}
 .lc-avatar-big svg{width:44px;height:44px}
@@ -1503,10 +1475,8 @@ cursor:default;font-weight:var(--fw-black)}
 font:inherit;font-weight:var(--fw-black);color:var(--muted)}
 .lc-gender button.selected{background:var(--accent);color:#fff}
 .lc-gender button:focus-visible{outline:3px solid rgba(194,65,12,.35);outline-offset:-3px}
-/* 學習中心獨立頁面：登入資料／學習成就／成就里程碑各自收折 */
-.lc-fold .lc-stats{margin-top:0}
+/* 學習中心獨立頁面：登入資料／學習任務／學習成就各自收折 */
 .lc-fold .lc-history{margin-top:var(--sp-4)}
-.lc-tasks-desc{margin:0;color:var(--muted);font-size:var(--fs-sm)}
 .lc-modal{padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 /* 註冊彈窗 */
 .lc-register-panel{text-align:left}
@@ -1537,8 +1507,6 @@ transition:background .16s var(--ease),color .16s var(--ease)}
 .lc-profile-actions{display:flex;justify-content:flex-end;margin-top:var(--sp-4)}
 .lc-profile-actions .pill{min-height:50px;padding:11px 34px;border-radius:14px}
 .lc-note{font-size:.86rem;line-height:1.65}
-.lc-stat{background:#FFFDF8;border-radius:16px;padding:18px}
-.lc-task{border-radius:16px;padding:18px;background:#FFFDF8}
 .lc-bar{height:8px}
 .lc-tool-btn{border-radius:12px}
 .lc-modal-backdrop{backdrop-filter:blur(3px)}
@@ -1552,7 +1520,6 @@ transition:background .16s var(--ease),color .16s var(--ease)}
 .lc-avatar-big svg{width:60px;height:60px}
 .lc-profile-form{width:100%}
 .lc-profile-actions .pill{flex:1;justify-content:center}
-.lc-stat,.lc-task{padding:16px}
 }
 @media (prefers-reduced-motion: reduce){
 .lc-name-row input,.lc-message-field input,.lc-gender button{transition:none}
@@ -1611,88 +1578,266 @@ align-items:center;column-gap:10px;row-gap:0}
 /* 四隻動物各自的泡泡常駐跟隨，字級略收避免遮住名牌 */
 .pet-bubble{font-size:.78rem;padding:4px 9px}
 
-/* ---------- 積分等級與學習成就 ---------- */
-.lc-points{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3) var(--sp-4);
-align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px;background:#FFFDF8}
-.lc-medal{width:84px;height:84px;border-radius:50%;display:flex;flex-direction:column;align-items:center;
-justify-content:center;gap:1px;border:2px solid var(--line);background:#F5EFE6;color:var(--ink-2);
-font-family:var(--font-serif);font-weight:var(--fw-black);text-align:center;line-height:1.15}
-.lc-medal b{font-size:1.06rem}
-.lc-medal small{font-size:.66rem;font-family:var(--font-sans);letter-spacing:.14em;color:inherit;opacity:.75}
-.lc-medal.lv-bronze{background:radial-gradient(circle at 32% 28%,#F3C39A,#C97B45 72%);border-color:#A85F2E;color:#FFF7EC}
-.lc-medal.lv-silver{background:radial-gradient(circle at 32% 28%,#FFFFFF,#C9CDD2 72%);border-color:#9AA1A9;color:#3E454D}
-.lc-medal.lv-gold{background:radial-gradient(circle at 32% 28%,#FFE9A8,#E3A008 74%);border-color:#B97E04;color:#5C3D00}
-.lc-medal.lv-platinum{background:radial-gradient(circle at 32% 28%,#FFFFFF,#B9CBD8 74%);border-color:#7E97A8;color:#2E4353}
-.lc-medal.lv-diamond{background:radial-gradient(circle at 32% 28%,#E3F4FF,#7FB6D9 74%);border-color:#4E86AC;color:#173F57}
-.lc-medal.lv-master{background:radial-gradient(circle at 32% 28%,#F6D9FF,#8E5BB5 76%);border-color:#6B3E8F;color:#FFF6FF}
-.lc-medal.lv-admin{background:radial-gradient(circle at 32% 28%,#4A3A30,#171210 76%);border-color:#C98A2D;color:#F5C86B}
-.lc-points-main{min-width:0}
-.lc-points-num{margin:0;font-family:var(--font-serif);font-size:2.1rem;font-weight:var(--fw-black);
-color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
-.lc-points-num small{font-size:.92rem;font-family:var(--font-sans);color:var(--muted);font-weight:var(--fw-bold)}
-.lc-points-next{margin:4px 0 0;color:var(--ink-2);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
-.lc-points .lc-bar{margin-top:10px;height:12px}
-.lc-points-note{grid-column:1 / -1;margin:0;color:var(--muted);font-size:.86rem;line-height:1.65}
-.lc-levels{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-.lc-levels li{font-size:.78rem;font-weight:var(--fw-bold);color:var(--muted);border:1px solid var(--line);
-border-radius:var(--r-pill);padding:3px 10px;background:#fff;font-variant-numeric:tabular-nums}
-.lc-levels li.on{color:var(--accent-dark);border-color:var(--accent);background:var(--accent-soft)}
-.lc-rules{margin-top:var(--sp-3);border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 18px}
-.lc-rules summary{cursor:pointer;font-weight:var(--fw-black);min-height:32px}
-.lc-rules ul{margin:8px 0 2px;padding-left:1.15em;color:var(--ink-2);font-size:.9rem;line-height:1.8}
-.lc-badges-head{margin:var(--sp-5) 0 0;font-size:var(--fs-lg)}
-.lc-badges + .lc-stats{margin-top:var(--sp-4)}
-.lc-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-3);
-list-style:none;padding:0}
-.lc-badge{border:1px solid var(--line);border-radius:16px;padding:14px;background:#FFFDF8;min-width:0}
-.lc-badge-top{display:flex;align-items:center;gap:10px}
-.lc-badge-disc{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-font-family:var(--font-serif);font-weight:var(--fw-black);font-size:.95rem;border:2px solid var(--line);
+/* ---------- 學習任務與學習成就（簡化版） ---------- */
+/* 等級色票：新手灰 → 銅 → 銀 → 金 → 白金 → 鑽石 → 大師 → 管理者，差距刻意拉大：
+   低等素面無光，高等換深色舞台＋強光暈，一眼分出高下 */
+.lv-bronze{--lv-a:#F6C48A;--lv-b:#B4652F;--lv-edge:#8A4A1F;--lv-ink:#FFF3E2;--lv-glow:rgba(180,101,47,.55);--lv-deep:#6E3A17}
+.lv-silver{--lv-a:#FFFFFF;--lv-b:#AEB8C2;--lv-edge:#7C8894;--lv-ink:#333D46;--lv-glow:rgba(124,136,148,.6);--lv-deep:#4E5A64}
+.lv-gold{--lv-a:#FFECB0;--lv-b:#D99406;--lv-edge:#A66E02;--lv-ink:#543A00;--lv-glow:rgba(217,148,6,.75);--lv-deep:#7A5200}
+.lv-platinum{--lv-a:#FFFFFF;--lv-b:#8FB8D4;--lv-edge:#5E87A3;--lv-ink:#1E3D52;--lv-glow:rgba(94,135,163,.8);--lv-deep:#2E4E63}
+.lv-diamond{--lv-a:#BFE6FF;--lv-b:#2E6EA6;--lv-edge:#7FC4EE;--lv-ink:#EAF7FF;--lv-glow:rgba(79,165,224,.9);--lv-deep:#123E63}
+.lv-master{--lv-a:#8E5BB5;--lv-b:#34184F;--lv-edge:#FFD76B;--lv-ink:#FFE9A8;--lv-glow:rgba(155,89,214,.95);--lv-deep:#24103A}
+.lv-admin{--lv-a:#3A2C1E;--lv-b:#0D0A08;--lv-edge:#F5C86B;--lv-ink:#F5C86B;--lv-glow:rgba(245,200,107,.95);--lv-deep:#0D0A08}
+
+/* 積分說明：四列講完，不再藏在收折裡 */
+.lc-score-rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+.lc-score-rules li{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#FFFDF8;
+display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+.lc-score-rules span{font-weight:var(--fw-black)}
+.lc-score-rules b{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lc-score-rules small{flex-basis:100%;color:var(--muted);font-size:.84rem;line-height:1.5}
+.lc-score-rules li.bonus{background:var(--accent-soft);border-color:var(--accent)}
+.lc-score-rules li.bonus small{color:var(--accent-dark)}
+@media (max-width:640px){.lc-score-rules{grid-template-columns:minmax(0,1fr)}}
+
+/* 三大任務卡 */
+.lc-quests{list-style:none;margin:var(--sp-3) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.lc-quest{border:1px solid var(--line);border-radius:16px;padding:18px;background:#FFFDF8}
+.lc-quest.done{border-color:#D9A441;background:linear-gradient(180deg,#FFF9EA,#FFF3D6)}
+.lc-quest-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.lc-quest-name{font-family:var(--font-serif);font-size:var(--fs-lg);font-weight:var(--fw-black)}
+.lc-quest-goal{color:var(--muted);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+.lc-quest-bonus{margin-left:auto;font-size:.84rem;font-weight:var(--fw-black);border-radius:var(--r-pill);
+padding:4px 12px;background:var(--accent);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lc-quest.done .lc-quest-bonus{background:var(--ok)}
+.lc-quest-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.lc-quest-unit{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;font:inherit;
+border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink);min-width:0;min-height:52px}
+.lc-quest-unit:hover{border-color:var(--accent)}
+.lc-quest-unit.done{border-color:#B9D8C2;background:#F4FAF5}
+.lc-quest-unit.soon{border-style:dashed;opacity:.62}
+.lc-quest-check{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+border:2px solid var(--line);color:transparent;font-size:.85rem;font-weight:var(--fw-black);background:#fff}
+.lc-quest-unit.done .lc-quest-check{background:var(--ok);border-color:var(--ok);color:#fff}
+.lc-quest-unit-main{min-width:0}
+.lc-quest-unit-name{display:block;font-weight:var(--fw-black);font-size:.94rem;line-height:1.35;overflow-wrap:anywhere}
+.lc-quest-unit-status{display:block;color:var(--muted);font-size:.82rem;margin-top:1px;font-variant-numeric:tabular-nums}
+.lc-quest-unit.done .lc-quest-unit-status{color:var(--ok);font-weight:var(--fw-bold)}
+.lc-quest-bar{display:flex;align-items:center;gap:var(--sp-2);margin-top:12px}
+.lc-quest-count{flex:none;font-weight:var(--fw-black);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.lc-quest-note{margin:var(--sp-3) 0 0;color:var(--muted);font-size:.88rem;line-height:1.65}
+@media (max-width:640px){
+.lc-quest{padding:16px}
+.lc-quest-units{grid-template-columns:minmax(0,1fr)}
+.lc-quest-bonus{margin-left:0}
+}
+
+/* 累積積分主視覺：左側人偶舞台（依等級變裝），右側積分＋進度＋等級獎賞兌換 */
+.lc-points{display:grid;grid-template-columns:172px minmax(0,1fr);gap:var(--sp-3) var(--sp-4);
+align-items:stretch;border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:#FFFDF8}
+/* 人偶舞台：逐級明顯放大——人偶尺寸、邊框、放射光、粒子與舞台底色一起升級。
+   新手素面小人偶；鑽石起換深色舞台，大師紫金、管理者黑金至尊 */
+.lc-doll{--lv-a:#EFE9DE;--lv-b:#E3DCD0;--lv-edge:#D8CFC0;--lv-ink:#8A7F70;--lv-glow:transparent;--lv-deep:#8A7F70;
+position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+border:1px solid var(--lv-edge);border-radius:18px;padding:14px 10px 12px;overflow:hidden;
+background:#F1ECE3;transition:box-shadow .4s var(--ease)}
+/* 放射光（金牌起出現，越高等越密越亮，鑽石起緩慢旋轉） */
+.lc-doll::before{content:"";position:absolute;inset:-45%;pointer-events:none;opacity:0;
+background:repeating-conic-gradient(from 0deg at 50% 44%,transparent 0deg 9deg,rgba(255,226,150,.5) 9deg 15deg)}
+/* 星塵粒子（白金起） */
+.lc-doll::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+background:
+radial-gradient(circle at 14% 22%,#fff 0 2px,transparent 3px),
+radial-gradient(circle at 86% 16%,#fff 0 2.5px,transparent 3.5px),
+radial-gradient(circle at 78% 58%,#fff 0 2px,transparent 3px),
+radial-gradient(circle at 10% 66%,#fff 0 2px,transparent 3px),
+radial-gradient(circle at 50% 8%,#fff 0 1.8px,transparent 2.8px),
+radial-gradient(circle at 92% 82%,#fff 0 2px,transparent 3px),
+radial-gradient(circle at 22% 88%,#fff 0 1.8px,transparent 2.8px)}
+.lc-doll svg,.lc-doll-plate{position:relative;z-index:1}
+.lc-doll[data-tier="1"]{border-width:2px;background:radial-gradient(circle at 50% 32%,#FFF6E8 0,var(--lv-a) 55%,var(--lv-b) 135%);
+box-shadow:0 6px 18px -8px var(--lv-glow)}
+.lc-doll[data-tier="2"]{border-width:2px;background:radial-gradient(circle at 50% 30%,#fff 0,var(--lv-a) 45%,var(--lv-b) 130%);
+box-shadow:0 8px 24px -8px var(--lv-glow)}
+.lc-doll[data-tier="3"]{border-width:3px;background:radial-gradient(circle at 50% 30%,#FFFBEF 0,var(--lv-a) 48%,var(--lv-b) 132%);
+box-shadow:0 10px 32px -8px var(--lv-glow),inset 0 0 26px -10px var(--lv-glow)}
+.lc-doll[data-tier="3"]::before{opacity:.4}
+.lc-doll[data-tier="4"]{border-width:3px;background:radial-gradient(circle at 50% 28%,#fff 0,var(--lv-a) 42%,var(--lv-b) 128%);
+box-shadow:0 12px 38px -8px var(--lv-glow),inset 0 0 30px -10px var(--lv-glow)}
+.lc-doll[data-tier="4"]::before{opacity:.5}
+.lc-doll[data-tier="4"]::after{opacity:.55;animation:lc-twinkle 2.6s ease-in-out infinite}
+.lc-doll[data-tier="5"]{border-width:3px;color:#EAF7FF;
+background:radial-gradient(circle at 50% 26%,#3E86C4 0,#1D4E79 52%,var(--lv-deep) 105%);
+box-shadow:0 14px 44px -8px var(--lv-glow),inset 0 0 36px -8px var(--lv-glow)}
+.lc-doll[data-tier="5"]::before{opacity:.55;animation:lc-rays 26s linear infinite}
+.lc-doll[data-tier="5"]::after{opacity:.85;animation:lc-twinkle 2.2s ease-in-out infinite}
+.lc-doll[data-tier="6"]{border-width:3px;color:#FFE9A8;
+background:radial-gradient(circle at 50% 24%,#7A45A8 0,#4A2570 52%,var(--lv-deep) 108%);
+box-shadow:0 16px 52px -8px var(--lv-glow),inset 0 0 42px -8px rgba(255,215,107,.55)}
+.lc-doll[data-tier="6"]::before{opacity:.7;animation:lc-rays 20s linear infinite}
+.lc-doll[data-tier="6"]::after{opacity:1;animation:lc-twinkle 1.9s ease-in-out infinite}
+.lc-doll[data-tier="7"]{border-width:3px;color:#F5C86B;
+background:radial-gradient(circle at 50% 24%,#4A3826 0,#241A12 52%,#0D0A08 108%);
+box-shadow:0 18px 58px -8px var(--lv-glow),inset 0 0 46px -8px rgba(245,200,107,.6)}
+.lc-doll[data-tier="7"]::before{opacity:.85;animation:lc-rays 16s linear infinite}
+.lc-doll[data-tier="7"]::after{opacity:1;animation:lc-twinkle 1.6s ease-in-out infinite}
+@keyframes lc-rays{to{transform:rotate(360deg)}}
+@keyframes lc-twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+.lc-doll.levelup{animation:lc-levelup .9s var(--ease)}
+@keyframes lc-sheen{0%,100%{background-position:0% 0%}50%{background-position:90% 90%}}
+@keyframes lc-levelup{0%{transform:scale(1)}35%{transform:scale(1.06) rotate(-1.5deg)}65%{transform:scale(1.02) rotate(1deg)}100%{transform:scale(1)}}
+/* 人偶本體逐級放大：新手 60% → 管理者滿版 */
+.lc-doll svg{width:60%;height:auto;display:block;animation:lc-bob 3.6s ease-in-out infinite}
+.lc-doll[data-tier="1"] svg{width:67%}
+.lc-doll[data-tier="2"] svg{width:73%}
+.lc-doll[data-tier="3"] svg{width:79%}
+.lc-doll[data-tier="4"] svg{width:85%}
+.lc-doll[data-tier="5"] svg{width:91%}
+.lc-doll[data-tier="6"] svg{width:97%}
+.lc-doll[data-tier="7"] svg{width:100%}
+@keyframes lc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.lc-doll-plate{margin-top:8px;text-align:center;line-height:1.2}
+.lc-doll-plate b{display:block;font-family:var(--font-serif);font-size:1rem;font-weight:var(--fw-black);color:var(--lv-ink)}
+.lc-doll[data-tier="1"] .lc-doll-plate b{font-size:1.08rem;color:#6E3A17}
+.lc-doll[data-tier="2"] .lc-doll-plate b{font-size:1.14rem;color:#39434C}
+.lc-doll[data-tier="3"] .lc-doll-plate b{font-size:1.22rem;color:#6B4700}
+.lc-doll[data-tier="4"] .lc-doll-plate b{font-size:1.3rem;color:#1E3D52}
+.lc-doll[data-tier="5"] .lc-doll-plate b{font-size:1.38rem;color:#EAF7FF;letter-spacing:.06em;text-shadow:0 2px 14px rgba(127,196,238,.9)}
+.lc-doll[data-tier="6"] .lc-doll-plate b{font-size:1.48rem;color:#FFE9A8;letter-spacing:.1em;text-shadow:0 2px 16px rgba(255,215,107,.85)}
+.lc-doll[data-tier="7"] .lc-doll-plate b{font-size:1.56rem;color:#F5C86B;letter-spacing:.14em;text-shadow:0 2px 18px rgba(245,200,107,.95)}
+.lc-doll-plate small{font-size:.62rem;font-weight:var(--fw-bold);letter-spacing:.18em;color:var(--muted)}
+.lc-doll[data-tier="5"] .lc-doll-plate small,.lc-doll[data-tier="6"] .lc-doll-plate small,
+.lc-doll[data-tier="7"] .lc-doll-plate small{color:rgba(255,255,255,.72)}
+.lc-doll-name{margin-top:3px;font-size:.82rem;font-weight:var(--fw-bold);color:var(--ink-2);
+max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-doll[data-tier="5"] .lc-doll-name,.lc-doll[data-tier="6"] .lc-doll-name,
+.lc-doll[data-tier="7"] .lc-doll-name{color:rgba(255,255,255,.88)}
+.lc-points-main{min-width:0;display:flex;flex-direction:column}
+.lc-points-num{margin:0;font-family:var(--font-serif);font-size:2.5rem;font-weight:var(--fw-black);
+color:var(--accent);line-height:1.08;font-variant-numeric:tabular-nums}
+.lc-points-num small{font-size:.95rem;font-family:var(--font-sans);color:var(--muted);font-weight:var(--fw-bold)}
+.lc-points-num.pop{animation:lc-pop .55s var(--ease)}
+@keyframes lc-pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.lc-points-next{margin:5px 0 0;color:var(--ink-2);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+.lc-points-next b{color:var(--accent);font-variant-numeric:tabular-nums}
+.lc-points .lc-bar{flex:none;margin-top:12px;height:14px}
+.lc-bar i{transition:width .9s var(--ease)}
+.lc-bar.hot{box-shadow:0 0 0 1px rgba(227,160,8,.45),0 4px 16px -4px rgba(227,160,8,.7)}
+.lc-bar.hot i{background:linear-gradient(100deg,var(--accent),#E8843C 40%,#FFC978 55%,#E8843C 70%,var(--accent));
+background-size:200% 100%;animation:lc-bar-shimmer 1.6s linear infinite}
+@keyframes lc-bar-shimmer{0%{background-position:120% 0}100%{background-position:-80% 0}}
+.lc-bar-labels{display:flex;justify-content:space-between;gap:var(--sp-2);margin-top:6px;
+color:var(--muted);font-size:.8rem;font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}
+/* 等級獎賞兌換（整合在積分卡右側）：chips 同時是等級門檻一覽 */
+.lc-redeem{margin-top:auto;padding-top:14px}
+.lc-redeem-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.lc-redeem-head b{font-size:.95rem;font-weight:var(--fw-black)}
+.lc-redeem-head span{color:var(--muted);font-size:.8rem}
+.lc-redeem-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 0;padding:0}
+.lc-redeem-chips li{display:contents}
+.lc-redeem-chip{--lv-a:#F5EFE6;--lv-b:#E3DCD0;--lv-edge:#8A7F70;--lv-ink:var(--muted);--lv-glow:transparent;
+font:inherit;font-size:.8rem;font-weight:var(--fw-bold);color:var(--lv-edge);
+border:1px solid var(--lv-edge);border-radius:var(--r-pill);padding:6px 12px;min-height:36px;
+background:#fff;font-variant-numeric:tabular-nums;opacity:.5;filter:saturate(.35);cursor:default}
+.lc-redeem-chip.reached{background:linear-gradient(135deg,var(--lv-a),var(--lv-b));
+color:var(--lv-ink);opacity:1;filter:none;border-width:2px;font-weight:900;
+box-shadow:0 6px 18px -6px var(--lv-glow)}
+.lc-redeem-chip.avail{cursor:pointer;min-height:44px;padding:8px 14px;font-size:.85rem}
+.lc-redeem-chip.avail:hover{filter:brightness(1.05)}
+.lc-redeem-chip.avail:focus-visible{outline:3px solid rgba(194,65,12,.4);outline-offset:2px}
+.lc-redeem-chip.done{background:#EDE9E3;border-color:var(--line);color:var(--muted);box-shadow:none}
+.lc-redeem-chip.cur{transform:scale(1.08);box-shadow:0 0 0 2px #FFFDF8,0 0 0 4px var(--lv-edge),0 10px 24px -6px var(--lv-glow)}
+@media (max-width:760px){
+.lc-points{grid-template-columns:122px minmax(0,1fr);padding:16px 14px;gap:12px}
+.lc-doll{padding:10px 6px 10px;border-radius:14px}
+.lc-points-num{font-size:2rem}
+.lc-redeem-chip{padding:5px 10px}
+.lc-redeem-chip.avail{padding:8px 12px}
+}
+@media (max-width:380px){
+.lc-points{grid-template-columns:104px minmax(0,1fr);gap:10px;padding:14px 12px}
+}
+
+/* 等級人偶一覽：八個等級一次排開審圖，男女切換；底部對齊，人偶逐級長高 */
+.lc-show{margin-top:var(--sp-3);border:1px solid var(--line);border-radius:16px;padding:16px;background:#FFFDF8}
+.lc-show-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.lc-show-title{margin:0;font-family:var(--font-serif);font-size:var(--fs-lg);font-weight:var(--fw-black)}
+.lc-show-toggle{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:var(--r-pill);
+overflow:hidden;background:#fff;padding:3px;gap:3px}
+.lc-show-toggle button{min-height:40px;min-width:64px;padding:6px 16px;border:none;border-radius:var(--r-pill);
+background:transparent;cursor:pointer;font:inherit;font-weight:var(--fw-bold);color:var(--ink-2)}
+.lc-show-toggle button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+.lc-show-toggle button:focus-visible{outline:3px solid rgba(194,65,12,.35);outline-offset:-3px}
+.lc-show-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;margin-top:14px}
+.lc-doll.lc-show-cell{padding:10px 4px 10px;border-radius:14px}
+.lc-doll.lc-show-cell svg{animation:none}
+.lc-doll.lc-show-cell .lc-doll-plate{margin-top:6px}
+.lc-doll.lc-show-cell .lc-doll-plate b{font-size:.95rem;letter-spacing:.02em}
+.lc-doll.lc-show-cell[data-tier="6"] .lc-doll-plate b,
+.lc-doll.lc-show-cell[data-tier="7"] .lc-doll-plate b{font-size:1.05rem}
+.lc-show-at{margin-top:2px;font-size:.72rem;font-weight:var(--fw-bold);color:var(--muted);font-variant-numeric:tabular-nums}
+.lc-doll.lc-show-cell[data-tier="5"] .lc-show-at,.lc-doll.lc-show-cell[data-tier="6"] .lc-show-at,
+.lc-doll.lc-show-cell[data-tier="7"] .lc-show-at{color:rgba(255,255,255,.72)}
+.lc-show-cur{position:absolute;top:6px;left:6px;z-index:2;font-size:.62rem;font-weight:900;line-height:1;
+padding:3px 7px;border-radius:999px;background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+.lc-doll.lc-show-cell.cur{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.lc-show-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:380px){
+.lc-show{padding:14px 10px}
+.lc-show-grid{gap:6px}
+.lc-doll.lc-show-cell{padding:8px 2px 8px;border-radius:12px}
+.lc-doll.lc-show-cell .lc-doll-plate b{font-size:.84rem}
+.lc-doll.lc-show-cell[data-tier="6"] .lc-doll-plate b,
+.lc-doll.lc-show-cell[data-tier="7"] .lc-doll-plate b{font-size:.92rem}
+.lc-show-at{font-size:.66rem}
+}
+
+/* 任務成就章 */
+.lc-seals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);
+list-style:none;margin:var(--sp-3) 0 0;padding:0}
+.lc-seal{border:1px solid var(--line);border-radius:16px;padding:14px 10px;background:#fff;text-align:center;min-width:0}
+.lc-seal-disc{width:52px;height:52px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-family:var(--font-serif);font-weight:var(--fw-black);font-size:1.05rem;border:2px solid var(--line);
 background:#EDE9E3;color:var(--muted)}
-.lc-badge-disc.t-bronze{background:radial-gradient(circle at 32% 28%,#F3C39A,#C97B45 74%);border-color:#A85F2E;color:#FFF7EC}
-.lc-badge-disc.t-silver{background:radial-gradient(circle at 32% 28%,#FFFFFF,#C9CDD2 74%);border-color:#9AA1A9;color:#3E454D}
-.lc-badge-disc.t-gold{background:radial-gradient(circle at 32% 28%,#FFE9A8,#E3A008 76%);border-color:#B97E04;color:#5C3D00}
-.lc-badge-disc.t-platinum{background:radial-gradient(circle at 32% 28%,#FFFFFF,#B9CBD8 76%);border-color:#7E97A8;color:#2E4353}
-.lc-badge-name{font-weight:var(--fw-black);line-height:1.3}
-.lc-badge-tier{color:var(--muted);font-size:.8rem;font-weight:var(--fw-bold)}
-.lc-badge-prog{margin:8px 0 0;color:var(--ink-2);font-size:.84rem;line-height:1.55}
-.lc-badge-dots{display:flex;gap:5px;margin-top:9px}
-.lc-badge-dots i{flex:1;height:6px;border-radius:var(--r-pill);background:#EDE9E3}
-.lc-badge-dots i.on-bronze{background:#C97B45}
-.lc-badge-dots i.on-silver{background:#9AA1A9}
-.lc-badge-dots i.on-gold{background:#E3A008}
-.lc-badge-dots i.on-platinum{background:#7E97A8}
+.lc-seal.done{border-color:#D9A441;background:linear-gradient(180deg,#FFF9EA,#FFF3D6)}
+.lc-seal.done .lc-seal-disc{background:radial-gradient(circle at 32% 28%,#FFE9A8,#E3A008 76%);
+border-color:#B97E04;color:#5C3D00;box-shadow:0 6px 18px -6px rgba(227,160,8,.65)}
+.lc-seal-name{margin-top:8px;font-weight:var(--fw-black);font-size:.92rem;line-height:1.35}
+.lc-seal-status{margin-top:2px;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.lc-seal.done .lc-seal-status{color:#8A5A00;font-weight:var(--fw-bold)}
+
+/* 得分提示 */
 .lc-toast{position:fixed;left:50%;transform:translate(-50%,16px);z-index:95;width:max-content;max-width:min(92vw,480px);
 bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
 background:#2B2118;color:#FFF7EC;border-radius:16px;padding:12px 18px;font-weight:var(--fw-bold);
 box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease);
 text-align:center;line-height:1.5}
-.lc-toast.show{opacity:1;transform:translate(-50%,0)}
+.lc-toast.show{opacity:1;transform:translate(-50%,0);animation:lc-pop .45s var(--ease)}
 .lc-toast b{color:#FFC978}
-@media (max-width:760px){
-.lc-points{grid-template-columns:64px minmax(0,1fr);padding:16px;gap:12px}
-.lc-medal{width:64px;height:64px}
-.lc-medal b{font-size:.92rem}
-.lc-points-num{font-size:1.7rem}
-.lc-badges{grid-template-columns:minmax(0,1fr)}
-}
-@media (prefers-reduced-motion: reduce){.lc-toast{transition:none}}
-/* 等級小標籤：Hi,暱稱 旁與島上人物名牌旁 */
-.lc-level-tag{display:inline-flex;align-items:center;flex:none;font-size:.68rem;font-weight:900;
-line-height:1;padding:3px 8px;border-radius:999px;border:1px solid var(--line);
-background:#EDE9E3;color:var(--muted);white-space:nowrap;vertical-align:middle}
+
+/* 等級小標籤：Hi,暱稱 旁與島上人物名牌旁，越高等越亮 */
+.lc-level-tag{--lv-a:#EDE9E3;--lv-b:#EDE9E3;--lv-edge:var(--line);--lv-ink:var(--muted);--lv-glow:transparent;
+display:inline-flex;align-items:center;flex:none;font-size:.68rem;font-weight:900;
+line-height:1;padding:3px 8px;border-radius:999px;border:1px solid var(--lv-edge);
+background:linear-gradient(135deg,var(--lv-a),var(--lv-b));color:var(--lv-ink);
+white-space:nowrap;vertical-align:middle;transition:background .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease)}
 .lc-level-tag[hidden]{display:none}
-.lc-level-tag.lv-bronze{background:linear-gradient(135deg,#F3C39A,#C97B45);border-color:#A85F2E;color:#FFF7EC}
-.lc-level-tag.lv-silver{background:linear-gradient(135deg,#FFFFFF,#C9CDD2);border-color:#9AA1A9;color:#3E454D}
-.lc-level-tag.lv-gold{background:linear-gradient(135deg,#FFE9A8,#E3A008);border-color:#B97E04;color:#5C3D00}
-.lc-level-tag.lv-platinum{background:linear-gradient(135deg,#FFFFFF,#B9CBD8);border-color:#7E97A8;color:#2E4353}
-.lc-level-tag.lv-diamond{background:linear-gradient(135deg,#E3F4FF,#7FB6D9);border-color:#4E86AC;color:#173F57}
-.lc-level-tag.lv-master{background:linear-gradient(135deg,#F6D9FF,#8E5BB5);border-color:#6B3E8F;color:#FFF6FF}
-.lc-level-tag.lv-admin{background:linear-gradient(135deg,#4A3A30,#171210);border-color:#C98A2D;color:#F5C86B}
+.lc-level-tag.lv-bronze,.lc-level-tag.lv-silver{border-width:1.5px;box-shadow:0 3px 10px -4px var(--lv-glow)}
+.lc-level-tag.lv-gold,.lc-level-tag.lv-platinum{border-width:1.5px;box-shadow:0 4px 14px -4px var(--lv-glow)}
+.lc-level-tag.lv-diamond{border-width:2px;box-shadow:0 5px 18px -4px var(--lv-glow)}
+.lc-level-tag.lv-master,.lc-level-tag.lv-admin{border-width:2px;letter-spacing:.08em;
+box-shadow:0 6px 22px -4px var(--lv-glow);background-size:180% 180%;animation:lc-sheen 3.2s ease-in-out infinite}
+.lc-level-tag.lv-gold::before,.lc-level-tag.lv-platinum::before,
+.lc-level-tag.lv-master::before,.lc-level-tag.lv-admin::before{content:"♛\00a0"}
+.lc-level-tag.lv-diamond::before{content:"◆\00a0"}
 .lc-head-login{display:inline-flex;align-items:center;gap:6px}
 .lc-login-label{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .student-name{display:inline-flex;align-items:center;gap:5px}
 .student-name .lc-level-tag{font-size:.62rem;padding:2px 7px}
+@media (prefers-reduced-motion: reduce){
+.lc-doll,.lc-doll svg,.lc-doll::before,.lc-doll::after,.lc-level-tag,.lc-bar i,.lc-toast{transition:none;animation:none}
+.lc-doll.levelup,.lc-points-num.pop,.lc-toast.show,.lc-bar.hot i{animation:none}
+}
 
 </style>
 </head>
@@ -1988,7 +2133,7 @@ background:#EDE9E3;color:var(--muted);white-space:nowrap;vertical-align:middle}
 <p class="eyebrow">LEARNING CENTER · 學習中心</p>
 <h1>學習中心</h1>
 <div class="rule"></div>
-<p class="home-intro">累積積分、升級與學習成就。</p>
+<p class="home-intro">完成學習任務累積積分，升級後等級標籤越來越亮。</p>
 </header>
 <section class="fold lc-fold" aria-label="登入資料">
 <h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="false" aria-controls="fold-lc-profile-body"><span class="fold-title">登入資料</span><span class="sec-sub">暱稱 · 性別</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
@@ -2022,57 +2167,34 @@ background:#EDE9E3;color:var(--muted);white-space:nowrap;vertical-align:middle}
 </div>
 </section>
 
-<section class="fold lc-fold" aria-label="學習成就">
-<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="true" aria-controls="fold-lc-history-body"><span class="fold-title">學習成就</span><span class="sec-sub">積分 · 等級 · 徽章</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
-<div class="fold-body" id="fold-lc-history-body">
+<section class="fold lc-fold" aria-label="學習任務">
+<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="true" aria-controls="fold-lc-tasks-body"><span class="fold-title">學習任務</span><span class="sec-sub">完成任務額外加分</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
+<div class="fold-body" id="fold-lc-tasks-body">
 <div class="lc-card">
-<div class="lc-points" id="lc-points"></div>
-<details class="lc-rules">
-<summary>得分規則</summary>
-<ul>
-<li>註冊 +10，每日首次有效學習 +10</li>
-<li>教學簡報讀達 80% +50／單元，讀完 100% 再 +10</li>
-<li>國考交卷 +20，每答對 1 題 +2，答對 8–9 題再 +5、全對再 +10；該單元首次交卷再 +20</li>
-<li>國考每天前 2 次完整計分，第 3 次起計 20%；重練答錯題每答對 1 題 +2，每天最多 +10</li>
-<li>情境模擬首次完成 +60／單元，重玩每天 +20</li>
-<li>成就徽章：銅 +5、銀 +10、金 +20、白金 +40</li>
-<li>積分只增不減，兌換獎賞不扣分</li>
+<ul class="lc-score-rules" aria-label="積分說明">
+<li><span>教學簡報</span><b>+50 分／單元</b><small>讀達 80% 完成</small></li>
+<li><span>情境測驗</span><b>+60 分／單元</b><small>首次完成；重玩 +10 分／天</small></li>
+<li><span>國考測驗</span><b>+20 分／次</b><small>再加答對每題 +2 分，每天前 2 次計分</small></li>
+<li class="bonus"><span>任務完成</span><b>額外加分</b><small>完成下方任一任務，額外積分直接入帳</small></li>
 </ul>
-</details>
-<h3 class="lc-badges-head">成就徽章</h3>
-<ul class="lc-badges" id="lc-badges"></ul>
-<div class="lc-stats">
-<div class="lc-stat">
-<h3>教學簡報</h3>
-<p class="lc-stat-num" id="lc-stat-slides-num">0<small>／3 單元完成</small></p>
-<p class="lc-stat-sub" id="lc-stat-slides-sub">尚未開始閱讀</p>
-</div>
-<div class="lc-stat">
-<h3>情境模擬</h3>
-<p class="lc-stat-num" id="lc-stat-sim-num">0<small> 次</small></p>
-<p class="lc-stat-sub" id="lc-stat-sim-sub">尚未開始</p>
-</div>
-<div class="lc-stat">
-<h3>國考測驗</h3>
-<p class="lc-stat-num" id="lc-stat-exam-num">0<small> 次</small></p>
-<p class="lc-stat-sub" id="lc-stat-exam-sub">尚未作答</p>
-</div>
-</div>
-<div class="lc-history">
-<h3>最近學習紀錄</h3>
-<ul id="lc-history-list"></ul>
-<p class="lc-empty" id="lc-history-empty">尚無紀錄。閱讀簡報、開啟情境模擬或完成國考測驗後，會自動記錄在這裡。</p>
-</div>
+<ul class="lc-quests" id="lc-quests"></ul>
+<p class="lc-quest-note">一個月內完成三大任務，累積積分可達白金；之後額外學習，再往鑽石、大師升級。點單元名稱可直接前往該單元。</p>
 </div>
 </div>
 </section>
 
-<section class="fold lc-fold" aria-label="成就里程碑">
-<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="true" aria-controls="fold-lc-tasks-body"><span class="fold-title">成就里程碑</span><span class="sec-sub">等級達成與獎賞兌換</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
-<div class="fold-body" id="fold-lc-tasks-body">
+<section class="fold lc-fold" aria-label="學習成就">
+<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="true" aria-controls="fold-lc-history-body"><span class="fold-title">學習成就</span><span class="sec-sub" id="lc-achieve-sub">積分 · 等級 · 成就</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
+<div class="fold-body" id="fold-lc-history-body">
 <div class="lc-card">
-<p class="lc-tasks-desc">積分達到等級門檻即可兌換，兌換不扣分。出示給臨床教師確認，獎賞由臨床教師發放。</p>
-<ul class="lc-tasks" id="lc-tasks"></ul>
+<div class="lc-points" id="lc-points"></div>
+<div class="lc-show" id="lc-showcase" aria-label="等級人偶一覽"></div>
+<ul class="lc-seals" id="lc-seals" aria-label="任務成就"></ul>
+<div class="lc-history">
+<h3>最近學習紀錄</h3>
+<ul id="lc-history-list"></ul>
+<p class="lc-empty" id="lc-history-empty">尚無紀錄。閱讀簡報、完成情境測驗或國考測驗後，積分會自動累積在這裡。</p>
+</div>
 <div class="lc-foot">
 <button type="button" class="lc-tool-btn" id="lc-code-btn">教師兌換碼設定</button>
 <button type="button" class="lc-tool-btn" id="lc-export-btn">匯出備份碼</button>
@@ -2252,8 +2374,8 @@ pet:{total:39,dir:'assets/pet-slides',alt:'PET/CT 教學簡報',chapters:[
 var deck=DECKS.mpi;
 var deckPage={mpi:1,spect:1,pet:1};
 function pad(n){return (n<10?'0':'')+n;}
-function slideSrc(n){return deck.dir+'/slide-'+pad(n)+'.jpg';}
-function thumbSrc(n){return deck.dir+'/thumbs/slide-'+pad(n)+'.jpg';}
+function slideSrc(n){var d=window.SLIDE_DATA&&window.SLIDE_DATA[deck.dir];return (d&&d[n-1])||(deck.dir+'/slide-'+pad(n)+'.jpg');}
+function thumbSrc(n){var d=window.SLIDE_DATA&&window.SLIDE_DATA[deck.dir];return (d&&d[n-1])||(deck.dir+'/thumbs/slide-'+pad(n)+'.jpg');}
 function chapterOf(page){
 var cur=deck.chapters[0];
 for(var i=0;i<deck.chapters.length;i++){ if(page>=deck.chapters[i].page) cur=deck.chapters[i];}
@@ -4449,7 +4571,7 @@ if((location.hash||'')==='#feedback'&&fbHead) setFold(fbHead,true);
 
 <script>
 (function(){
-/* 學習中心（預覽版）：個人資料、自動統計、任務與獎賞兌換，紀錄存於裝置端 */
+/* 學習中心：登入資料、學習任務（三大任務額外加分）、學習成就（累積積分與等級），紀錄存於裝置端 */
 var KEY='nm-learning-center-v1';
 var UNIT_NAMES={mpi:'心臟專用半導體掃描儀',spect:'SPECT/CT',pet:'PET/CT',radiation:'同位素治療與輻射防護'};
 var DECK_TOTALS={mpi:10,spect:49,pet:39};
@@ -4478,8 +4600,9 @@ function currentTeacher(){ return teacherOf(state.profile.teacher); }
 /* 顯示用等級：教師固定大師／管理者，一般學生依積分 */
 function displayLevel(){
 var t=currentTeacher();
-if(t) return {name:t.role,cls:t.role==='管理者'?'lv-admin':'lv-master'};
-return levelOf(state.points.total).cur;
+if(t) return {name:t.role,cls:t.role==='管理者'?'lv-admin':'lv-master',tier:t.role==='管理者'?7:6};
+var lv=levelOf(state.points.total);
+return {name:lv.cur.name,cls:lv.cur.cls,tier:lv.curIdx};
 }
 function defaultState(){
 return {profile:{nickname:'',gender:'male',avatar:'male',message:'',createdAt:null,teacher:null},
@@ -4489,7 +4612,7 @@ sim:{count:0,lastAt:null,pendingAt:null,pendingUnit:null,units:{},replayDate:nul
 exam:{total:0,byUnit:{mpi:0,spect:0,pet:0,radiation:0},dates:[],byDate:{},lastScore:null,lastTotal:null,
 lastAt:null,bestPct:null,answeredTotal:0,bestByUnit:{},unitsSeen:{}},
 points:{total:0,registeredAwarded:false,dailyFirst:null,learnDays:[],examAttemptsByDate:{},retryByDate:{}},
-badges:{},
+badges:{},questsAwarded:{},
 redeemed:{},history:[],teacherCodeHash:null,redeemLock:{fails:0,until:0}};
 }
 function normalizeState(parsed){
@@ -4527,6 +4650,7 @@ st.points.learnDays=Array.isArray(st.points.learnDays)?st.points.learnDays:[];
 st.points.examAttemptsByDate=st.points.examAttemptsByDate||{};
 st.points.retryByDate=st.points.retryByDate||{};
 st.badges=parsed.badges||{};
+st.questsAwarded=parsed.questsAwarded||{};
 /* 積分上線前已有紀錄：依既有進度一次換算，不讓先學的人吃虧 */
 if(!parsed.points){
 var base=0;
@@ -4590,77 +4714,89 @@ var LEVELS=[
 {name:'大師',at:2000,cls:'lv-master'}
 ];
 function levelOf(total){
-var cur=LEVELS[0],next=null;
+var cur=LEVELS[0],curIdx=0,next=null;
 for(var i=0;i<LEVELS.length;i++){
-if(total>=LEVELS[i].at) cur=LEVELS[i];
+if(total>=LEVELS[i].at){ cur=LEVELS[i]; curIdx=i; }
 else{ next=LEVELS[i]; break; }
 }
-return {cur:cur,next:next};
+return {cur:cur,curIdx:curIdx,next:next};
 }
 var awardBuffer=[];
 function award(n,label){ if(n>0) awardBuffer.push({n:n,label:label}); }
-function dailyFirstAward(){
+function touchLearnDay(){
 var key=dateKey(new Date());
 if(state.points.learnDays.indexOf(key)<0) state.points.learnDays.push(key);
-if(state.points.dailyFirst!==key){
-state.points.dailyFirst=key;
-award(10,'每日首次學習');
 }
-}
-var TIER_NAMES=['銅','銀','金','白金'];
-var TIER_CLS=['t-bronze','t-silver','t-gold','t-platinum'];
-var TIER_POINTS=[5,10,20,40];
-function unitsSeenCount(){
-return ['mpi','spect','pet','radiation'].filter(function(k){return !!state.exam.unitsSeen[k];}).length;
-}
-function allUnitsStage(){
-var seen=unitsSeenCount();
-var eachTwice=['mpi','spect','pet','radiation'].every(function(k){return (state.exam.byUnit[k]||0)>=2;});
-var eachEight=['mpi','spect','pet','radiation'].every(function(k){return (state.exam.bestByUnit[k]||0)>=8;});
-if(eachEight) return 4;
-if(eachTwice) return 3;
-if(seen>=4) return 2;
-if(seen>=2) return 1;
-return 0;
-}
-function badgeDefs(){
-return [
-{id:'exam-count',name:'國考挑戰',unit:'次',tiers:[1,5,10,20],value:state.exam.total,
-desc:function(v){return '國考交卷累計 '+v+' 次';}},
-{id:'answered',name:'答題累積',unit:'題',tiers:[20,50,100,200],value:state.exam.answeredTotal,
-desc:function(v){return '國考答題累計 '+v+' 題';}},
-{id:'slides',name:'簡報探索',unit:'單元',tiers:[1,2,3,4],value:completedDecks(),
-desc:function(v){return '簡報完成 '+v+'／4 單元'+(v<4?'（同位素簡報建置中）':'');}},
-{id:'sim',name:'情境模擬',unit:'次',tiers:[1,2,3,10],value:state.sim.count,
-desc:function(v){return '情境模擬完成 '+v+' 次（其他單元建置中）';}},
-{id:'all-units',name:'全單元挑戰',unit:'階段',tiers:[1,2,3,4],value:allUnitsStage(),
-desc:function(v){
-var labels=['2 單元國考各 1 次','四單元國考各 1 次','四單元國考各 2 次','四單元各至少一次答對 8 題'];
-return v>=4?'四單元各至少一次答對 8 題，已達成':'下一階：'+labels[v]+'（已完成 '+unitsSeenCount()+'／4 單元）';
+/* 三大學習任務：完成整組額外加分（簡報 4×1、情境 4×1、國考 4×3） */
+var QUEST_UNITS=['mpi','spect','pet','radiation'];
+var QUESTS=[
+{id:'slides',name:'教學簡報',seal:'簡',goalText:'4 種簡報各完成 1 次',bonus:100,per:1,unitWord:'單元',
+available:function(k){return !!DECK_TOTALS[k];},
+value:function(k){return state.slides[k].completedAt?1:0;},
+status:function(k){
+if(!DECK_TOTALS[k]) return '建置中';
+if(state.slides[k].completedAt) return '已完成';
+var p=state.slides[k].pages.length;
+return p?('已讀 '+p+'／'+DECK_TOTALS[k]+' 頁'):'未開始';
 }},
-{id:'learn-days',name:'持續學習',unit:'天',tiers:[3,7,14,28],value:state.points.learnDays.length,
-desc:function(v){return '累計學習 '+v+' 天';}}
+{id:'sim',name:'情境測驗',seal:'情',goalText:'4 種情境各完成 1 次',bonus:100,per:1,unitWord:'單元',
+available:function(k){return k==='mpi';},
+value:function(k){return Math.min(1,state.sim.units[k]||0);},
+status:function(k){
+if(k!=='mpi') return '建置中';
+var c=state.sim.units[k]||0;
+return c?('已完成 '+c+' 次'):'未開始';
+}},
+{id:'exam',name:'國考測驗',seal:'考',goalText:'4 種國考各完成 3 次',bonus:150,per:3,unitWord:'次',
+available:function(){return true;},
+value:function(k){return Math.min(3,state.exam.byUnit[k]||0);},
+status:function(k){return (state.exam.byUnit[k]||0)+'／3 次';}}
 ];
+function questProgress(q){
+var cur=0;
+QUEST_UNITS.forEach(function(k){ cur+=q.value(k); });
+var goal=QUEST_UNITS.length*q.per;
+return {cur:cur,goal:goal,done:cur>=goal};
 }
-function badgeTier(def){
-var t=-1;
-def.tiers.forEach(function(goal,i){ if(def.value>=goal) t=i; });
-return t;
-}
-function checkAchievements(){
+function checkQuestBonuses(){
 var unlocked=[];
-badgeDefs().forEach(function(def){
-var t=badgeTier(def);
-for(var i=0;i<=t;i++){
-var key=def.id+'-'+i;
-if(!state.badges[key]){
-state.badges[key]=new Date().toISOString();
-award(TIER_POINTS[i],'徽章「'+def.name+'・'+TIER_NAMES[i]+'」');
-unlocked.push(def.name+'・'+TIER_NAMES[i]);
-}
+QUESTS.forEach(function(q){
+if(questProgress(q).done&&!state.questsAwarded[q.id]){
+state.questsAwarded[q.id]=new Date().toISOString();
+award(q.bonus,'任務完成「'+q.name+'」額外');
+unlocked.push(q.name);
 }
 });
 return unlocked;
+}
+/* 教師顯示全滿（僅供顯示，絕不寫入 state）：管理者 9999 分；
+   大師教師為任務與成就全完成對應的滿分（註冊 10＋簡報 4×50＋情境 4×60
+   ＋國考 12×40＋三大任務額外加分），且不低於大師門檻。
+   換回一般學生後，所有顯示自動恢復裝置端原本紀錄。 */
+function displayPoints(){
+var t=currentTeacher();
+if(!t) return state.points.total;
+if(t.role==='管理者') return 9999;
+var taskFull=10+QUEST_UNITS.length*50+QUEST_UNITS.length*60
++QUEST_UNITS.length*3*(20+10*2);
+QUESTS.forEach(function(q){ taskFull+=q.bonus; });
+return Math.max(taskFull,LEVELS[LEVELS.length-1].at);
+}
+function displayQuestProgress(q){
+if(currentTeacher()){
+var goal=QUEST_UNITS.length*q.per;
+return {cur:goal,goal:goal,done:true};
+}
+return questProgress(q);
+}
+function displayQuestUnitDone(q,k){
+return !!currentTeacher()||q.value(k)>=q.per;
+}
+function displayQuestUnitStatus(q,k){
+if(!currentTeacher()) return q.status(k);
+if(q.id==='slides') return '已完成';
+if(q.id==='sim') return '已完成 1 次';
+return q.per+'／'+q.per+' 次';
 }
 var toastEl=null,toastTimer=null;
 function showToast(html){
@@ -4676,9 +4812,9 @@ toastEl.classList.add('show');
 clearTimeout(toastTimer);
 toastTimer=setTimeout(function(){ toastEl.classList.remove('show'); },4200);
 }
-/* 結算一批得分：寫入總分、檢查徽章與升級、顯示提示 */
+/* 結算一批得分：寫入總分、檢查任務完成與升級、顯示提示 */
 function settleAwards(prefix){
-var unlocked=checkAchievements();
+var unlocked=checkQuestBonuses();
 var before=state.points.total;
 var sum=0,labels=[];
 awardBuffer.forEach(function(a){ sum+=a.n; labels.push(a.label+' +'+a.n); });
@@ -4689,8 +4825,8 @@ pushHistory((prefix||'學習')+(sum>0?(' +'+sum+' 分（'+labels.join('、')+'�
 }
 var lvBefore=levelOf(before).cur,lvAfter=levelOf(state.points.total).cur;
 if(sum>0){
-var msg='<b>+'+sum+' 分</b>　累計 '+state.points.total+' 分 · '+displayLevel().name;
-if(unlocked.length) msg+='<br>解鎖徽章：'+unlocked.join('、');
+var msg='<b>+'+sum+' 分</b>　累計 '+displayPoints()+' 分 · '+displayLevel().name;
+if(unlocked.length) msg+='<br><b>任務完成：'+unlocked.join('、')+'</b>';
 if(!currentTeacher()&&lvAfter.name!==lvBefore.name) msg+='<br><b>升級！'+lvBefore.name+' → '+lvAfter.name+'</b>';
 showToast(msg);
 }
@@ -4720,15 +4856,11 @@ regStatus:document.getElementById('lc-register-status'),
 regCancel:document.getElementById('lc-register-cancel'),
 regSubmit:document.getElementById('lc-register-submit'),
 profileStatus:document.getElementById('lc-profile-status'),
-slidesNum:document.getElementById('lc-stat-slides-num'),
-slidesSub:document.getElementById('lc-stat-slides-sub'),
-simNum:document.getElementById('lc-stat-sim-num'),
-simSub:document.getElementById('lc-stat-sim-sub'),
-examNum:document.getElementById('lc-stat-exam-num'),
-examSub:document.getElementById('lc-stat-exam-sub'),
-tasks:document.getElementById('lc-tasks'),
 points:document.getElementById('lc-points'),
-badges:document.getElementById('lc-badges'),
+showcase:document.getElementById('lc-showcase'),
+quests:document.getElementById('lc-quests'),
+seals:document.getElementById('lc-seals'),
+achieveSub:document.getElementById('lc-achieve-sub'),
 historyList:document.getElementById('lc-history-list'),
 historyEmpty:document.getElementById('lc-history-empty'),
 reset:document.getElementById('lc-reset'),
@@ -4748,7 +4880,7 @@ toolPanel:document.getElementById('lc-tool-panel'),
 simRecord:document.getElementById('sim-record'),
 simDoneBtn:document.getElementById('sim-done-btn')
 };
-if(!els.tasks) return;
+if(!els.points) return;
 
 function el(tag,cls,text){
 var e=document.createElement(tag);
@@ -4756,89 +4888,365 @@ if(cls) e.className=cls;
 if(text!=null) e.textContent=text;
 return e;
 }
-function completedDecks(){
-return ['mpi','spect','pet','radiation'].filter(function(k){return !!state.slides[k].completedAt;}).length;
-}
-function unitsWithExam(){
-return ['mpi','spect','pet','radiation'].filter(function(k){return (state.exam.byUnit[k]||0)>0;}).length;
-}
 function taskList(){
-var descs={
-'銅牌':'累積 80 分，踏出第一步。',
-'銀牌':'累積 240 分，學習漸入佳境。',
-'金牌':'累積 480 分，完成過半基本標準。',
-'白金':'累積 900 分：四簡報各 1 次、四情境各 1 次、四國考各 2 次的基本標準。',
-'鑽石':'累積 1300 分，基本標準之外持續精進。',
-'大師':'累積 2000 分，最高等級。'
-};
 return LEVELS.slice(1).map(function(lv){
-return {id:'level-'+lv.at,title:lv.name+'里程碑',desc:descs[lv.name]||'',
-cur:state.points.total,goal:lv.at,unit:'分'};
+return {id:'level-'+lv.at,title:lv.name+'里程碑',name:lv.name,cls:lv.cls,
+cur:displayPoints(),goal:lv.at,unit:'分'};
 });
+}
+/* 人偶：依性別與等級變裝，差距刻意拉大——
+   新手素衣無配件；銅頭帶→銀額飾短披肩→金小皇冠披風→白金大皇冠光環→
+   鑽石水晶冠長披風→大師皇家冠光翼權杖→管理者黑金至尊。體型、肩甲、吊墜、舞台底座同步放大 */
+var DOLL_PALETTES=[
+{main:'#A79C8D',dark:'#8A7F70',trim:'#D8D0C2',cape:null,gem:'#CFC6B8'},
+{main:'#A85F2E',dark:'#7A3E1B',trim:'#F6C48A',cape:null,gem:'#FFD9A8'},
+{main:'#7C8A96',dark:'#4E5A64',trim:'#F2F6F9',cape:'#B9C6D1',gem:'#FFFFFF'},
+{main:'#C98A12',dark:'#8A5A00',trim:'#FFE9A8',cape:'#D9A441',gem:'#FFF3C4'},
+{main:'#4E7A96',dark:'#2E4E63',trim:'#EAF6FF',cape:'#DCEEF8',gem:'#BFE6FF'},
+{main:'#2E6EA6',dark:'#173F63',trim:'#CDEBFF',cape:'#4E9BD8',gem:'#9FE3FF'},
+{main:'#6B3E9E',dark:'#3E2066',trim:'#FFD76B',cape:'#4A2570',gem:'#FFD76B'},
+{main:'#241A12',dark:'#0D0A08',trim:'#F5C86B',cape:'#171210',gem:'#F5C86B'}
+];
+function dollSvg(gender,tier){
+tier=Math.max(0,Math.min(7,tier));
+var p=DOLL_PALETTES[tier];
+var female=gender==='female';
+var bw=38+tier*1.7, x1=70-bw/2, x2=70+bw/2;
+var sparkles=[[18,52],[122,46],[14,104],[126,98],[28,24],[112,20],[20,140],[120,138],[36,70],[104,66],[30,116],[110,112]];
+var sparkN=[0,2,3,5,7,9,11,12][tier];
+var out='';
+/* 光翼（大師起，管理者更大） */
+if(tier>=6){
+var ws=tier>=7?' transform="translate(70 88) scale(1.14) translate(-70 -88)"':'';
+out+='<g'+ws+' fill="'+p.trim+'" opacity=".9">'
++'<path d="M50 88 Q14 70 8 32 Q26 44 35 39 Q24 58 37 63 Q24 74 41 80 Q34 95 52 99z"/>'
++'<path d="M90 88 Q126 70 132 32 Q114 44 105 39 Q116 58 103 63 Q116 74 99 80 Q106 95 88 99z"/></g>';
+out+='<g'+ws+' fill="'+p.cape+'" opacity=".75">'
++'<path d="M52 92 Q28 80 22 52 Q36 62 42 58 Q34 72 44 76 Q36 86 52 90z"/>'
++'<path d="M88 92 Q112 80 118 52 Q104 62 98 58 Q106 72 96 76 Q104 86 88 90z"/></g>';
+}
+/* 披風：銀牌短披肩起，逐級加寬加長，大師／管理者拖地 */
+if(p.cape){
+var ch=[0,0,30,34,38,44,50,54][tier], cb=[0,0,132,148,156,162,168,170][tier];
+out+='<path d="M'+(70-ch+9)+' 72 Q'+(70-ch)+' 112 '+(70-ch+4)+' '+cb+' L'+(70+ch-4)+' '+cb
++' Q'+(70+ch)+' 112 '+(70+ch-9)+' 72 Q70 60 '+(70-ch+9)+' 72z" fill="'+p.cape+'"'
++(tier>=5?' stroke="'+p.trim+'" stroke-width="2"':'')+'/>';
+if(tier>=4) out+='<path d="M'+(70-ch+16)+' 76 Q'+(70-ch+10)+' 116 '+(70-ch+13)+' '+(cb-4)
++' L'+(70+ch-13)+' '+(cb-4)+' Q'+(70+ch-10)+' 116 '+(70+ch-16)+' 76 Q70 66 '+(70-ch+16)+' 76z" fill="'+p.dark+'" opacity=".16"/>';
+}
+/* 舞台底座：金牌起有底座，逐級加寬；低等只有地面影 */
+if(tier>=3){
+var pw=34+tier*3;
+out+='<path d="M'+(70-pw)+' 170 L'+(70-pw+7)+' 157 H'+(70+pw-7)+' L'+(70+pw)+' 170z" fill="'+p.dark+'"/>';
+out+='<rect x="'+(70-pw+7)+'" y="157" width="'+(2*pw-14)+'" height="3.5" fill="'+p.trim+'"/>';
+if(tier>=6) out+='<circle cx="52" cy="164" r="2.6" fill="'+p.gem+'"/><circle cx="70" cy="164" r="3.2" fill="'+p.gem+'"/><circle cx="88" cy="164" r="2.6" fill="'+p.gem+'"/>';
+}else{
+out+='<ellipse cx="70" cy="164" rx="'+(24+tier*5)+'" ry="5" fill="'+p.trim+'" opacity=".55"/>';
+}
+/* 權杖（大師起）在身後先畫，杖身壓在手邊 */
+if(tier>=6){
+var sx=tier>=7?112:108, orb=tier>=7?10:8;
+out+='<path d="M'+sx+' 80 V154" stroke="'+p.trim+'" stroke-width="4.5" stroke-linecap="round"/>';
+out+='<circle cx="'+sx+'" cy="68" r="'+orb+'" fill="'+p.gem+'" stroke="'+p.trim+'" stroke-width="2.5"/>';
+out+='<path d="M'+sx+' '+(68-orb-7)+' L'+(sx+3)+' '+(68-orb+1)+' L'+sx+' '+(68-orb+5)+' L'+(sx-3)+' '+(68-orb+1)+'z" fill="'+p.trim+'"/>';
+}
+/* 長髮（女） */
+if(female) out+='<path d="M46 98 V52 a24 24 0 0 1 48 0 V98 h-13 V64 H59 V98z" fill="#4F3420"/>';
+/* 手臂與手 */
+var aw=10+tier*.5;
+out+='<path d="M'+(x1+2)+' 88 Q'+(x1-12)+' 104 '+(x1-10)+' 122" fill="none" stroke="'+p.main+'" stroke-width="'+aw+'" stroke-linecap="round"/>';
+out+='<path d="M'+(x2-2)+' 88 Q'+(x2+12)+' 104 '+(x2+10)+' 122" fill="none" stroke="'+p.main+'" stroke-width="'+aw+'" stroke-linecap="round"/>';
+out+='<circle cx="'+(x1-10)+'" cy="125" r="5.5" fill="#F0B98C"/><circle cx="'+(x2+10)+'" cy="125" r="5.5" fill="#F0B98C"/>';
+/* 腿與鞋 */
+out+='<rect x="56" y="126" width="12" height="28" rx="4" fill="'+p.dark+'"/>';
+out+='<rect x="72" y="126" width="12" height="28" rx="4" fill="'+p.dark+'"/>';
+out+='<ellipse cx="60" cy="156" rx="9.5" ry="4.5" fill="#3A2E24"/><ellipse cx="80" cy="156" rx="9.5" ry="4.5" fill="#3A2E24"/>';
+/* 軀幹 */
+out+='<path d="M'+x1+' 136 V94 Q'+x1+' 74 70 74 Q'+x2+' 74 '+x2+' 94 V136 Q70 142 '+x1+' 136z" fill="'+p.main+'"/>';
+if(tier>=2) out+='<path d="M'+(x2-9)+' 78 Q'+x2+' 82 '+x2+' 94 V136 Q'+(x2-5)+' 138 '+(x2-9)+' 138z" fill="'+p.dark+'" opacity=".22"/>';
+/* 腰帶與帶扣（逐級放大） */
+out+='<rect x="'+x1+'" y="118" width="'+bw+'" height="8" fill="'+p.dark+'"/>';
+var buck=9+tier*1.3;
+out+='<rect x="'+(70-buck/2)+'" y="117.5" width="'+buck+'" height="9" rx="2" fill="'+p.trim+'"/>';
+if(tier>=3) out+='<circle cx="70" cy="122" r="2.6" fill="'+p.gem+'"/>';
+/* 領口 */
+out+='<path d="M58 76 L70 92 L82 76 L75 73 H65z" fill="#FFFDF8"/>';
+out+='<path d="M58 76 L70 92 L82 76" fill="none" stroke="'+p.trim+'" stroke-width="'+(2+tier*.35)+'" stroke-linejoin="round"/>';
+/* 肩甲：銀牌起，逐級加大；鑽石起加水晶尖刺 */
+if(tier>=2){
+var prx=8+tier*1.15, pry=5+tier*.65;
+if(tier>=5){
+out+='<path d="M'+(x1-8)+' 84 L'+(x1-3)+' 68 L'+(x1+3)+' 82z" fill="'+p.trim+'"/>';
+out+='<path d="M'+(x2+8)+' 84 L'+(x2+3)+' 68 L'+(x2-3)+' 82z" fill="'+p.trim+'"/>';
+}
+out+='<ellipse cx="'+x1+'" cy="86" rx="'+prx+'" ry="'+pry+'" fill="'+p.trim+'" stroke="'+p.dark+'" stroke-width="1.2"/>';
+out+='<ellipse cx="'+x2+'" cy="86" rx="'+prx+'" ry="'+pry+'" fill="'+p.trim+'" stroke="'+p.dark+'" stroke-width="1.2"/>';
+if(tier>=6){
+out+='<circle cx="'+x1+'" cy="86" r="3" fill="'+p.gem+'"/><circle cx="'+x2+'" cy="86" r="3" fill="'+p.gem+'"/>';
+}
+}
+/* 吊墜牌：銅牌起，逐級放大 */
+if(tier>=1){
+var mr=5+tier;
+out+='<path d="M60 84 L70 '+(104-mr)+' L80 84" fill="none" stroke="'+p.trim+'" stroke-width="2.4"/>';
+out+='<circle cx="70" cy="104" r="'+mr+'" fill="'+p.trim+'" stroke="'+p.dark+'" stroke-width="1.8"/>';
+out+='<circle cx="70" cy="104" r="'+(mr*.45)+'" fill="'+(tier>=5?p.gem:p.main)+'"/>';
+}
+/* 頭與臉 */
+out+='<circle cx="49" cy="57" r="4" fill="#F0B98C"/><circle cx="91" cy="57" r="4" fill="#F0B98C"/>';
+out+='<circle cx="70" cy="54" r="21" fill="#F0B98C"/>';
+if(female) out+='<path d="M49 54 a21 21 0 0 1 42 0 c-5-8-12-11-21-11 s-16 3-21 11z" fill="#4F3420"/>';
+else out+='<path d="M49 52 a21 21 0 0 1 42 0 c-3-9-11-13-21-13 s-18 4-21 13z" fill="#2E2A38"/>';
+out+='<circle cx="62" cy="57" r="2.2" fill="#2B2118"/><circle cx="78" cy="57" r="2.2" fill="#2B2118"/>';
+if(female) out+='<ellipse cx="57" cy="62" rx="3.4" ry="2" fill="#E87878" opacity=".55"/><ellipse cx="83" cy="62" rx="3.4" ry="2" fill="#E87878" opacity=".55"/>';
+out+='<path d="M65 64 Q70 68 75 64" fill="none" stroke="#A44A38" stroke-width="2" stroke-linecap="round"/>';
+/* 光環：白金單環，鑽石起雙環逐級放大 */
+if(tier>=4){
+var hr=[0,0,0,0,20,25,28,32][tier];
+out+='<ellipse cx="70" cy="10" rx="'+hr+'" ry="5" fill="none" stroke="'+p.trim+'" stroke-width="'+(2.6+tier*.3)+'" opacity=".95"/>';
+if(tier>=5) out+='<ellipse cx="70" cy="10" rx="'+(hr-7)+'" ry="3.6" fill="none" stroke="'+p.gem+'" stroke-width="2" opacity=".8"/>';
+}
+/* 頭飾：銅頭帶→銀額飾→皇冠逐級加大 */
+if(tier===1){
+out+='<path d="M50 45 Q70 31 90 45" fill="none" stroke="'+p.trim+'" stroke-width="5" stroke-linecap="round"/>';
+}else if(tier===2){
+out+='<path d="M49 43 Q70 28 91 43" fill="none" stroke="'+p.trim+'" stroke-width="4" stroke-linecap="round"/>';
+out+='<circle cx="70" cy="34" r="4" fill="'+p.gem+'" stroke="'+p.dark+'" stroke-width="1"/>';
+out+='<path d="M70 40 l3.4 5 -3.4 5 -3.4 -5z" fill="'+p.gem+'" stroke="'+p.dark+'" stroke-width=".8"/>';
+}else if(tier>=3){
+var crowns={
+3:{d:'M52 37 L54 20 L62 29 L70 16 L78 29 L86 20 L88 37 Q70 41 52 37z',fill:'#F2C14E',stroke:'#8A5A00'},
+4:{d:'M50 38 L52 16 L61 27 L70 11 L79 27 L88 16 L90 38 Q70 42 50 38z',fill:'#DCEEF8',stroke:'#5E87A3'},
+5:{d:'M49 38 L50 12 L59 25 L70 6 L81 25 L90 12 L91 38 Q70 43 49 38z',fill:'#BFE6FF',stroke:'#2E6EA6'},
+6:{d:'M47 38 L49 12 L58 24 L70 5 L82 24 L91 12 L93 38 Q70 44 47 38z',fill:'#F2C14E',stroke:'#8A5A00'},
+7:{d:'M45 38 L47 9 L57 22 L70 3 L83 22 L93 9 L95 38 Q70 44 45 38z',fill:'#2B2118',stroke:'#F5C86B'}
+};
+var cr=crowns[tier];
+out+='<path d="'+cr.d+'" fill="'+cr.fill+'" stroke="'+cr.stroke+'" stroke-width="'+(tier>=6?2.2:1.6)+'" stroke-linejoin="round"/>';
+if(tier>=4){
+var gr=tier>=6?3.4:2.6;
+out+='<circle cx="59" cy="32" r="'+(gr-.6)+'" fill="'+p.gem+'"/><circle cx="81" cy="32" r="'+(gr-.6)+'" fill="'+p.gem+'"/>';
+out+='<circle cx="70" cy="30" r="'+gr+'" fill="'+p.gem+'" stroke="'+cr.stroke+'" stroke-width="1"/>';
+}
+if(tier>=6) out+='<circle cx="70" cy="12" r="3" fill="'+p.gem+'"/>';
+}
+/* 星芒粒子：數量與大小逐級增加 */
+for(var i=0;i<sparkN;i++){
+var sx=sparkles[i][0],sy=sparkles[i][1],r=3.2+tier*.55;
+out+='<path d="M'+sx+' '+(sy-r)+' L'+(sx+r*.28)+' '+(sy-r*.28)+' L'+(sx+r)+' '+sy+' L'+(sx+r*.28)+' '+(sy+r*.28)+' L'+sx+' '+(sy+r)+' L'+(sx-r*.28)+' '+(sy+r*.28)+' L'+(sx-r)+' '+sy+' L'+(sx-r*.28)+' '+(sy-r*.28)+'z" fill="'+p.trim+'" opacity=".95"/>';
+}
+return '<svg viewBox="0 0 140 176" role="img" aria-label="等級人偶" focusable="false">'+out+'</svg>';
+}
+/* 等級人偶一覽：八個等級一次排開，男女切換（預設跟隨個人性別），目前等級標記 */
+var showGender=null;
+function renderShowcase(){
+if(!els.showcase) return;
+var gender=showGender||state.profile.gender||'male';
+var disp=displayLevel();
+els.showcase.innerHTML='';
+var head=el('div','lc-show-head');
+head.appendChild(el('h3','lc-show-title','等級人偶一覽'));
+var toggle=el('div','lc-show-toggle');
+toggle.setAttribute('role','group');
+toggle.setAttribute('aria-label','人偶性別');
+[['male','男生'],['female','女生']].forEach(function(pair){
+var b=el('button',null,pair[1]);
+b.type='button';
+b.setAttribute('aria-pressed',gender===pair[0]?'true':'false');
+b.addEventListener('click',function(){ showGender=pair[0]; renderShowcase(); });
+toggle.appendChild(b);
+});
+head.appendChild(toggle);
+els.showcase.appendChild(head);
+var grid=el('div','lc-show-grid');
+var tiers=LEVELS.map(function(lv,i){ return {name:lv.name,cls:lv.cls,tier:i,at:lv.at+' 分'}; });
+tiers.push({name:'管理者',cls:'lv-admin',tier:7,at:'教師專屬'});
+tiers.forEach(function(tierInfo){
+var cell=el('div','lc-doll lc-show-cell'+(tierInfo.cls?' '+tierInfo.cls:'')+(disp.tier===tierInfo.tier?' cur':''));
+cell.setAttribute('data-tier',String(tierInfo.tier));
+cell.setAttribute('aria-label',tierInfo.name+'，'+tierInfo.at+(disp.tier===tierInfo.tier?'，目前等級':''));
+if(disp.tier===tierInfo.tier) cell.appendChild(el('span','lc-show-cur','目前'));
+cell.insertAdjacentHTML('beforeend',dollSvg(gender,tierInfo.tier));
+var plate=el('div','lc-doll-plate');
+plate.appendChild(el('b',null,tierInfo.name));
+plate.appendChild(el('div','lc-show-at',tierInfo.at));
+cell.appendChild(plate);
+grid.appendChild(cell);
+});
+els.showcase.appendChild(grid);
+}
+/* 等級獎賞兌換 chips：整合在積分卡右側，同時一覽各等級門檻 */
+function buildRedeem(total,disp){
+var wrap=el('div','lc-redeem');
+var tasks=taskList();
+var anyAvail=tasks.some(function(t){ return t.cur>=t.goal&&(!!currentTeacher()||!state.redeemed[t.id]); });
+var head=el('div','lc-redeem-head');
+head.appendChild(el('b',null,'等級獎賞'));
+head.appendChild(el('span',null,anyAvail?'有獎賞可兌換，出示給臨床教師確認':'達到門檻可兌換 · 兌換不扣分'));
+wrap.appendChild(head);
+var ul=el('ul','lc-redeem-chips');
+tasks.forEach(function(t){
+/* 教師獎賞全滿顯示為可兌換，不讀取也不改寫學生兌換紀錄 */
+var redeemed=currentTeacher()?null:state.redeemed[t.id];
+var done=t.cur>=t.goal;
+var avail=done&&!redeemed;
+var li=el('li');
+var btn=el('button','lc-redeem-chip'+(t.cls?' '+t.cls:'')+(done?' reached':'')+(avail?' avail':'')+(redeemed?' done':'')+(disp.name===t.name?' cur':''),
+t.name+' '+t.goal+(redeemed?' ✓ 已兌換':(avail?' · 可兌換':'')));
+btn.type='button';
+btn.disabled=!avail;
+btn.setAttribute('aria-label',t.title+'，'+t.goal+' 分'+(redeemed?'，已兌換':(avail?'，可兌換，點按出示給臨床教師':('，還差 '+(t.goal-t.cur)+' 分'))));
+if(avail) btn.addEventListener('click',function(){ openRedeem(t); });
+li.appendChild(btn);
+ul.appendChild(li);
+});
+wrap.appendChild(ul);
+return wrap;
+}
+var shownPoints=null,lastBarPct=0,lastLevelName=null,pointsAnim=null;
+function lcVisible(){
+var v=document.getElementById('lc-view');
+return !!v&&!v.hidden;
+}
+function animatePointsValue(elm,to){
+var from=(shownPoints==null?0:shownPoints);
+if(pointsAnim) cancelAnimationFrame(pointsAnim);
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced||from===to){ elm.textContent=to; shownPoints=to; return; }
+var start=null;
+var dur=Math.min(1400,500+Math.abs(to-from)*4);
+function step(ts){
+if(!start) start=ts;
+var p=Math.min(1,(ts-start)/dur);
+var eased=1-Math.pow(1-p,3);
+elm.textContent=Math.round(from+(to-from)*eased);
+if(p<1) pointsAnim=requestAnimationFrame(step);
+else{ shownPoints=to; pointsAnim=null; }
+}
+pointsAnim=requestAnimationFrame(step);
 }
 function renderPoints(){
 if(!els.points) return;
-var total=state.points.total;
+var total=displayPoints();
 var lv=levelOf(total);
 var teacher=currentTeacher();
 var disp=displayLevel();
+var visible=lcVisible();
 els.points.innerHTML='';
-var medal=el('div','lc-medal '+disp.cls);
-medal.appendChild(el('b',null,disp.name));
-medal.appendChild(el('small',null,'LEVEL'));
-els.points.appendChild(medal);
+var doll=el('div','lc-doll'+(disp.cls?' '+disp.cls:''));
+doll.setAttribute('data-tier',String(disp.tier));
+if(visible&&lastLevelName&&lastLevelName!==disp.name) doll.classList.add('levelup');
+doll.innerHTML=dollSvg(state.profile.gender,disp.tier);
+var plate=el('div','lc-doll-plate');
+plate.appendChild(el('b',null,disp.name));
+plate.appendChild(el('small',null,'LEVEL'));
+if(state.profile.nickname) plate.appendChild(el('div','lc-doll-name',state.profile.nickname));
+doll.appendChild(plate);
+els.points.appendChild(doll);
 var main=el('div','lc-points-main');
 var num=el('p','lc-points-num');
-num.appendChild(document.createTextNode(total));
+var valueSpan=el('span',null,String(shownPoints==null?0:shownPoints));
+num.appendChild(valueSpan);
 num.appendChild(el('small',null,' 分'));
 main.appendChild(num);
-main.appendChild(el('p','lc-points-next',teacher?
-(teacher.role==='管理者'?'管理者身分':'教師身分'):
-(lv.next?
-('距離'+lv.next.name+'（'+lv.next.at+' 分）還差 '+(lv.next.at-total)+' 分'):
-'已達最高等級')));
-var bar=el('div','lc-bar');
+var nextP=el('p','lc-points-next');
+if(teacher){
+nextP.textContent=teacher.role==='管理者'?'管理者身分':'教師身分';
+}else if(lv.next){
+nextP.appendChild(document.createTextNode('距離'+lv.next.name+'（'+lv.next.at+' 分）還差 '));
+nextP.appendChild(el('b',null,String(lv.next.at-total)));
+nextP.appendChild(document.createTextNode(' 分'));
+}else{
+nextP.textContent='已達最高等級';
+}
+main.appendChild(nextP);
+var pct=teacher?100:(lv.next?Math.min(100,(total-lv.cur.at)/(lv.next.at-lv.cur.at)*100):100);
+var bar=el('div','lc-bar'+(!teacher&&lv.next&&pct>=75?' hot':''));
 bar.setAttribute('role','progressbar');
 bar.setAttribute('aria-valuemin',String(teacher?0:lv.cur.at));
 bar.setAttribute('aria-valuemax',String(teacher?Math.max(total,1):(lv.next?lv.next.at:lv.cur.at)));
 bar.setAttribute('aria-valuenow',String(total));
 bar.setAttribute('aria-label','等級進度：'+disp.name+'，累計 '+total+' 分');
 var fill=el('i');
-fill.style.width=(teacher?100:(lv.next?Math.min(100,(total-lv.cur.at)/(lv.next.at-lv.cur.at)*100):100))+'%';
+fill.style.width=lastBarPct+'%';
 bar.appendChild(fill);
 main.appendChild(bar);
+var labels=el('div','lc-bar-labels');
+labels.appendChild(el('span',null,teacher?disp.name:(lv.cur.name+' '+lv.cur.at)));
+labels.appendChild(el('span',null,teacher?('累計 '+total+' 分'):(lv.next?(lv.next.name+' '+lv.next.at):'最高等級')));
+main.appendChild(labels);
+main.appendChild(buildRedeem(total,disp));
 els.points.appendChild(main);
-var levels=el('ul','lc-levels');
-LEVELS.forEach(function(l){
-levels.appendChild(el('li',(teacher||total>=l.at)?'on':'',l.name+' '+l.at));
+if(els.achieveSub) els.achieveSub.textContent=total+' 分 · '+disp.name;
+if(visible){
+if(shownPoints!==total) num.classList.add('pop');
+animatePointsValue(valueSpan,total);
+requestAnimationFrame(function(){ fill.style.width=pct+'%'; });
+lastBarPct=pct;
+lastLevelName=disp.name;
+}else{
+valueSpan.textContent=total;
+fill.style.width=pct+'%';
+}
+renderShowcase();
+}
+function renderQuests(){
+if(!els.quests) return;
+els.quests.innerHTML='';
+QUESTS.forEach(function(q){
+var prog=displayQuestProgress(q);
+var li=el('li','lc-quest'+(prog.done?' done':''));
+var head=el('div','lc-quest-head');
+head.appendChild(el('span','lc-quest-name',q.name));
+head.appendChild(el('span','lc-quest-goal',q.goalText));
+head.appendChild(el('span','lc-quest-bonus',
+prog.done?(currentTeacher()?('已完成 · 額外 +'+q.bonus+' 分'):('已完成 · 額外 +'+q.bonus+' 分已入帳')):('完成額外 +'+q.bonus+' 分')));
+li.appendChild(head);
+var units=el('div','lc-quest-units');
+QUEST_UNITS.forEach(function(k){
+var doneUnit=displayQuestUnitDone(q,k);
+var btn=el('button','lc-quest-unit'+(doneUnit?' done':(q.available(k)?'':' soon')));
+btn.type='button';
+btn.setAttribute('aria-label','前往'+UNIT_NAMES[k]+'單元');
+btn.appendChild(el('span','lc-quest-check','✓'));
+var main=el('span','lc-quest-unit-main');
+main.appendChild(el('span','lc-quest-unit-name',UNIT_NAMES[k]));
+main.appendChild(el('span','lc-quest-unit-status',displayQuestUnitStatus(q,k)));
+btn.appendChild(main);
+btn.addEventListener('click',function(){
+var nav=document.querySelector('#unit-nav button[data-unit="'+k+'"]');
+if(nav) nav.click();
 });
-els.points.appendChild(levels);
-els.points.appendChild(el('p','lc-points-note',
-'基本標準：四個簡報各 1 次、四個情境模擬各 1 次、四個國考各 2 次，約 900 分達白金；額外學習再往鑽石、大師升級。目前簡報 3 單元、情境模擬 1 單元上線，其餘建置中。'));
+units.appendChild(btn);
+});
+li.appendChild(units);
+var barRow=el('div','lc-quest-bar');
+var bar=el('div','lc-bar');
+bar.setAttribute('role','progressbar');
+bar.setAttribute('aria-valuemin','0');
+bar.setAttribute('aria-valuemax',String(prog.goal));
+bar.setAttribute('aria-valuenow',String(prog.cur));
+bar.setAttribute('aria-label',q.name+'任務進度');
+var fill=el('i');
+fill.style.width=(prog.goal?prog.cur/prog.goal*100:0)+'%';
+bar.appendChild(fill);
+barRow.appendChild(bar);
+barRow.appendChild(el('span','lc-quest-count',prog.cur+'／'+prog.goal+' '+q.unitWord));
+li.appendChild(barRow);
+els.quests.appendChild(li);
+});
 }
-function renderBadges(){
-if(!els.badges) return;
-els.badges.innerHTML='';
-badgeDefs().forEach(function(def){
-var t=badgeTier(def);
-var li=el('li','lc-badge');
-var top=el('div','lc-badge-top');
-top.appendChild(el('span','lc-badge-disc '+(t>=0?TIER_CLS[t]:''),t>=0?TIER_NAMES[t]:'—'));
-var head=el('div');
-head.appendChild(el('div','lc-badge-name',def.name));
-head.appendChild(el('div','lc-badge-tier',t>=0?(TIER_NAMES[t]+'徽章'):('尚未解鎖 · 銅 '+def.tiers[0]+' '+def.unit)));
-top.appendChild(head);
-li.appendChild(top);
-var prog=def.desc(def.value);
-if(t>=0&&t<3) prog+='；'+TIER_NAMES[t+1]+'需 '+def.tiers[t+1]+' '+def.unit;
-li.appendChild(el('p','lc-badge-prog',prog));
-var dots=el('div','lc-badge-dots');
-dots.setAttribute('aria-hidden','true');
-for(var i=0;i<4;i++){
-dots.appendChild(el('i',i<=t?('on-'+TIER_CLS[i].slice(2)):''));
-}
-li.appendChild(dots);
-els.badges.appendChild(li);
+function renderSeals(){
+if(!els.seals) return;
+els.seals.innerHTML='';
+QUESTS.forEach(function(q){
+var prog=displayQuestProgress(q);
+var li=el('li','lc-seal'+(prog.done?' done':''));
+li.appendChild(el('div','lc-seal-disc',prog.done?'✓':q.seal));
+li.appendChild(el('div','lc-seal-name',q.name+'成就'));
+li.appendChild(el('div','lc-seal-status',
+prog.done?'已達成':('進行中 '+prog.cur+'／'+prog.goal)));
+els.seals.appendChild(li);
 });
 }
 function renderLoginButtons(){
@@ -4879,70 +5287,6 @@ document.dispatchEvent(new CustomEvent('lc-profile',{detail:{
 nickname:state.profile.nickname||'',message:state.profile.message||'',gender:state.profile.gender||'male',
 avatar:state.profile.gender||'male',level:lvNow.name,levelCls:lvNow.cls}}));
 }
-function renderStats(){
-var done=completedDecks();
-els.slidesNum.innerHTML='';
-els.slidesNum.appendChild(document.createTextNode(done));
-els.slidesNum.appendChild(el('small',null,'／4 單元完成'));
-els.slidesSub.textContent='心臟 '+state.slides.mpi.pages.length+'／'+DECK_TOTALS.mpi+' 頁 · SPECT/CT '
-+state.slides.spect.pages.length+'／'+DECK_TOTALS.spect+' 頁 · PET/CT '
-+state.slides.pet.pages.length+'／'+DECK_TOTALS.pet+' 頁 · 同位素建置中（各達 80% 完成）';
-els.simNum.innerHTML='';
-els.simNum.appendChild(document.createTextNode(state.sim.count));
-els.simNum.appendChild(el('small',null,' 次'));
-els.simSub.textContent=state.sim.lastAt?('最近一次 '+fmtDate(state.sim.lastAt)):'尚未開始';
-els.examNum.innerHTML='';
-els.examNum.appendChild(document.createTextNode(state.exam.total));
-els.examNum.appendChild(el('small',null,' 次'));
-var today=dateKey(new Date());
-var checked=state.exam.dates.indexOf(today)>=0;
-if(state.exam.total>0){
-els.examSub.textContent='累計學習 '+state.points.learnDays.length+' 天 · 今日已計 '+(state.exam.byDate[today]||0)+'／2 次 · '+(checked?'今日已學習':'今日尚未學習')
-+' · 最近成績 '+state.exam.lastScore+'／'+state.exam.lastTotal
-+(state.exam.bestPct!=null?(' · 最佳 '+state.exam.bestPct+' 分'):'');
-}else{
-els.examSub.textContent='尚未作答 · 今日尚未學習';
-}
-}
-function renderTasks(){
-els.tasks.innerHTML='';
-taskList().forEach(function(t){
-var redeemed=state.redeemed[t.id];
-var done=t.cur>=t.goal;
-var li=el('li','lc-task'+(done?' done':'')+(redeemed?' redeemed':''));
-var main=el('div');
-var title=el('div','lc-task-title');
-title.appendChild(el('span',null,t.title));
-var chip=el('span','lc-chip'+(redeemed?' grey':(done?' ok':'')),
-redeemed?('已兌換 '+fmtDate(redeemed.at)):(done?'可兌換':'進行中'));
-title.appendChild(chip);
-main.appendChild(title);
-main.appendChild(el('p','lc-task-desc',t.desc));
-var barRow=el('div','lc-task-bar');
-var bar=el('div','lc-bar');
-bar.setAttribute('role','progressbar');
-bar.setAttribute('aria-valuemin','0');
-bar.setAttribute('aria-valuemax',String(t.goal));
-bar.setAttribute('aria-valuenow',String(Math.min(t.cur,t.goal)));
-bar.setAttribute('aria-label',t.title+'進度');
-var fill=el('i');
-fill.style.width=Math.min(100,t.cur/t.goal*100)+'%';
-bar.appendChild(fill);
-barRow.appendChild(bar);
-barRow.appendChild(el('span','lc-task-count',Math.min(t.cur,t.goal)+'／'+t.goal+' '+t.unit));
-main.appendChild(barRow);
-li.appendChild(main);
-var btn=el('button','pill lc-task-btn'+(done&&!redeemed?' solid':''),
-redeemed?'已兌換':(done?'出示兌換':'尚未完成'));
-btn.type='button';
-btn.disabled=!done||!!redeemed;
-if(done&&!redeemed){
-btn.addEventListener('click',function(){ openRedeem(t); });
-}
-li.appendChild(btn);
-els.tasks.appendChild(li);
-});
-}
 function renderHistory(){
 els.historyList.innerHTML='';
 state.history.slice(0,6).forEach(function(h){
@@ -4957,9 +5301,8 @@ function render(){
 renderSimRecord();
 renderProfile();
 renderPoints();
-renderBadges();
-renderStats();
-renderTasks();
+renderQuests();
+renderSeals();
 renderHistory();
 }
 
@@ -4987,7 +5330,7 @@ selectedRegGender=b.getAttribute('data-reg-gender');
 renderRegAvatar();
 });
 });
-/* 輸入教師教師代碼時，性別選擇與頭像先對應到該教師 */
+/* 輸入教師代碼時，性別選擇與頭像先對應到該教師 */
 els.regNickname.addEventListener('input',function(){
 var t=teacherOf(els.regNickname.value.trim());
 if(t&&selectedRegGender!==t.gender){ selectedRegGender=t.gender; renderRegAvatar(); }
@@ -4999,7 +5342,7 @@ if(t&&selectedGender!==t.gender){ selectedGender=t.gender; renderProfile(); }
 els.nickname.value=state.profile.nickname||'';
 els.message.value=state.profile.message||'';
 function applyProfile(name,gender,message){
-/* 暱稱是教師教師代碼：顯示姓名、性別對應教師；已是教師且姓名未改，編輯留言等也保留身分 */
+/* 暱稱是教師代碼：顯示姓名、性別對應教師；已是教師且姓名未改，編輯留言等也保留身分 */
 var teacher=teacherOf(name);
 if(!teacher&&currentTeacher()&&name===currentTeacher().name) teacher=currentTeacher();
 if(teacher){ name=teacher.name; gender=teacher.gender; }
@@ -5091,10 +5434,13 @@ justFull=true;
 changed=true;
 }
 if(justCompleted||justFull){
-dailyFirstAward();
-if(justCompleted) award(50,'簡報完成');
-if(justFull) award(10,'簡報讀完 100%');
+touchLearnDay();
+if(justCompleted){
+award(50,'教學簡報完成');
 settleAwards('完成教學簡報：'+UNIT_NAMES[unit]);
+}else{
+pushHistory('讀完教學簡報：'+UNIT_NAMES[unit]);
+}
 }
 if(changed){ save(); render(); }
 }
@@ -5138,13 +5484,13 @@ var firstInUnit=!state.sim.units[unit];
 state.sim.units[unit]=(state.sim.units[unit]||0)+1;
 state.sim.count++;
 state.sim.lastAt=new Date().toISOString();
-dailyFirstAward();
+touchLearnDay();
 var today=dateKey(new Date());
 if(firstInUnit){
-award(60,'情境模擬首次完成');
+award(60,'情境測驗首次完成');
 state.sim.replayDate=today;
 }else if(state.sim.replayDate!==today){
-award(20,'情境模擬重玩');
+award(10,'情境測驗重玩');
 state.sim.replayDate=today;
 }
 settleAwards('完成情境模擬：'+(UNIT_NAMES[unit]||unit)+'（第 '+state.sim.count+' 次）');
@@ -5153,22 +5499,18 @@ render();
 });
 }
 
-/* 自動統計與計分：國考測驗（交卷計分，每天前 2 次完整計分） */
+/* 自動統計與計分：國考測驗（交卷 +20、答對每題 +2，每天前 2 次計分；任務次數照算） */
 document.addEventListener('exam-finished',function(e){
 var d=e.detail;
 var now=new Date();
 var key=dateKey(now);
-var countedToday=state.exam.byDate[key]||0;
 var complete=d.total>=10;
-var counted=complete&&countedToday<2;
-var firstInUnit=complete&&!state.exam.unitsSeen[d.unit];
-if(counted){
+var scoredToday=state.points.examAttemptsByDate[key]||0;
+if(complete){
 state.exam.total++;
 if(state.exam.byUnit[d.unit]!=null) state.exam.byUnit[d.unit]++;
-state.exam.byDate[key]=countedToday+1;
+if(scoredToday<2) state.exam.byDate[key]=(state.exam.byDate[key]||0)+1;
 if(state.exam.dates.indexOf(key)<0) state.exam.dates.push(key);
-}
-if(complete){
 state.exam.unitsSeen[d.unit]=true;
 state.exam.answeredTotal+=d.total;
 if((state.exam.bestByUnit[d.unit]||0)<d.score) state.exam.bestByUnit[d.unit]=d.score;
@@ -5180,19 +5522,13 @@ var pct=d.total?Math.round(d.score/d.total*100):0;
 if(state.exam.bestPct==null||pct>state.exam.bestPct) state.exam.bestPct=pct;
 var note='';
 if(complete){
-dailyFirstAward();
-var attempts=state.points.examAttemptsByDate[key]||0;
-state.points.examAttemptsByDate[key]=attempts+1;
-var base=20+d.score*2+(d.score>=d.total?10:(d.score>=8?5:0))+(firstInUnit?20:0);
-if(attempts<2){
+touchLearnDay();
+if(scoredToday<2){
+state.points.examAttemptsByDate[key]=scoredToday+1;
 award(20,'國考交卷');
-award(d.score*2,'答對 '+d.score+' 題');
-if(d.score>=d.total) award(10,'全對獎勵');
-else if(d.score>=8) award(5,'答對 8 題以上');
-if(firstInUnit) award(20,'單元首次交卷');
+if(d.score>0) award(d.score*2,'答對 '+d.score+' 題');
 }else{
-award(Math.round(base*0.2),'國考交卷（今日第 '+(attempts+1)+' 次，計 20%）');
-note='（今日前 2 次已完整計分，本次計 20%）';
+note='（今日計分已達 2 次，本次不計分，任務次數照算）';
 }
 }else{
 note='（未完整交卷 10 題，不計分）';
@@ -5203,17 +5539,12 @@ save();
 render();
 });
 
-/* 重練答錯題：每答對 1 題 +2，每天最多 +10 */
+/* 重練答錯題：練習不計分，給完成回饋 */
 document.addEventListener('exam-retry-finished',function(e){
 var d=e.detail;
-var key=dateKey(new Date());
-dailyFirstAward();
-var earned=state.points.retryByDate[key]||0;
-var gain=Math.min(d.score*2,Math.max(0,10-earned));
-state.points.retryByDate[key]=earned+gain;
-if(gain>0) award(gain,'重練答錯題');
-settleAwards('重練答錯題：'+(UNIT_NAMES[d.unit]||d.unit)+' 答對 '+d.score+'／'+d.total
-+(gain<=0?'（今日重練積分已達上限 10 分）':''));
+touchLearnDay();
+pushHistory('重練答錯題：'+(UNIT_NAMES[d.unit]||d.unit)+' 答對 '+d.score+'／'+d.total);
+showToast('重練完成 · 答對 <b>'+d.score+'／'+d.total+' 題</b>');
 save();
 render();
 });
@@ -5227,7 +5558,7 @@ els.live.textContent='請先建立個人資料，再兌換獎賞。';
 openRegister();
 return;
 }
-if(state.redeemed[task.id]) return;
+if(!currentTeacher()&&state.redeemed[task.id]) return;
 redeemTask=task;
 var a=currentAvatar();
 els.modalAvatar.innerHTML=avatarSvg(a);
@@ -5238,6 +5569,17 @@ els.modalTask.textContent=task.title;
 els.modalProgress.textContent='累計積分 '+task.cur+' 分 · 已達 '+task.goal+' 分門檻';
 els.modalCode.value='';
 els.modalError.textContent='';
+if(currentTeacher()){
+/* 教師獎賞僅全滿顯示：不需兌換碼，也不寫入學生兌換紀錄 */
+els.modalNote.textContent='教師身分顯示全滿，獎賞狀態不寫入本機紀錄。';
+els.modalCode.hidden=true;
+els.modalConfirm.textContent='知道了';
+els.modalCancel.textContent='關閉';
+lastFocus=document.activeElement;
+els.modal.hidden=false;
+els.modalConfirm.focus();
+return;
+}
 if(state.teacherCodeHash){
 els.modalNote.textContent='請出示給臨床教師確認。教師發放獎賞並輸入 4 位數兌換碼後，標記為已兌換，不能重複領取。兌換不扣積分。';
 els.modalCode.hidden=false;
@@ -5265,6 +5607,7 @@ if(e.key==='Escape'&&!els.modal.hidden) closeRedeem();
 });
 els.modalConfirm.addEventListener('click',function(){
 if(!redeemTask) return;
+if(currentTeacher()){ closeRedeem(); return; }
 if(!state.teacherCodeHash){
 closeRedeem();
 goLearningCenter(false);
@@ -5321,8 +5664,8 @@ wrap.appendChild(lab);
 return {wrap:wrap,input:input};
 }
 function openTool(kind){
-var tasksBody=document.getElementById('fold-lc-tasks-body');
-var tasksHead=document.querySelector('[aria-controls="fold-lc-tasks-body"]');
+var tasksBody=document.getElementById('fold-lc-history-body');
+var tasksHead=document.querySelector('[aria-controls="fold-lc-history-body"]');
 if(tasksBody&&tasksHead){ tasksBody.hidden=false; tasksHead.setAttribute('aria-expanded','true'); }
 var panel=els.toolPanel;
 panel.innerHTML='';
@@ -5415,7 +5758,7 @@ ok('再按一次確認還原。');
 return;
 }
 state=normalizeState(parsed);
-silentBadgeSettle();
+silentQuestSettle();
 selectedGender=state.profile.gender||'male';selectedRegGender=selectedGender;
 els.nickname.value=state.profile.nickname||'';
 els.message.value=state.profile.message||'';
@@ -5519,6 +5862,7 @@ var ph=document.querySelector('[aria-controls="fold-lc-profile-body"]');
 if(pb&&ph){ pb.hidden=false; ph.setAttribute('aria-expanded','true'); }
 }
 closeMobileNavLc();
+renderPoints();
 try{ history.replaceState(null,'','#learning-center'); }catch(e){}
 window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -5551,18 +5895,18 @@ if((location.hash||'')==='#learning-center') openLc();
 /* 清除本機紀錄：二次確認（已設定兌換碼時需教師輸入） */
 els.reset.addEventListener('click',function(){ openTool('reset'); });
 
-/* 既有進度已達成的徽章：載入時靜默結算積分，不跳提示 */
-function silentBadgeSettle(){
-var unlocked=checkAchievements();
+/* 既有進度已完成的任務：載入時靜默結算額外加分，不跳提示 */
+function silentQuestSettle(){
+var unlocked=checkQuestBonuses();
 if(!unlocked.length){ awardBuffer=[]; return; }
 var sum=0;
 awardBuffer.forEach(function(a){ sum+=a.n; });
 awardBuffer=[];
 state.points.total+=sum;
-pushHistory('成就徽章解鎖：'+unlocked.join('、')+' +'+sum+' 分');
+pushHistory('任務完成額外加分：'+unlocked.join('、')+' +'+sum+' 分');
 save();
 }
-silentBadgeSettle();
+silentQuestSettle();
 render();
 })();
 </script>
