@@ -366,6 +366,8 @@ padding:13px 12px;border-top:1px solid var(--line);border-radius:10px;transition
 justify-content:center;color:#fff;font-weight:900;font-size:.95rem}
 .teacher-list .t-name{font-weight:900;min-width:7.5em}
 .teacher-list .t-mail{color:var(--muted);font-weight:700;word-break:break-all}
+a.t-mail{text-decoration:none}
+a.t-mail:hover{color:var(--accent);text-decoration:underline}
 .teacher-list .pending{color:var(--muted);font-weight:500}
 .teacher-card .warn{margin-top:18px}
 
@@ -1030,7 +1032,7 @@ font-size:var(--fs-sm);line-height:21px;align-items:center}
 <div class="village-title">
 <p class="vt-sub">五位臨床教師駐村中</p>
 </div>
-<div class="village-hint" id="village-hint">拖曳旋轉 · 滾輪／雙指縮放 · 點建築選取、點名牌進入單元</div>
+<div class="village-hint" id="village-hint">拖曳旋轉 · 滾輪／雙指縮放 · 點建築或名牌進入單元</div>
 </div>
 
 <section class="path" aria-label="學習路徑">
@@ -1046,11 +1048,11 @@ font-size:var(--fs-sm);line-height:21px;align-items:center}
 <div class="teacher-card">
 <h2>臨床教師</h2>
 <ul class="teacher-list" id="teacher-list">
-<li data-teacher="a"><span class="dot" style="background:#0E9594">A</span><span class="t-name">臨床教師 A</span><span class="pending">姓名待填</span><span class="t-mail pending">Email 待填</span></li>
-<li data-teacher="b"><span class="dot" style="background:#17407E">B</span><span class="t-name">臨床教師 B</span><span class="pending">姓名待填</span><span class="t-mail pending">Email 待填</span></li>
-<li data-teacher="c"><span class="dot" style="background:#7E1A34">C</span><span class="t-name">臨床教師 C</span><span class="pending">姓名待填</span><span class="t-mail pending">Email 待填</span></li>
-<li data-teacher="d"><span class="dot" style="background:#7A52C7">D</span><span class="t-name">臨床教師 D</span><span class="pending">姓名待填</span><span class="t-mail pending">Email 待填</span></li>
-<li data-teacher="e"><span class="dot" style="background:#3F8A44">E</span><span class="t-name">臨床教師 E</span><span class="pending">姓名待填</span><span class="t-mail pending">Email 待填</span></li>
+<li data-teacher="c"><span class="dot" style="background:#7E1A34" aria-hidden="true">陳</span><span class="t-name">陳雅凰</span><a class="t-mail" href="mailto:yahuang7757@gmail.com">yahuang7757@gmail.com</a></li>
+<li data-teacher="e"><span class="dot" style="background:#3F8A44" aria-hidden="true">賴</span><span class="t-name">賴佳玟</span><a class="t-mail" href="mailto:piggy1119@gmail.com">piggy1119@gmail.com</a></li>
+<li data-teacher="a"><span class="dot" style="background:#0E9594" aria-hidden="true">黃</span><span class="t-name">黃兆駿</span><a class="t-mail" href="mailto:ego0228@gmail.com">ego0228@gmail.com</a></li>
+<li data-teacher="b"><span class="dot" style="background:#17407E" aria-hidden="true">李</span><span class="t-name">李柏葦</span><a class="t-mail" href="mailto:kk21115@gmail.com">kk21115@gmail.com</a></li>
+<li data-teacher="d"><span class="dot" style="background:#7A52C7" aria-hidden="true">張</span><span class="t-name">張哲瑋</span><a class="t-mail" href="mailto:a0911205027@gmail.com">a0911205027@gmail.com</a></li>
 </ul>
 </div>
 </section>
@@ -2292,11 +2294,11 @@ islets.push({m:m,t:t,y:cfg[1],phase:i*1.7});
 /* Three men, two women, after the approved voxel character sheet:
    teal curly hair / navy / burgundy long hair / purple with glasses / green ponytail. */
 var TEACHERS=[
-{id:'a',name:'臨床教師 A',line:'歡迎來到核子醫學村莊！',x:1.6,z:3.0,scrub:0x1a9090,hair:0x4f3620,skin:'#e8a97a',style:'curly'},
-{id:'b',name:'臨床教師 B',line:'先看教學簡報，再挑戰情境模擬。',x:-1.1,z:3.5,scrub:0x24508c,hair:0x2c2833,skin:'#edb083',style:'neat'},
-{id:'c',name:'臨床教師 C',line:'國考測驗答錯的題目可以重練喔。',x:2.8,z:0.2,scrub:0x8c2a44,hair:0x4f3420,skin:'#f0b98c',style:'long',female:true},
-{id:'d',name:'臨床教師 D',line:'操作前先確認病人辨識與安全。',x:-3.1,z:2.2,scrub:0x7a55c4,hair:0x2a2733,skin:'#e5a671',style:'glasses'},
-{id:'e',name:'臨床教師 E',line:'有問題就來找臨床教師。',x:-0.2,z:0.6,scrub:0x43a047,hair:0x2e2a38,skin:'#eeb184',style:'ponytail',female:true}
+{id:'a',name:'黃兆駿',line:'歡迎來到核子醫學村莊！',x:1.6,z:3.0,scrub:0x1a9090,hair:0x4f3620,skin:'#e8a97a',style:'curly'},
+{id:'b',name:'李柏葦',line:'先看教學簡報，再挑戰情境模擬。',x:-1.1,z:3.5,scrub:0x24508c,hair:0x2c2833,skin:'#edb083',style:'neat'},
+{id:'c',name:'陳雅凰',line:'國考測驗答錯的題目可以重練喔。',x:2.8,z:0.2,scrub:0x8c2a44,hair:0x4f3420,skin:'#f0b98c',style:'long',female:true},
+{id:'d',name:'張哲瑋',line:'操作前先確認病人辨識與安全。',x:-3.1,z:2.2,scrub:0x7a55c4,hair:0x2a2733,skin:'#e5a671',style:'glasses'},
+{id:'e',name:'賴佳玟',line:'有問題就來找臨床教師。',x:-0.2,z:0.6,scrub:0x43a047,hair:0x2e2a38,skin:'#eeb184',style:'ponytail',female:true}
 ];
 var shadowGeo=new THREE.CircleGeometry(0.34,18);
 var shadowMat=new THREE.MeshBasicMaterial({color:0x3a5a2e,transparent:true,opacity:0.19,depthWrite:false});
@@ -2562,6 +2564,10 @@ talkingNpc=npc;
 var nextAutoBubble=performance.now()+5200;
 
 /* building nameplates */
+function enterUnit(unit){
+var nav=document.querySelector('#unit-nav button[data-unit="'+unit+'"]');
+if(nav) nav.click();
+}
 var labels=buildingObjs.map(function(b){
 var btn=document.createElement('button');
 btn.type='button';
@@ -2570,10 +2576,11 @@ var name=document.createElement('span');
 name.textContent=b.cfg.name;
 btn.appendChild(name);
 btn.setAttribute('aria-label','進入單元 '+b.cfg.name);
-btn.addEventListener('click',function(){
-var nav=document.querySelector('#unit-nav button[data-unit="'+b.cfg.unit+'"]');
-if(nav) nav.click();
-});
+/* labels drift with the rotating island, so a tap's pointerup can land off
+   the button and the click never fires: enter on pointerdown instead.
+   click stays for keyboard activation. */
+btn.addEventListener('pointerdown',function(e){ e.preventDefault(); enterUnit(b.cfg.unit); });
+btn.addEventListener('click',function(){ enterUnit(b.cfg.unit); });
 overlay.appendChild(btn);
 return {el:btn,unit:b.cfg.unit,x:b.cfg.x,z:b.cfg.z,y:groundY(b.cfg.x,b.cfg.z)+b.labelY};
 });
@@ -2622,7 +2629,7 @@ clampCam();
 }
 });
 function endPointer(e){
-var wasClick=pointers.size===1&&moved<7&&performance.now()-downAt<450;
+var wasClick=pointers.size===1&&Math.hypot(e.clientX-downX,e.clientY-downY)<12&&performance.now()-downAt<650;
 pointers.delete(e.pointerId);
 if(pointers.size<2) pinchDist=0;
 if(pointers.size===0) dragging=false;
@@ -2652,7 +2659,17 @@ raycaster.setFromCamera(mouse,camera);
 var figures=npcs.map(function(n){return n.group;});
 var houses=buildingObjs.map(function(b){return b.group;});
 var hits=raycaster.intersectObjects(figures.concat(houses),true);
-if(!hits.length) return;
+if(!hits.length){
+/* forgiving tap: nearest nameplate within 64px also enters its unit */
+var best=null,bestD=64;
+labels.forEach(function(l){
+var r=l.el.getBoundingClientRect();
+var d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+if(d<bestD){bestD=d;best=l;}
+});
+if(best) enterUnit(best.unit);
+return;
+}
 var obj=hits[0].object;
 while(obj&&!obj.userData.npc&&!obj.userData.unit) obj=obj.parent;
 if(!obj) return;
@@ -2664,7 +2681,7 @@ li.classList.toggle('highlight',li.getAttribute('data-teacher')===npc.t.id);
 });
 return;
 }
-if(obj.userData.unit) selectBuilding(obj.userData.unit);
+if(obj.userData.unit){ selectBuilding(obj.userData.unit); enterUnit(obj.userData.unit); }
 }
 function selectBuilding(unit){
 labels.forEach(function(l){
