@@ -1218,10 +1218,123 @@ column-gap:7px;padding:9px 8px}
 }
 
 
-/* 頁尾快速導覽：只留單元（左）與意見回饋（右，橘色標題層級可點） */
+/* 頁尾快速導覽：單元（左）；知識庫、意見回饋（右，橘色標題層級可點，上下疊排） */
+.foot-feedback{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
 .foot-feedback-link{display:inline-block;margin:-4px 0 0 -8px;padding:4px 8px;
 border-radius:8px;line-height:21px;text-decoration:none}
 .foot-feedback-link:hover{background:var(--accent-soft)}
+.foot-kb-link{background:transparent;border:none;cursor:pointer;font-family:inherit;text-align:left}
+
+/* ---------- 知識庫 Guideline Library ---------- */
+#kb-view[hidden]{display:none}
+#kb-view:not([hidden]){animation:view-in .32s var(--ease)}
+.kb-entry{display:flex;align-items:center;gap:var(--sp-3);width:100%;text-align:left;cursor:pointer;
+background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
+padding:var(--sp-3) var(--sp-4);margin-top:var(--sp-3);color:var(--ink)}
+.kb-entry:hover{border-color:var(--accent);box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.kb-entry .kb-entry-main{flex:1;min-width:0}
+.kb-entry .kb-entry-title{display:block;font-family:var(--font-serif);font-size:var(--fs-md);font-weight:var(--fw-black);line-height:var(--lh-ui)}
+.kb-entry .kb-entry-sub{display:block;margin-top:4px;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--muted);line-height:var(--lh-ui)}
+.kb-entry .entry-arrow{flex:none;font-size:var(--fs-xl);color:#C9BFA8;line-height:1}
+.kb-entry:hover .entry-arrow{color:var(--accent)}
+.kb-icon{flex:none;width:44px;height:44px;border-radius:var(--r-sm);background:var(--accent-soft);
+color:var(--accent);display:flex;align-items:center;justify-content:center}
+.kb-icon svg{width:24px;height:24px}
+.kb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-3)}
+.kb-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+box-shadow:var(--shadow-sm);padding:var(--sp-2) var(--sp-3);min-width:0}
+.kb-stat b{display:block;font-size:var(--fs-md);font-weight:var(--fw-black);line-height:var(--lh-ui);color:var(--accent)}
+.kb-stat span{font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--muted);line-height:var(--lh-ui)}
+.kb-tools{margin-top:var(--sp-5)}
+.kb-search label{display:block;font-weight:var(--fw-black);line-height:var(--lh-ui);margin-bottom:var(--sp-1)}
+.kb-search input{width:100%;min-height:52px;font:inherit;color:var(--ink);background:var(--card);
+border:1px solid var(--line);border-radius:var(--r-pill);padding:var(--sp-2) var(--sp-4);
+box-shadow:var(--shadow-sm);transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+.kb-search input:hover{border-color:var(--line-strong)}
+.kb-search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(194,65,12,.16)}
+.kb-chips{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-3)}
+.kb-chip{min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:var(--r-pill);
+background:var(--card);color:var(--ink-2);font-weight:var(--fw-bold);font-size:var(--fs-sm);cursor:pointer}
+.kb-chip:hover{border-color:var(--accent);color:var(--accent)}
+.kb-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.kb-count{margin:var(--sp-3) 0 0;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--muted)}
+.kb-list{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-2)}
+.kb-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.kb-card[hidden]{display:none}
+.kb-card-head{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:72px;text-align:left;cursor:pointer;
+background:transparent;border:none;padding:var(--sp-2) var(--sp-3);color:var(--ink)}
+.kb-card-head:hover{background:#FBF6EC}
+.kb-card-head .kb-names{flex:1;min-width:0}
+.kb-card-head .kb-zh{display:block;font-size:var(--fs-md);font-weight:var(--fw-black);line-height:var(--lh-ui)}
+.kb-card-head .kb-en{display:block;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--muted);line-height:var(--lh-ui);overflow-wrap:anywhere}
+.kb-card-head .kb-num{flex:none;background:var(--accent-soft);color:var(--accent-dark);
+font-size:var(--fs-caption);font-weight:var(--fw-black);border-radius:var(--r-pill);padding:4px 12px;white-space:nowrap}
+.kb-card-head .kb-chev{flex:none;color:var(--accent);font-size:var(--fs-md);line-height:1;transition:transform .18s var(--ease)}
+.kb-card.open .kb-chev{transform:rotate(180deg)}
+.kb-links{border-top:1px solid var(--line);padding:var(--sp-1) var(--sp-3) var(--sp-2)}
+.kb-links[hidden]{display:none}
+.kb-link{display:flex;align-items:center;gap:var(--sp-2);min-height:52px;padding:var(--sp-1) 0;
+text-decoration:none;color:var(--ink)}
+.kb-link+.kb-link{border-top:1px solid var(--line)}
+.kb-link .kb-src{flex:none;background:var(--accent-soft);color:var(--accent-dark);
+font-size:var(--fs-caption);font-weight:var(--fw-black);border-radius:var(--r-pill);padding:3px 10px;white-space:nowrap}
+.kb-link .kb-link-title{flex:1;min-width:0;font-weight:var(--fw-bold);line-height:var(--lh-ui);overflow-wrap:anywhere}
+.kb-link:hover .kb-link-title{color:var(--accent);text-decoration:underline}
+.kb-link .kb-ext{flex:none;color:var(--muted);font-size:var(--fs-sm);line-height:1}
+.kb-link .kb-pending{flex:none;background:#FFF8E8;border:1px solid #EBD9AC;color:#8A5A00;
+font-size:var(--fs-caption);font-weight:var(--fw-black);border-radius:var(--r-pill);padding:3px 10px;white-space:nowrap}
+.kb-empty{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+box-shadow:var(--shadow-sm);padding:var(--sp-5) var(--sp-4);text-align:center;margin-top:var(--sp-2)}
+.kb-empty[hidden]{display:none}
+.kb-empty p{margin:0 0 var(--sp-3);color:var(--muted);font-weight:var(--fw-medium)}
+@media (max-width:880px){
+.kb-card-head{gap:var(--sp-2);padding:var(--sp-2)}
+.kb-icon{width:40px;height:40px}
+.kb-links{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+.kb-link{flex-wrap:wrap}
+.kb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion: reduce){
+#kb-view:not([hidden]){animation:none}
+.kb-entry:hover{transform:none}
+}
+
+/* ---------- 首頁收折區塊（預覽）：學習路徑展開，
+   臨床教師／知識庫／意見回饋收折，四區同一標題列規格 ---------- */
+section.fold{margin-top:var(--sp-3)}
+section.path.fold{margin-top:var(--sp-5)}
+.fold-h{margin:0}
+.fold-head{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:68px;
+text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);
+border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:var(--sp-3) var(--sp-4);color:var(--ink)}
+.fold-head:hover{border-color:var(--accent);background:#FBF6EC}
+.fold-head:focus-visible{outline:3px solid rgba(194,65,12,.35);outline-offset:2px}
+.fold-title{flex:none;font-family:var(--font-serif);font-size:var(--fs-xl);
+font-weight:var(--fw-black);line-height:var(--lh-tight);letter-spacing:var(--ls-heading)}
+.fold-head .sec-sub{min-width:0}
+.fold-chev{flex:none;margin-left:auto;display:flex;align-items:center;justify-content:center;
+width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+transition:transform .18s var(--ease)}
+.fold-head[aria-expanded="true"] .fold-chev{transform:rotate(180deg)}
+.fold-body[hidden]{display:none}
+.fold-body .fb{margin-top:var(--sp-3)}
+.fold-body .teacher-list{margin-top:0}
+@media (max-width:880px){
+.fold-head{min-height:62px;padding:var(--sp-2) var(--sp-3)}
+.fold-title{font-size:var(--fs-lg)}
+}
+@media (max-width:640px){
+section.path.fold{margin-top:var(--sp-4)}
+.fold-title{font-size:1.375rem}
+.fold-head .sec-sub{font-size:.82rem}
+}
+@media (prefers-reduced-motion: reduce){
+.fold-chev{transition:none}
+}
+@media print{
+.fold-body{display:block!important}
+.fold-chev{display:none}
+}
 </style>
 </head>
 <body>
@@ -1244,6 +1357,7 @@ border-radius:8px;line-height:21px;text-decoration:none}
 <button type="button" data-unit="spect"><span class="unit-name">SPECT/CT</span></button>
 <button type="button" data-unit="pet"><span class="unit-name">PET/CT</span></button>
 <button type="button" data-unit="radiation"><span class="unit-name">同位素治療與輻射防護</span></button>
+<button type="button" id="nav-kb"><span class="unit-name">知識庫</span></button>
 <a href="#feedback"><span class="unit-name">意見回饋</span></a>
 </nav>
 </div>
@@ -1268,18 +1382,35 @@ border-radius:8px;line-height:21px;text-decoration:none}
 <div class="village-hint" id="village-hint">拖曳旋轉 · 滾輪／雙指縮放 · 點建築或名牌進入單元</div>
 </div>
 
-<section class="path" aria-label="學習路徑">
-<div class="sec-head"><h2>學習路徑</h2><span class="sec-sub">每個單元依序完成三個階段</span></div>
+<section class="path fold" aria-label="學習路徑">
+<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="true" aria-controls="fold-path-body"><span class="fold-title">學習路徑</span><span class="sec-sub">每個單元依序完成三個階段</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
+<div class="fold-body" id="fold-path-body">
 <ol class="path-steps">
 <li><span class="step-num" aria-hidden="true">1</span><h3 class="step-title">教學簡報</h3><p class="step-desc">建立檢查流程與判讀概念</p><span class="step-state">心臟 · SPECT/CT · PET/CT 已上線</span></li>
 <li><span class="step-num" aria-hidden="true">2</span><h3 class="step-title">情境模擬</h3><p class="step-desc">在臨床情境中做決策，選擇會影響後續發展。</p><span class="step-state">MPI 已上線</span></li>
 <li><span class="step-num" aria-hidden="true">3</span><h3 class="step-title">國考測驗</h3><p class="step-desc">依單元內容彙整113-117年國考題</p><span class="step-state">四單元皆可作答</span></li>
 </ol>
+</div>
 </section>
 
-<section aria-label="臨床教師資訊">
+<section class="fold" aria-label="知識庫">
+<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="false" aria-controls="fold-kb-body"><span class="fold-title">知識庫</span><span class="sec-sub">國際專業指引查詢</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
+<div class="fold-body" id="fold-kb-body" hidden>
+<button type="button" class="kb-entry" id="kb-entry">
+<span class="kb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<span class="kb-entry-main">
+<span class="kb-entry-title">Guideline Library</span>
+<span class="kb-entry-sub">12 項檢查 · SNMMI、EANM、ASNC、ACR 指引連結</span>
+</span>
+<span class="entry-arrow" aria-hidden="true">›</span>
+</button>
+</div>
+</section>
+
+<section class="fold" aria-label="臨床教師資訊">
+<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="false" aria-controls="fold-teacher-body"><span class="fold-title">臨床教師</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
+<div class="fold-body" id="fold-teacher-body" hidden>
 <div class="teacher-card">
-<h2>臨床教師</h2>
 <ul class="teacher-list" id="teacher-list">
 <li data-teacher="c"><span class="dot" style="background:#7E1A34" aria-hidden="true">陳</span><span class="t-name">陳雅凰</span><span class="mail-wrap"><a class="t-mail" href="mailto:yahuang7757@gmail.com">yahuang7757@gmail.com</a><button type="button" class="copy-mail" data-copy="yahuang7757@gmail.com" aria-label="複製陳雅凰的 email" title="複製 email"><svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></span></li>
 <li data-teacher="e"><span class="dot" style="background:#3F8A44" aria-hidden="true">賴</span><span class="t-name">賴佳玟</span><span class="mail-wrap"><a class="t-mail" href="mailto:piggy1119@gmail.com">piggy1119@gmail.com</a><button type="button" class="copy-mail" data-copy="piggy1119@gmail.com" aria-label="複製賴佳玟的 email" title="複製 email"><svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></span></li>
@@ -1287,6 +1418,7 @@ border-radius:8px;line-height:21px;text-decoration:none}
 <li data-teacher="b"><span class="dot" style="background:#17407E" aria-hidden="true">李</span><span class="t-name">李柏葦</span><span class="mail-wrap"><a class="t-mail" href="mailto:kk21115@gmail.com">kk21115@gmail.com</a><button type="button" class="copy-mail" data-copy="kk21115@gmail.com" aria-label="複製李柏葦的 email" title="複製 email"><svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></span></li>
 <li data-teacher="d"><span class="dot" style="background:#7A52C7" aria-hidden="true">張</span><span class="t-name">張哲瑋</span><span class="mail-wrap"><a class="t-mail" href="mailto:a0911205027@gmail.com">a0911205027@gmail.com</a><button type="button" class="copy-mail" data-copy="a0911205027@gmail.com" aria-label="複製張哲瑋的 email" title="複製 email"><svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></span></li>
 </ul>
+</div>
 </div>
 </section>
 </div>
@@ -1366,8 +1498,47 @@ border-radius:8px;line-height:21px;text-decoration:none}
 </section>
 </div>
 
-<section id="feedback" aria-label="意見回饋">
-<div class="sec-head"><h2>意見回饋</h2></div>
+<div id="kb-view" hidden>
+<nav class="breadcrumb" aria-label="麵包屑">
+<button type="button" id="kb-crumb-home">首頁</button>
+<span aria-hidden="true">/</span>
+<span class="crumb-current" aria-current="page">知識庫</span>
+</nav>
+<header class="hero">
+<p class="eyebrow">KNOWLEDGE CENTER · 專業知識中心</p>
+<h1>Guideline Library</h1>
+<div class="rule"></div>
+<p class="home-intro">國際核醫專業指引資料庫：整合國際專業學會指引與臨床檢查標準，供實習學生查詢與延伸學習。</p>
+<div class="kb-stats">
+<div class="kb-stat"><b>12</b><span>檢查項目</span></div>
+<div class="kb-stat"><b>16</b><span>指引連結</span></div>
+<div class="kb-stat"><b>SNMMI · EANM</b><span>主要指引來源</span></div>
+<div class="kb-stat"><b>EN / 中文</b><span>資源語言</span></div>
+</div>
+</header>
+
+<div class="kb-tools">
+<div class="kb-search">
+<label for="kb-q">搜尋專業指引</label>
+<input type="search" id="kb-q" placeholder="輸入檢查名稱、核種或英文關鍵字，例如：Bone Scan、MPI、Ga-67…" autocomplete="off" />
+</div>
+<div class="kb-chips" id="kb-chips" role="group" aria-label="分類篩選"></div>
+<p class="kb-count" id="kb-count" role="status" aria-live="polite"></p>
+</div>
+
+<section aria-label="臨床檢查指引分類" style="margin-top:var(--sp-4)">
+<div class="sec-head"><h2>Clinical Examination Categories</h2><span class="sec-sub">臨床檢查指引分類</span></div>
+<div class="kb-list" id="kb-list"></div>
+<div class="kb-empty" id="kb-empty" hidden>
+<p>找不到符合的指引，換個關鍵字試試。</p>
+<button type="button" class="pill" id="kb-clear">清除搜尋與篩選</button>
+</div>
+</section>
+</div>
+
+<section id="feedback" class="fold" aria-label="意見回饋">
+<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="false" aria-controls="fold-feedback-body"><span class="fold-title">意見回饋</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
+<div class="fold-body" id="fold-feedback-body" hidden>
 <div class="fb">
 <div class="row2">
 <div class="field">
@@ -1377,6 +1548,7 @@ border-radius:8px;line-height:21px;text-decoration:none}
 <option value="SPECT/CT">SPECT/CT</option>
 <option value="PET/CT">PET/CT</option>
 <option value="同位素治療與輻射防護">同位素治療與輻射防護</option>
+<option value="知識庫">知識庫</option>
 <option value="入口網站">入口網站</option>
 </select>
 </div>
@@ -1386,6 +1558,7 @@ border-radius:8px;line-height:21px;text-decoration:none}
 <option value="教學簡報">教學簡報</option>
 <option value="情境模擬">情境模擬</option>
 <option value="國考測驗">國考測驗</option>
+<option value="Guideline 知識庫">Guideline 知識庫</option>
 <option value="其他">其他</option>
 </select>
 </div>
@@ -1403,6 +1576,7 @@ border-radius:8px;line-height:21px;text-decoration:none}
 </div>
 <p class="status" id="fb-status" role="status" aria-live="polite"></p>
 </div>
+</div>
 </section>
 
 <footer>
@@ -1418,6 +1592,7 @@ border-radius:8px;line-height:21px;text-decoration:none}
 <button type="button" data-goto-unit="radiation"><span>同位素治療<wbr>與輻射防護</span></button>
 </nav>
 <div class="foot-feedback">
+<button type="button" id="foot-kb" class="foot-title foot-feedback-link foot-kb-link">知識庫</button>
 <a class="foot-title foot-feedback-link" href="#feedback">意見回饋</a>
 </div>
 </div>
@@ -2934,6 +3109,10 @@ showBubble(npc,4200);
 document.querySelectorAll('#teacher-list li').forEach(function(li){
 li.classList.toggle('highlight',li.getAttribute('data-teacher')===npc.t.id);
 });
+var tBody=document.getElementById('fold-teacher-body');
+var tHead=document.querySelector('[aria-controls="fold-teacher-body"]');
+if(tBody) tBody.hidden=false;
+if(tHead) tHead.setAttribute('aria-expanded','true');
 return;
 }
 if(obj.userData.unit){ selectBuilding(obj.userData.unit); enterUnit(obj.userData.unit); }
@@ -3306,6 +3485,176 @@ mo.observe(village3d,{attributes:true,attributeFilter:['class']});
 setTimeout(doneVillage,4000);
 }
 
+})();
+</script>
+<script>
+(function(){
+var ICONS={
+'骨骼':'<circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5 14.5 14.5"/><circle cx="17" cy="7" r="0.5"/><circle cx="7" cy="17" r="0.5"/>',
+'心臟':'<path d="M12 20.5S4 15.5 4 9.8C4 6.9 6.2 5 8.6 5c1.4 0 2.7.7 3.4 1.8C12.7 5.7 14 5 15.4 5 17.8 5 20 6.9 20 9.8c0 5.7-8 10.7-8 10.7z"/>',
+'腫瘤':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+'神經':'<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4 6.2 16.8M12 7.4l5.8 9.4M7.4 19h9.2"/>',
+'其他檢查':'<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/>'
+};
+var DATA=[
+{zh:'骨骼掃描',en:'Bone Scintigraphy',cat:'骨骼',kw:'bone scan MDP Tc-99m 骨頭 全身骨',links:[
+{src:'EANM',title:'EANM practice guideline for bone scintigraphy',url:'https://link.springer.com/article/10.1007/s00259-016-3415-4'}]},
+{zh:'乳癌前哨淋巴結',en:'Sentinel Lymph Node Imaging',cat:'腫瘤',kw:'sentinel lymphoscintigraphy breast 前哨 淋巴 乳癌',links:[
+{src:'SNMMI',title:'Lymphoscintigraphy and sentinel node imaging guideline',url:'https://snmmi.org/common/Uploaded%20files/Web/Clinical%20Practice/Procedure%20Standards/2013/Final%20Breast%20Sentinel%20Node%20Guideline.pdf'}]},
+{zh:'心肌灌注',en:'Myocardial Perfusion Imaging (MPI)',cat:'心臟',kw:'MPI MIBI Tl-201 sestamibi tetrofosmin 心臟灌注 壓力',links:[
+{src:'EANM',title:'EANM procedural guidelines for myocardial perfusion scintigraphy using cardiac-centered gamma cameras',url:'https://link.springer.com/article/10.1186/s41824-019-0058-2'}]},
+{zh:'MUGA 心臟功能',en:'Multigated Acquisition Scan (MUGA)',cat:'心臟',kw:'MUGA LVEF gated blood pool RBC 心室功能',links:[
+{src:'SNMMI · JNMT',title:'Multigated acquisition (MUGA) scan procedure',url:'https://tech.snmjournals.org/content/jnmt/48/2/126.full.pdf'}]},
+{zh:'ATTR-PYP 心臟類澱粉',en:'Cardiac Amyloidosis Imaging (PYP)',cat:'心臟',kw:'ATTR PYP amyloid amyloidosis 類澱粉 transthyretin',links:[
+{src:'ASNC',title:'ASNC Amyloid Practice Points: PYP imaging',url:'https://www.asnc.org/wp-content/uploads/2024/05/19110-2021-ASNC-Amyloid-Practice-Points-PYP-MAY19-2022-1.pdf'}]},
+{zh:'甲狀腺與副甲狀腺',en:'Thyroid & Parathyroid Imaging',cat:'其他檢查',kw:'thyroid parathyroid sestamibi 甲狀腺 副甲狀腺 內分泌 endocrine',links:[
+{src:'EANM',title:'EANM guidelines overview: endocrine system',url:'https://eanm.org/publications/guidelines/overview/endocrine-system/'},
+{src:'EANM',title:'EANM guideline for thyroid scintigraphy',url:'https://doi.org/10.1007/s00259-019-04472-8'},
+{src:'EANM',title:'EANM guideline for parathyroid imaging',url:'https://doi.org/10.1007/s00259-021-05334-y'}]},
+{zh:'腎臟掃描',en:'Renal Scintigraphy',cat:'其他檢查',kw:'renal kidney MAG3 DTPA DMSA 腎功能 renogram',links:[
+{src:'SNMMI / EANM',title:'SNMMI/EANM guideline for renal scintigraphy in adults',url:'https://link.springer.com/article/10.1007/s00259-018-4027-3'}]},
+{zh:'肺灌注／通氣',en:'Lung Ventilation / Perfusion (V/Q)',cat:'其他檢查',kw:'lung V/Q ventilation perfusion MAA 肺栓塞 pulmonary embolism',links:[
+{src:'SNMMI / EANM',title:'SNMMI/EANM/ACNM/ANZSNM guideline for ventilation-perfusion pulmonary scintigraphy',url:'https://snmmi.org/Web/Web/Clinical-Practice/Procedure-Standards/Standards/SNMMI+EANM+ACNM+ANZSNM+Guideline+for+Ventilation-Perfusion+Pulmonary+Scintigraphy.aspx'}]},
+{zh:'腦部 SPECT／多巴胺轉運體',en:'Brain SPECT & Dopaminergic Imaging (DAT)',cat:'神經',kw:'brain SPECT DAT dopamine ioflupane Parkinson 帕金森 多巴胺',links:[
+{src:'EANM / SNMMI',title:'EANM/SNMMI guideline for dopaminergic imaging in Parkinsonian syndromes',url:'https://link.springer.com/article/10.1007/s00259-020-04817-8'},
+{src:'SNMMI',title:'Dopamine transporter imaging with 123I-ioflupane SPECT',url:'https://snmmi.org/Web/Web/Clinical-Practice/Procedure-Standards/Standards/Dopamine-Transporter-Imaging-with-123I-Ioflupane-SPECT-1.0.aspx'}]},
+{zh:'MIBG 全身腫瘤掃描',en:'I-123 MIBG Tumor Imaging',cat:'腫瘤',kw:'MIBG I-123 I-131 neuroendocrine 神經內分泌 嗜鉻細胞瘤 神經母細胞瘤',links:[
+{src:'SNMMI',title:'MIBG imaging and radionuclide therapy fact sheet',url:'https://snmmi.org/Patients/Patients/Fact-Sheets/MIBG-Imaging-and-Radionuclide-Therapy.aspx',pending:true}]},
+{zh:'感染與發炎',en:'Infection & Inflammation Imaging',cat:'其他檢查',kw:'gallium Ga-67 infection inflammation 感染 發炎 膿瘍',links:[
+{src:'SNMMI',title:'Gallium scintigraphy in inflammation',url:'https://snmmi.org/Web/Clinical-Practice/Procedure-Standards/Standards/Gallium-Scintigraphy-in-Inflammation-3-0'}]},
+{zh:'消化道掃描',en:'Gastrointestinal Scintigraphy',cat:'其他檢查',kw:'gastrointestinal GI bleeding RBC Meckel 消化道 出血 腸胃',links:[
+{src:'SNMMI / EANM',title:'SNMMI/EANM guideline for gastrointestinal bleeding scintigraphy 2.0',url:'https://snmmi.org/common/Uploaded%20files/Web/Clinical%20Practice/Procedure%20Standards/2014/The%20SNMMI%20Procedure%20Standard-EANM%20Practice%20Guideline.pdf'},
+{src:'ACR',title:'ACR document: gastrointestinal bleeding',url:'https://gravitas.acr.org/PPTS/GetDocumentView?docId=80'}]}
+];
+var CATS=['全部','骨骼','心臟','腫瘤','神經','其他檢查'];
+var listEl=document.getElementById('kb-list');
+var chipsEl=document.getElementById('kb-chips');
+var qEl=document.getElementById('kb-q');
+var countEl=document.getElementById('kb-count');
+var emptyEl=document.getElementById('kb-empty');
+var activeCat='全部';
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+DATA.forEach(function(item,i){
+var card=document.createElement('div');
+card.className='kb-card';
+card.setAttribute('data-cat',item.cat);
+card.setAttribute('data-search',(item.zh+' '+item.en+' '+item.cat+' '+item.kw+' '+item.links.map(function(l){return l.src+' '+l.title;}).join(' ')).toLowerCase());
+var linksHtml=item.links.map(function(l){
+return '<a class="kb-link" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'
++'<span class="kb-src">'+esc(l.src)+'</span>'
++'<span class="kb-link-title">'+esc(l.title)+'</span>'
++(l.pending?'<span class="kb-pending">待確認</span>':'')
++'<span class="kb-ext" aria-hidden="true">↗</span></a>';
+}).join('');
+card.innerHTML='<button type="button" class="kb-card-head" aria-expanded="false" aria-controls="kb-links-'+i+'">'
++'<span class="kb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[item.cat]+'</svg></span>'
++'<span class="kb-names"><span class="kb-zh">'+esc(item.zh)+'</span><span class="kb-en">'+esc(item.en)+'</span></span>'
++'<span class="kb-num">'+item.links.length+' 項</span>'
++'<span class="kb-chev" aria-hidden="true">⌄</span></button>'
++'<div class="kb-links" id="kb-links-'+i+'" hidden>'+linksHtml+'</div>';
+listEl.appendChild(card);
+var head=card.querySelector('.kb-card-head');
+var panel=card.querySelector('.kb-links');
+head.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+card.classList.toggle('open',open);
+head.setAttribute('aria-expanded',open?'true':'false');
+});
+});
+CATS.forEach(function(cat){
+var b=document.createElement('button');
+b.type='button';b.className='kb-chip'+(cat===activeCat?' active':'');b.textContent=cat;
+b.setAttribute('aria-pressed',cat===activeCat?'true':'false');
+b.addEventListener('click',function(){
+activeCat=cat;
+Array.prototype.forEach.call(chipsEl.children,function(c){
+var on=c.textContent===cat;
+c.classList.toggle('active',on);
+c.setAttribute('aria-pressed',on?'true':'false');
+});
+applyFilter();
+});
+chipsEl.appendChild(b);
+});
+function applyFilter(){
+var q=qEl.value.trim().toLowerCase();
+var terms=q?q.split(/\s+/):[];
+var shown=0;
+Array.prototype.forEach.call(listEl.children,function(card){
+var okCat=activeCat==='全部'||card.getAttribute('data-cat')===activeCat;
+var hay=card.getAttribute('data-search');
+var okQ=terms.every(function(t){return hay.indexOf(t)!==-1;});
+var show=okCat&&okQ;
+card.hidden=!show;
+if(show) shown++;
+});
+emptyEl.hidden=shown!==0;
+countEl.textContent='顯示 '+shown+' / '+DATA.length+' 項檢查';
+}
+qEl.addEventListener('input',applyFilter);
+document.getElementById('kb-clear').addEventListener('click',function(){
+qEl.value='';
+chipsEl.children[0].click();
+qEl.focus();
+});
+applyFilter();
+
+/* 知識庫檢視切換（與首頁／單元檢視互斥） */
+var kbView=document.getElementById('kb-view');
+var homeView=document.getElementById('home-view');
+var unitView=document.getElementById('unit-view');
+var navKb=document.getElementById('nav-kb');
+var navHome=document.getElementById('nav-home');
+function closeMobileNav(){
+var aside=document.getElementById('side-nav');
+var toggle=document.getElementById('nav-toggle');
+if(aside) aside.classList.remove('nav-open');
+if(toggle) toggle.setAttribute('aria-expanded','false');
+}
+function openKb(){
+homeView.hidden=true;
+unitView.hidden=true;
+kbView.hidden=false;
+navKb.classList.add('active');
+navHome.classList.remove('active');
+Array.prototype.forEach.call(document.querySelectorAll('#unit-nav button[data-unit]'),function(b){b.classList.remove('active');});
+closeMobileNav();
+try{history.replaceState(null,'','#guideline');}catch(e){}
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function leaveKb(){
+if(kbView.hidden) return;
+kbView.hidden=true;
+navKb.classList.remove('active');
+}
+navKb.addEventListener('click',openKb);
+document.getElementById('foot-kb').addEventListener('click',openKb);
+document.getElementById('kb-entry').addEventListener('click',openKb);
+document.getElementById('kb-crumb-home').addEventListener('click',function(){navHome.click();});
+[navHome].concat(Array.prototype.slice.call(document.querySelectorAll('#unit-nav button[data-unit],[data-goto-unit]'))).forEach(function(b){
+b.addEventListener('click',leaveKb);
+});
+if((location.hash||'')==='#guideline') openKb();
+
+/* 首頁收折區塊：學習路徑預設展開，其餘收折 */
+function setFold(headBtn,open){
+var body=document.getElementById(headBtn.getAttribute('aria-controls'));
+if(!body) return;
+body.hidden=!open;
+headBtn.setAttribute('aria-expanded',open?'true':'false');
+}
+Array.prototype.forEach.call(document.querySelectorAll('.fold-head'),function(btn){
+btn.addEventListener('click',function(){
+setFold(btn,btn.getAttribute('aria-expanded')!=='true');
+});
+});
+/* 側欄／頁尾「意見回饋」連結：先展開再捲到該區 */
+var fbHead=document.querySelector('[aria-controls="fold-feedback-body"]');
+Array.prototype.forEach.call(document.querySelectorAll('a[href="#feedback"]'),function(a){
+a.addEventListener('click',function(){ if(fbHead) setFold(fbHead,true); });
+});
+if((location.hash||'')==='#feedback'&&fbHead) setFold(fbHead,true);
 })();
 </script>
 </body>
