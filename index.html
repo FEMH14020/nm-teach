@@ -1694,6 +1694,7 @@ section.path.fold{margin-top:var(--sp-4)}
 <div class="foot-feedback">
 <button type="button" id="foot-kb" class="foot-title foot-feedback-link foot-kb-link">知識庫</button>
 <a class="foot-title foot-feedback-link" href="#feedback">意見回饋</a>
+<a class="foot-title foot-feedback-link" href="https://www.jotform.com/app/221262027548452" target="_blank" rel="noopener noreferrer">放射部教學組 E-Portfolio</a>
 </div>
 </div>
 <div class="foot-bottom">
@@ -3053,6 +3054,21 @@ var shibaBubble=document.createElement('div');
 shibaBubble.className='npc-bubble pet-bubble show';
 shibaBubble.textContent='仔仔來了';
 overlay.appendChild(shibaBubble);
+/* 貓咪泡泡（跟隨 pets[1]）：「Mugi來了」「黑丸也來了」兩句輪播 */
+var catBubble=document.createElement('div');
+catBubble.className='npc-bubble pet-bubble show';
+var catLines=['Mugi來了','黑丸也來了'];
+var catLineIdx=0;
+catBubble.textContent=catLines[0];
+overlay.appendChild(catBubble);
+setInterval(function(){
+catBubble.classList.remove('show');
+setTimeout(function(){
+catLineIdx=(catLineIdx+1)%catLines.length;
+catBubble.textContent=catLines[catLineIdx];
+catBubble.classList.add('show');
+},260);
+},3400);
 function petTarget(pet){
 for(var i=0;i<24;i++){
 var a=Math.random()*Math.PI*2;
@@ -3279,6 +3295,7 @@ npcs.forEach(function(n){
 project(n.x,groundY(n.x,n.z)+2.56+islandYOffset,n.z,n.bubble,0);
 });
 project(pets[0].x,groundY(pets[0].x,pets[0].z)+1.62+islandYOffset,pets[0].z,shibaBubble,0);
+project(pets[1].x,groundY(pets[1].x,pets[1].z)+1.42+islandYOffset,pets[1].z,catBubble,0);
 }
 
 /* ---------- animation loop ---------- */
