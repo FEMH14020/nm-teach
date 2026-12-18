@@ -4460,16 +4460,18 @@ var AVATARS=[
 function avatarSvg(a){
 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+a.svg+'</svg>';
 }
-/* 內建教師：註冊暱稱輸入員編代碼，直接顯示姓名與大師／管理者標籤，性別與島上人物一併對應 */
+/* 內建教師：註冊暱稱輸入教師代碼，直接顯示姓名與大師／管理者標籤，性別與島上人物一併對應 */
 var TEACHERS={
-'52054':{name:'陳雅凰',role:'大師',gender:'female'},
-'86851':{name:'賴佳玟',role:'大師',gender:'female'},
-'90474':{name:'黃兆駿',role:'管理者',gender:'male'},
-'90681':{name:'李柏葦',role:'大師',gender:'male'},
-'96696':{name:'張哲瑋',role:'大師',gender:'male'}
+'nm111':{name:'陳雅凰',role:'大師',gender:'female'},
+'nm222':{name:'賴佳玟',role:'大師',gender:'female'},
+'nm333':{name:'黃兆駿',role:'管理者',gender:'male'},
+'nm444':{name:'李柏葦',role:'大師',gender:'male'},
+'nm555':{name:'張哲瑋',role:'大師',gender:'male'}
 };
 function teacherOf(code){
-if(!code||!TEACHERS[code]) return null;
+if(!code) return null;
+code=String(code).trim().toLowerCase();
+if(!TEACHERS[code]) return null;
 return Object.assign({code:code},TEACHERS[code]);
 }
 function currentTeacher(){ return teacherOf(state.profile.teacher); }
@@ -4497,7 +4499,7 @@ var st=defaultState();
 st.profile=Object.assign(d.profile,parsed.profile||{});
 if(st.profile.gender!=='male'&&st.profile.gender!=='female') st.profile.gender=(st.profile.avatar==='female')?'female':'male';
 st.profile.avatar=st.profile.gender;
-/* 教師身分：暱稱本身是員編代碼（舊紀錄）或已存 teacher 代碼，一律換成姓名、對應性別 */
+/* 教師身分：暱稱本身是教師代碼（舊紀錄）或已存 teacher 代碼，一律換成姓名、對應性別 */
 if(teacherOf(st.profile.nickname)) st.profile.teacher=st.profile.nickname;
 var teacherRec=teacherOf(st.profile.teacher);
 if(teacherRec){
@@ -4985,7 +4987,7 @@ selectedRegGender=b.getAttribute('data-reg-gender');
 renderRegAvatar();
 });
 });
-/* 輸入教師員編代碼時，性別選擇與頭像先對應到該教師 */
+/* 輸入教師教師代碼時，性別選擇與頭像先對應到該教師 */
 els.regNickname.addEventListener('input',function(){
 var t=teacherOf(els.regNickname.value.trim());
 if(t&&selectedRegGender!==t.gender){ selectedRegGender=t.gender; renderRegAvatar(); }
@@ -4997,7 +4999,7 @@ if(t&&selectedGender!==t.gender){ selectedGender=t.gender; renderProfile(); }
 els.nickname.value=state.profile.nickname||'';
 els.message.value=state.profile.message||'';
 function applyProfile(name,gender,message){
-/* 暱稱是教師員編代碼：顯示姓名、性別對應教師；已是教師且姓名未改，編輯留言等也保留身分 */
+/* 暱稱是教師教師代碼：顯示姓名、性別對應教師；已是教師且姓名未改，編輯留言等也保留身分 */
 var teacher=teacherOf(name);
 if(!teacher&&currentTeacher()&&name===currentTeacher().name) teacher=currentTeacher();
 if(teacher){ name=teacher.name; gender=teacher.gender; }
