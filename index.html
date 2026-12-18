@@ -335,6 +335,8 @@ transition:opacity .22s,transform .22s;will-change:left,top}
 .npc-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;
 background:#fff;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(45deg)}
 .npc-bubble.show{opacity:1;transform:translate(-50%,-100%) translateY(0) scale(1)}
+/* 柴犬泡泡：跟隨柴犬、常駐顯示；pointer-events none 且層級低於建築名牌 */
+.pet-bubble{white-space:nowrap;padding:5px 10px;font-size:.82rem;z-index:2}
 
 .unit-entries{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .unit-entries button{display:flex;align-items:center;gap:14px;min-height:78px;
@@ -1281,8 +1283,6 @@ font-size:var(--fs-caption);font-weight:var(--fw-black);border-radius:var(--r-pi
 .kb-link .kb-link-title{flex:1;min-width:0;font-weight:var(--fw-bold);line-height:var(--lh-ui);overflow-wrap:anywhere}
 .kb-link:hover .kb-link-title{color:var(--accent);text-decoration:underline}
 .kb-link .kb-ext{flex:none;color:var(--muted);font-size:var(--fs-sm);line-height:1}
-.kb-link .kb-pending{flex:none;background:#FFF8E8;border:1px solid #EBD9AC;color:#8A5A00;
-font-size:var(--fs-caption);font-weight:var(--fw-black);border-radius:var(--r-pill);padding:3px 10px;white-space:nowrap}
 .kb-empty{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
 box-shadow:var(--shadow-sm);padding:var(--sp-5) var(--sp-4);text-align:center;margin-top:var(--sp-2)}
 .kb-empty[hidden]{display:none}
@@ -1298,6 +1298,29 @@ box-shadow:var(--shadow-sm);padding:var(--sp-5) var(--sp-4);text-align:center;ma
 #kb-view:not([hidden]){animation:none}
 .kb-entry:hover{transform:none}
 }
+
+
+/* 知識庫雙分區：Guideline 指引／核醫設備介紹 */
+.kb-tabs{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-4)}
+.kb-tab{min-height:48px;padding:10px 22px;border:1px solid var(--line);border-radius:var(--r-pill);
+background:var(--card);color:var(--ink-2);font-weight:var(--fw-black);font-size:var(--fs-md);cursor:pointer}
+.kb-tab:hover{border-color:var(--accent);color:var(--accent)}
+.kb-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.kb-tab:focus-visible{outline:3px solid rgba(194,65,12,.35);outline-offset:2px}
+.kb-panel[hidden]{display:none}
+.equip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:var(--sp-2);margin-top:var(--sp-3)}
+.equip-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:var(--sp-3)}
+.equip-card:hover{border-color:var(--accent);box-shadow:var(--shadow-lg)}
+.equip-top{display:flex;align-items:center;gap:var(--sp-2)}
+.equip-num{font-family:var(--font-serif);font-size:var(--fs-xl);font-weight:var(--fw-black);color:var(--accent);line-height:1}
+.equip-vendor{margin-left:auto;background:var(--accent-soft);color:var(--accent-dark);
+font-size:var(--fs-caption);font-weight:var(--fw-black);border-radius:var(--r-pill);padding:3px 10px;white-space:nowrap}
+.equip-name{margin:var(--sp-2) 0 0;font-size:var(--fs-lg);font-weight:var(--fw-black);line-height:var(--lh-ui)}
+.equip-type{margin:4px 0 0;font-size:var(--fs-sm);font-weight:var(--fw-bold);color:var(--accent);line-height:var(--lh-ui)}
+.equip-desc{margin:var(--sp-1) 0 0;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--muted);line-height:1.6}
+.equip-links{margin-top:auto;padding-top:var(--sp-2)}
+.equip-links .kb-link{border-top:1px solid var(--line)}
 
 /* ---------- 首頁收折區塊（預覽）：學習路徑展開，
    臨床教師／知識庫／意見回饋收折，四區同一標題列規格 ---------- */
@@ -1394,13 +1417,20 @@ section.path.fold{margin-top:var(--sp-4)}
 </section>
 
 <section class="fold" aria-label="知識庫">
-<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="false" aria-controls="fold-kb-body"><span class="fold-title">知識庫</span><span class="sec-sub">國際專業指引查詢</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
+<h2 class="fold-h"><button type="button" class="fold-head" aria-expanded="false" aria-controls="fold-kb-body"><span class="fold-title">知識庫</span><span class="sec-sub">指引查詢與核醫設備介紹</span><span class="fold-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></h2>
 <div class="fold-body" id="fold-kb-body" hidden>
 <button type="button" class="kb-entry" id="kb-entry">
 <span class="kb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
 <span class="kb-entry-main">
 <span class="kb-entry-title">Guideline Library</span>
 <span class="kb-entry-sub">12 項檢查 · SNMMI、EANM、ASNC、ACR 指引連結</span>
+</span>
+</button>
+<button type="button" class="kb-entry" id="equip-entry">
+<span class="kb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3"/><circle cx="12" cy="12" r="8.2" stroke-dasharray="3.5 3"/></svg></span>
+<span class="kb-entry-main">
+<span class="kb-entry-title">Equipment &amp; Technology Center</span>
+<span class="kb-entry-sub">核醫設備與影像技術中心 · 5 台設備原廠連結</span>
 </span>
 <span class="entry-arrow" aria-hidden="true">›</span>
 </button>
@@ -1506,16 +1536,23 @@ section.path.fold{margin-top:var(--sp-4)}
 </nav>
 <header class="hero">
 <p class="eyebrow">KNOWLEDGE CENTER · 專業知識中心</p>
-<h1>Guideline Library</h1>
+<h1>知識庫</h1>
 <div class="rule"></div>
-<p class="home-intro">國際核醫專業指引資料庫：整合國際專業學會指引與臨床檢查標準，供實習學生查詢與延伸學習。</p>
+<p class="home-intro">國際專業指引查詢與核醫設備介紹，供實習學生查詢與延伸學習。</p>
+<div class="kb-tabs" role="tablist" aria-label="知識庫分區">
+<button type="button" role="tab" class="kb-tab active" id="kb-tab-guideline" aria-selected="true" aria-controls="kb-panel-guideline">Guideline 指引</button>
+<button type="button" role="tab" class="kb-tab" id="kb-tab-equipment" aria-selected="false" aria-controls="kb-panel-equipment">核醫設備介紹</button>
+</div>
+</header>
+
+<div class="kb-panel" id="kb-panel-guideline" role="tabpanel" aria-labelledby="kb-tab-guideline">
+<div class="sec-head" style="margin-top:var(--sp-4)"><h2>Guideline Library</h2><span class="sec-sub">國際核醫專業指引資料庫</span></div>
 <div class="kb-stats">
 <div class="kb-stat"><b>12</b><span>檢查項目</span></div>
 <div class="kb-stat"><b>16</b><span>指引連結</span></div>
 <div class="kb-stat"><b>SNMMI · EANM</b><span>主要指引來源</span></div>
 <div class="kb-stat"><b>EN / 中文</b><span>資源語言</span></div>
 </div>
-</header>
 
 <div class="kb-tools">
 <div class="kb-search">
@@ -1534,6 +1571,68 @@ section.path.fold{margin-top:var(--sp-4)}
 <button type="button" class="pill" id="kb-clear">清除搜尋與篩選</button>
 </div>
 </section>
+</div>
+
+<div class="kb-panel" id="kb-panel-equipment" role="tabpanel" aria-labelledby="kb-tab-equipment" hidden>
+<div class="sec-head" style="margin-top:var(--sp-4)"><h2>Equipment &amp; Technology Center</h2><span class="sec-sub">核醫設備與影像技術中心</span></div>
+<div class="equip-grid">
+
+<article class="equip-card">
+<div class="equip-top"><span class="equip-num" aria-hidden="true">01</span><span class="equip-vendor">GE HealthCare</span></div>
+<h3 class="equip-name">GE Discovery NM 530c</h3>
+<p class="equip-type">CZT Cardiac Dedicated SPECT</p>
+<p class="equip-desc">專用心臟 CZT SPECT，採用 Alcyone Technology。</p>
+<div class="equip-links">
+<a class="kb-link" href="https://www.gehealthcare.com/en-in/products/molecular-imaging/nuclear-medicine/cardiac-imaging" target="_blank" rel="noopener noreferrer"><span class="kb-src">GE</span><span class="kb-link-title">Cardiac Imaging 官方頁（Discovery NM530c）</span><span class="kb-ext" aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="equip-card">
+<div class="equip-top"><span class="equip-num" aria-hidden="true">02</span><span class="equip-vendor">GE HealthCare</span></div>
+<h3 class="equip-name">GE MyoSPECT</h3>
+<p class="equip-type">Cardiac Dedicated CZT SPECT</p>
+<p class="equip-desc">新一代心臟專用 CZT SPECT 系統。</p>
+<div class="equip-links">
+<a class="kb-link" href="https://www.gehealthcare.com/en/products/molecular-imaging/myospect" target="_blank" rel="noopener noreferrer"><span class="kb-src">GE</span><span class="kb-link-title">MyoSPECT Molecular Imaging 官方產品頁</span><span class="kb-ext" aria-hidden="true">↗</span></a>
+<a class="kb-link" href="https://www.gehealthcare.com/content/dam/gehc/global/products/molecular-imaging/myospect/documents/myospect_product_brochure_br-en.pdf" target="_blank" rel="noopener noreferrer"><span class="kb-src">GE</span><span class="kb-link-title">MyoSPECT 產品手冊 PDF</span><span class="kb-ext" aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="equip-card">
+<div class="equip-top"><span class="equip-num" aria-hidden="true">03</span><span class="equip-vendor">GE HealthCare</span></div>
+<h3 class="equip-name">GE Infinia Hawkeye</h3>
+<p class="equip-type">Hybrid SPECT/CT</p>
+<p class="equip-desc">雙探頭 SPECT 結合 Hawkeye CT。</p>
+<div class="equip-links">
+<a class="kb-link" href="https://www.gehealthcare.com/en-in/products/goldseal-refurbished-systems/goldseal-nuclear-medicine/goldseal-infinia-hawkeye-4" target="_blank" rel="noopener noreferrer"><span class="kb-src">GE</span><span class="kb-link-title">GoldSeal Infinia Hawkeye 4 官方頁</span><span class="kb-ext" aria-hidden="true">↗</span></a>
+<a class="kb-link" href="https://www.gehealthcare.com/en-my/-/jssmedia/files/g/2018/08/29/goldseal-infinia-hawkeye-4-sell-sheet_092316m_jb43168xx.pdf?rev=-1&amp;hash=2E790CFDD65CF542445D4A88499D2A04" target="_blank" rel="noopener noreferrer"><span class="kb-src">GE</span><span class="kb-link-title">GoldSeal Infinia Hawkeye 4 產品資料表 PDF</span><span class="kb-ext" aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="equip-card">
+<div class="equip-top"><span class="equip-num" aria-hidden="true">04</span><span class="equip-vendor">GE HealthCare</span></div>
+<h3 class="equip-name">GE Omni Legend PET/CT</h3>
+<p class="equip-type">Digital PET/CT</p>
+<p class="equip-desc">全數位 PET/CT，具備數位 BGO Detector 與 AI 影像重建技術。</p>
+<div class="equip-links">
+<a class="kb-link" href="https://www.gehealthcare.com/en-gb/products/molecular-imaging/pet-ct/omni-legend" target="_blank" rel="noopener noreferrer"><span class="kb-src">GE</span><span class="kb-link-title">Omni Legend 官方產品頁</span><span class="kb-ext" aria-hidden="true">↗</span></a>
+<a class="kb-link" href="https://landing1.gehealthcare.com/rs/005-SHS-767/images/white-paper-omni-legend-dbgo-pet-ct%20(2).pdf?version=0" target="_blank" rel="noopener noreferrer"><span class="kb-src">GE</span><span class="kb-link-title">Omni Legend dBGO 偵檢器白皮書 PDF</span><span class="kb-ext" aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="equip-card">
+<div class="equip-top"><span class="equip-num" aria-hidden="true">05</span><span class="equip-vendor">Siemens Healthineers</span></div>
+<h3 class="equip-name">Siemens Symbia Intevo</h3>
+<p class="equip-type">SPECT/CT Hybrid Imaging</p>
+<p class="equip-desc">結合 SPECT 與 CT，具有 xSPECT 影像技術。現行官方頁面為 Symbia Intevo Bold。</p>
+<div class="equip-links">
+<a class="kb-link" href="https://www.siemens-healthineers.com/en-us/molecular-imaging/spect-ct-scanners/symbia-intevo-bold" target="_blank" rel="noopener noreferrer"><span class="kb-src">Siemens</span><span class="kb-link-title">Symbia Intevo Bold — Siemens Healthineers USA</span><span class="kb-ext" aria-hidden="true">↗</span></a>
+<a class="kb-link" href="https://cdn0.scrvt.com/39b415fb07de4d9656c7b516d8e2d907/1800000002168755/ee1d16544846/SymbiaIntevobrochure_1800000002168755.pdf" target="_blank" rel="noopener noreferrer"><span class="kb-src">Siemens</span><span class="kb-link-title">Symbia Intevo 產品手冊 PDF（xSPECT）</span><span class="kb-ext" aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+</div>
+</div>
 </div>
 
 <section id="feedback" class="fold" aria-label="意見回饋">
@@ -1559,6 +1658,7 @@ section.path.fold{margin-top:var(--sp-4)}
 <option value="情境模擬">情境模擬</option>
 <option value="國考測驗">國考測驗</option>
 <option value="Guideline 知識庫">Guideline 知識庫</option>
+<option value="核醫設備介紹">核醫設備介紹</option>
 <option value="其他">其他</option>
 </select>
 </div>
@@ -2948,6 +3048,11 @@ islandGroup.add(shadow);
 p.shadow=shadow;
 return p;
 });
+/* 柴犬「仔仔來了」泡泡（跟隨 pets[0] 投影位置） */
+var shibaBubble=document.createElement('div');
+shibaBubble.className='npc-bubble pet-bubble show';
+shibaBubble.textContent='仔仔來了';
+overlay.appendChild(shibaBubble);
 function petTarget(pet){
 for(var i=0;i<24;i++){
 var a=Math.random()*Math.PI*2;
@@ -3173,6 +3278,7 @@ l.el.style.zIndex=String(10+Math.round(dot*5));
 npcs.forEach(function(n){
 project(n.x,groundY(n.x,n.z)+2.56+islandYOffset,n.z,n.bubble,0);
 });
+project(pets[0].x,groundY(pets[0].x,pets[0].z)+1.62+islandYOffset,pets[0].z,shibaBubble,0);
 }
 
 /* ---------- animation loop ---------- */
@@ -3543,7 +3649,6 @@ var linksHtml=item.links.map(function(l){
 return '<a class="kb-link" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'
 +'<span class="kb-src">'+esc(l.src)+'</span>'
 +'<span class="kb-link-title">'+esc(l.title)+'</span>'
-+(l.pending?'<span class="kb-pending">待確認</span>':'')
 +'<span class="kb-ext" aria-hidden="true">↗</span></a>';
 }).join('');
 card.innerHTML='<button type="button" class="kb-card-head" aria-expanded="false" aria-controls="kb-links-'+i+'">'
@@ -3612,15 +3717,28 @@ var toggle=document.getElementById('nav-toggle');
 if(aside) aside.classList.remove('nav-open');
 if(toggle) toggle.setAttribute('aria-expanded','false');
 }
-function openKb(){
+var kbTabs={guideline:document.getElementById('kb-tab-guideline'),equipment:document.getElementById('kb-tab-equipment')};
+var kbPanels={guideline:document.getElementById('kb-panel-guideline'),equipment:document.getElementById('kb-panel-equipment')};
+function setKbTab(name){
+Object.keys(kbTabs).forEach(function(k){
+var on=k===name;
+kbTabs[k].classList.toggle('active',on);
+kbTabs[k].setAttribute('aria-selected',on?'true':'false');
+kbPanels[k].hidden=!on;
+});
+try{history.replaceState(null,'',name==='equipment'?'#equipment':'#guideline');}catch(e){}
+}
+kbTabs.guideline.addEventListener('click',function(){setKbTab('guideline');});
+kbTabs.equipment.addEventListener('click',function(){setKbTab('equipment');});
+function openKb(tab){
 homeView.hidden=true;
 unitView.hidden=true;
 kbView.hidden=false;
+setKbTab(tab==='equipment'?'equipment':'guideline');
 navKb.classList.add('active');
 navHome.classList.remove('active');
 Array.prototype.forEach.call(document.querySelectorAll('#unit-nav button[data-unit]'),function(b){b.classList.remove('active');});
 closeMobileNav();
-try{history.replaceState(null,'','#guideline');}catch(e){}
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function leaveKb(){
@@ -3628,14 +3746,16 @@ if(kbView.hidden) return;
 kbView.hidden=true;
 navKb.classList.remove('active');
 }
-navKb.addEventListener('click',openKb);
-document.getElementById('foot-kb').addEventListener('click',openKb);
-document.getElementById('kb-entry').addEventListener('click',openKb);
+navKb.addEventListener('click',function(){openKb('guideline');});
+document.getElementById('foot-kb').addEventListener('click',function(){openKb('guideline');});
+document.getElementById('kb-entry').addEventListener('click',function(){openKb('guideline');});
+document.getElementById('equip-entry').addEventListener('click',function(){openKb('equipment');});
 document.getElementById('kb-crumb-home').addEventListener('click',function(){navHome.click();});
 [navHome].concat(Array.prototype.slice.call(document.querySelectorAll('#unit-nav button[data-unit],[data-goto-unit]'))).forEach(function(b){
 b.addEventListener('click',leaveKb);
 });
-if((location.hash||'')==='#guideline') openKb();
+if((location.hash||'')==='#guideline') openKb('guideline');
+if((location.hash||'')==='#equipment') openKb('equipment');
 
 /* 首頁收折區塊：學習路徑預設展開，其餘收折 */
 function setFold(headBtn,open){
