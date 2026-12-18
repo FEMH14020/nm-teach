@@ -790,7 +790,7 @@ font-size:var(--fs-base);font-weight:var(--fw-regular);line-height:var(--lh-read
 .fb .status{margin:0;min-height:0}
 .fb .status:empty{display:none}
 
-/* ---------- 頁尾：品牌在上，單元（左）／學習功能與意見回饋（右）兩欄 ---------- */
+/* ---------- 頁尾：品牌在上，單元（左）／意見回饋（右）兩欄 ---------- */
 .foot-brand{margin-bottom:var(--sp-5)}
 .foot-desc{margin:var(--sp-1) 0 0;max-width:38em}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--sp-5)}
@@ -887,7 +887,7 @@ column-gap:var(--sp-2);row-gap:var(--sp-1);padding:var(--sp-3)}
 /* ============================================================
    頁尾統一規格：警語全站只在此出現一次。
    字級只有兩級——單位名稱 18px，其餘（說明、欄目標題、
-   單元、學習功能、警語、版權）一律 14px；行高一律 1.5、
+   單元、意見回饋、警語、版權）一律 14px；行高一律 1.5、
    字距一律 .01em（標題 .02em）。粗細依角色：名稱與欄目
    標題 900、單元與警語 700、說明與功能清單 500。
    間距只有一組節奏——區塊間 24px、標題與內容 12px、
@@ -1029,8 +1029,8 @@ p,li{text-wrap:pretty}
 .village-hint{text-align:center;line-height:1.45}
 
 /* 臨床教師：格線固定欄位，五位排法完全一致。
-   電腦／平板一列（圓徽｜姓名｜email＋複製），手機兩列
-   （圓徽＋姓名／email＋複製），不再因 email 長短忽上忽下。 */
+   電腦／平板／手機皆一列（圓徽｜姓名｜email＋複製），
+   手機縮小圓徽與字體、email 字級隨寬度縮放，不分兩行。 */
 .teacher-list li{display:grid;grid-template-columns:34px 96px minmax(0,1fr);
 grid-template-areas:"dot name mail";align-items:center;
 column-gap:var(--sp-3);row-gap:0;padding:var(--sp-2) var(--sp-2)}
@@ -1040,7 +1040,7 @@ column-gap:var(--sp-3);row-gap:0;padding:var(--sp-2) var(--sp-2)}
 .teacher-list .t-mail{overflow-wrap:anywhere}
 .teacher-list .copy-mail{width:32px;height:32px}
 
-/* 頁尾學習功能改為可點按鈕：外觀與左欄單元按鈕同規格，
+/* 頁尾右欄改為可點按鈕：外觀與左欄單元按鈕同規格，
    黑字不變、hover 淡橘底；意見回饋維持橘色。列高 32px
    與左右逐列對齊的既有規則不變。 */
 .foot-list button{display:flex;align-items:center;width:calc(100% + 8px);
@@ -1131,14 +1131,14 @@ section{margin-top:36px;scroll-margin-top:104px}
 .step-desc{font-size:.9rem}
 .step-state{font-size:.78rem;padding:4px 11px}
 .teacher-card{padding:20px 16px}
-.teacher-list li{grid-template-columns:38px minmax(0,1fr);
-grid-template-areas:"dot name" "mail mail";
-column-gap:12px;row-gap:8px;padding:14px 10px}
-.teacher-list .dot{width:38px;height:38px}
-.teacher-list .t-name{font-size:1.02rem}
-.teacher-list .mail-wrap{gap:8px}
-.teacher-list .t-mail{font-size:.9rem;white-space:nowrap}
-.teacher-list .copy-mail{width:36px;height:36px;border-radius:10px}
+.teacher-list li{grid-template-columns:27px auto minmax(0,1fr);
+grid-template-areas:"dot name mail";
+column-gap:8px;row-gap:0;padding:10px}
+.teacher-list .dot{width:27px;height:27px;font-size:.78rem}
+.teacher-list .t-name{font-size:.94rem}
+.teacher-list .mail-wrap{gap:6px;justify-self:start}
+.teacher-list .t-mail{font-size:clamp(.68rem,3.4vw,.86rem);white-space:nowrap}
+.teacher-list .copy-mail{width:32px;height:32px;border-radius:9px}
 .breadcrumb{font-size:.86rem;gap:8px}
 .breadcrumb button{min-height:38px}
 .hero .eyebrow{font-size:.7rem;letter-spacing:.12em;line-height:1.55}
@@ -1198,7 +1198,14 @@ aside{margin:0 -14px 22px;padding:12px 14px 10px}
 aside .dept{font-size:1.95rem}
 .bldg-label{max-width:96px}
 .npc-bubble{max-width:152px}
-.teacher-list .t-mail{font-size:.86rem}
+.teacher-card{padding:18px 14px}
+.teacher-list li{grid-template-columns:25px auto minmax(0,1fr);
+column-gap:7px;padding:9px 8px}
+.teacher-list .dot{width:25px;height:25px;font-size:.74rem}
+.teacher-list .t-name{font-size:.9rem}
+.teacher-list .mail-wrap{gap:5px}
+.teacher-list .t-mail{font-size:clamp(.68rem,3.35vw,.8rem)}
+.teacher-list .copy-mail{width:30px;height:30px;border-radius:8px}
 .hero h1{font-size:1.72rem}
 .tab-title{font-size:.92rem}
 .tab-sub{font-size:.7rem}
@@ -1210,6 +1217,11 @@ aside .dept{font-size:1.95rem}
 .foot-grid{gap:16px}
 }
 
+
+/* 頁尾快速導覽：只留單元（左）與意見回饋（右，橘色標題層級可點） */
+.foot-feedback-link{display:inline-block;margin:-4px 0 0 -8px;padding:4px 8px;
+border-radius:8px;line-height:21px;text-decoration:none}
+.foot-feedback-link:hover{background:var(--accent-soft)}
 </style>
 </head>
 <body>
@@ -1405,14 +1417,8 @@ aside .dept{font-size:1.95rem}
 <button type="button" data-goto-unit="pet"><span>PET/CT</span></button>
 <button type="button" data-goto-unit="radiation"><span>同位素治療<wbr>與輻射防護</span></button>
 </nav>
-<div class="foot-features">
-<p class="foot-title">學習功能</p>
-<ul class="foot-list">
-<li><button type="button" data-goto-tab="slides">教學簡報</button></li>
-<li><button type="button" data-goto-tab="simulation">情境模擬</button></li>
-<li><button type="button" data-goto-tab="exam">國考測驗</button></li>
-<li><a href="#feedback">意見回饋</a></li>
-</ul>
+<div class="foot-feedback">
+<a class="foot-title foot-feedback-link" href="#feedback">意見回饋</a>
 </div>
 </div>
 <div class="foot-bottom">
@@ -1673,18 +1679,6 @@ b.addEventListener('click',function(){ openUnit(b.getAttribute('data-unit'));});
 });
 Array.prototype.slice.call(document.querySelectorAll('[data-goto-unit]')).forEach(function(b){
 b.addEventListener('click',function(){ openUnit(b.getAttribute('data-goto-unit'));});
-});
-/* 頁尾學習功能：進目前單元的對應分頁（該單元沒有簡報／情境模擬時改進心臟單元） */
-Array.prototype.slice.call(document.querySelectorAll('[data-goto-tab]')).forEach(function(b){
-b.addEventListener('click',function(){
-var tab=b.getAttribute('data-goto-tab');
-if(tab==='simulation'&&!UNITS[currentUnit].simulation) currentUnit='mpi';
-if(tab==='slides'&&!UNITS[currentUnit].slides) currentUnit='mpi';
-currentTab=tab;
-showView('unit');
-try{ history.replaceState(null,'','#'+currentUnit);}catch(e){}
-window.scrollTo({top:0,behavior:'smooth'});
-});
 });
 document.getElementById('nav-home').addEventListener('click',function(){
 showView('home');
